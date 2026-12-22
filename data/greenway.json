@@ -2011,7 +2011,7 @@
    "goal": "Fall 2028",
    "sy": 2027,
    "dy": 2028,
-   "blurb": "The west bank park on historic Anishinaabe village and burial mound ground is closed as the main staging yard for the rapids work. A rebuild with accessible paths and river access follows the Lower Reach.",
+   "blurb": "The west bank park on Anishinaabe homeland is closed as the main staging yard for the rapids work. A rebuild with accessible paths and river access follows the Lower Reach.",
    "facts": [
     "220 Front Ave NW",
     "Closed from May 2026 through the Lower Reach project",
@@ -2259,8 +2259,8 @@
    "id": "lower-reach-dam-2-boulder-arch",
    "name": "Dam 2 boulder arch and cofferdam",
    "status": "construction",
-   "lat": 42.964,
-   "lon": -85.6759,
+   "lat": 42.96851,
+   "lon": -85.67521,
    "precision": "area",
    "radius": 140,
    "lead": "City of Grand Rapids; Taplin Group",
@@ -2269,13 +2269,14 @@
    "goal": "2027",
    "sy": 2026,
    "dy": 2027,
-   "blurb": "A cofferdam isolates part of Dam 2 so crews can build a boulder arch, the first rock structure of the Lower Reach. It sits where Carbon mapped the boulder install, beside the Blue Bridge.",
+   "blurb": "Dam 2 stood in front of Ah-Nab-Awen Park, just above Gillett Bridge. Crews worked behind a cofferdam to take it out in 2026 and set rows of boulders across the river below it. The rest of the Lower Reach work resumes in summer 2027.",
    "facts": [
     "Cofferdam plus causeways built first in July 2026",
     "Boulders started going into designed positions about July 30, 2026",
     "Crews found a limestone slab with flow-cut marks they believe is part of the original rapids (July 2026)"
    ],
    "sources": [
+    "https://grandriver.network/2026/10/grand-river-restoration-progress/",
     "https://engage.grandrapidsmi.gov/lowerreach",
     "https://engage.grandrapidsmi.gov/r45268",
     "https://www.grandrapidsmi.gov/city-news/posts/grand-river-restoration-enters-the-river-july-1-marks-start-of-dam-removal-and-the-return-of-the-rapids/",

@@ -2049,7 +2049,7 @@ function rippleWater(t){
 const BASEMAPS = {
   sat:{name:'Satellite', zoom:16, attr:'Imagery: USGS The National Map', url:(z, x, y) => `https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/${z}/${y}/${x}`,
        alt:{attr:'Imagery: Esri, Maxar, Earthstar Geographics and the GIS User Community', url:(z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`}},
-  map:{name:'Map', zoom:16, attr:'Map: OpenStreetMap contributors, CARTO', url:(z, x, y) => `https://basemaps.cartocdn.com/rastertiles/voyager_nolabels/${z}/${x}/${y}.png`,
+  map:{name:'Map', zoom:16, attr:'Map: OpenStreetMap contributors', url:(z, x, y) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png`,
        alt:{attr:'Map: OpenStreetMap contributors', url:(z, x, y) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png`}}
 };
 function tileRange(zoom){

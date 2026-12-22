@@ -9,7 +9,7 @@ export const STATUS = {
   future:['Planned or studied', '#6B4FBB'], anchor:['Places', '#7A8596']
 };
 /* the project layer already draws these */
-const COVERED = new Set(['lower-reach-rapids-restoration', 'lower-reach-dam-2-boulder-arch', 'sixth-street-dam']);
+const COVERED = new Map([['lower-reach-rapids-restoration', 'arches'], ['lower-reach-dam-2-boulder-arch', 'd2'], ['sixth-street-dam', 'sixth']]);
 const VIEWS = {
   rapids: {bounds:[[-85.6795, 42.9622], [-85.6712, 42.9752]], pitch:38, bearing:0},
   greenway: {bounds:[[-85.83, 42.895], [-85.33, 43.085]], pitch:0, bearing:0}
@@ -59,6 +59,7 @@ export async function makeMap({P, geo, getStage, pickFeature}){
     }
   }
   function openStop(id){
+    if(COVERED.has(id)) return featureCard(COVERED.get(id));
     const s = stops.find(x => x.id === id); if(!s) return false;
     stopCard(s); history.replaceState(null, '', '#stop=' + id);
     map?.flyTo({center:[s.lon, s.lat], zoom:s.precision === 'site' ? 15.5 : 14, pitch:0, animate:!calm.matches});

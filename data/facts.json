@@ -1,0 +1,364 @@
+[
+ {
+  "id": "identity",
+  "title": "What the Grand actually is",
+  "topics": [
+   "water",
+   "history"
+  ],
+  "reach": "BASIN",
+  "confidence": "stable",
+  "tags": "length miles watershed longest michigan source mouth hillsdale grand haven lake michigan tributaries owashtanong name",
+  "html": "<p>Michigan's longest river. It rises in Somerset Township, Hillsdale County, crosses the Lower Peninsula west, and reaches Lake Michigan at Grand Haven.</p>\n  <dl class=\"kv\">\n    <dt>Length</dt><dd>252 miles by USGS National Hydrography Dataset. The City of Grand Rapids uses about 270. <strong>Say \"roughly 250 to 270 miles\"</strong> when you need to be unassailable.</dd>\n    <dt>Watershed</dt><dd>About 5,572 square miles, Michigan's second largest.</dd>\n    <dt>Discharge</dt><dd>Estimates vary by method: about 3,860 cfs in a mid-century USGS study, about 5,049 cfs in modern NHDPlus modelling. Neither is \"today.\"</dd>\n    <dt>Tributaries</dt><dd>Red Cedar, Looking Glass, Maple, Flat, Thornapple, Rogue, Portage, plus many smaller streams.</dd>\n    <dt>Cities</dt><dd>Jackson, Eaton Rapids, Lansing, Grand Ledge, Portland, Ionia, Lowell, Grand Rapids, Grandville, Grand Haven.</dd>\n    <dt>Odawa name</dt><dd>O-wash-ta-nong, \"far-flowing water,\" for its length.</dd>\n  </dl>\n  <p>The name Grand Rapids preserves a real land-water relationship: limestone bedrock, ledges and coarse gravel once spread the river's drop across a broad noisy reach, roughly 18 feet over about a mile.</p>"
+ },
+ {
+  "id": "grammar",
+  "title": "Never say \"the Grand River\" as one place",
+  "topics": [
+   "water"
+  ],
+  "reach": "BASIN",
+  "confidence": "stable",
+  "tags": "reach tag spatial grammar lower upper mainstem basin downtown corridor ambiguity",
+  "html": "<p>The single biggest source of wrong river information is geographic ambiguity. A fact true for the 5,572 square mile watershed can be false for the 2.5 mile downtown corridor.</p>\n  <table><tr><th>Tag</th><th>Means</th></tr>\n  <tr><td class=\"num\">BASIN</td><td>Whole watershed. Climate, tributaries, land use, migration network.</td></tr>\n  <tr><td class=\"num\">MAINSTEM</td><td>The river through Grand Rapids. Flood stage, urban behaviour, general recreation.</td></tr>\n  <tr><td class=\"num\">LOWER REACH</td><td>Bridge Street to Fulton Street. The 2026-27 four-dam removal.</td></tr>\n  <tr><td class=\"num\">UPPER REACH</td><td>Ann Street to Bridge Street. Sixth Street Dam and the sea lamprey barrier EIS.</td></tr>\n  <tr><td class=\"num\">DOWNTOWN</td><td>Banks, floodwalls, bridges, parks, trails, events.</td></tr>\n  <tr><td class=\"num\">CORRIDOR</td><td>Grand Rapids area above and below downtown. Still needs local verification.</td></tr></table>\n  <p><strong>Rule:</strong> attach a reach tag to every construction statement, wildlife claim, closure, hazard and rendering.</p>"
+ },
+ {
+  "id": "gauges",
+  "title": "Gauges, and the words people get wrong",
+  "topics": [
+   "water"
+  ],
+  "reach": "MAINSTEM",
+  "confidence": "stable",
+  "tags": "usgs 04119000 04118564 gage height stage discharge cfs velocity depth deep how deep turbidity provisional nws gdrm4 measurement reading",
+  "html": "<dl class=\"kv\">\n    <dt>USGS 04119000</dt><dd>Grand River at Grand Rapids. Discharge and gage height.</dd>\n    <dt>USGS 04118564</dt><dd>Grand River at North Park Street. Water temperature, dissolved oxygen, conductance, turbidity.</dd>\n    <dt>NWS GDRM4</dt><dd>Flood thresholds, forecast, historic crests.</dd>\n  </dl>\n  <ul>\n    <li><strong>Discharge (cfs)</strong> is a flow rate, not a current speed. The same cfs is slow in a wide pool and fast in a chute.</li>\n    <li><strong>Gage height is not river depth.</strong> It is water surface elevation against a gauge datum. This is the single most common error.</li>\n    <li><strong>Trend</strong> (rising, stable, falling) often matters more than the number.</li>\n    <li>USGS live values are <strong>provisional</strong> and get revised.</li>\n  </ul>\n  <p>A dated example, not a normal: on July 26, 2026 the North Park station read about 25.3&nbsp;C / 77.5&nbsp;F, gage height 3.18 ft, conductance 625 µS/cm, dissolved oxygen 12.9 mg/L, turbidity about 3 FNU. Never replay that as today.</p>"
+ },
+ {
+  "id": "months",
+  "title": "The river year, month by month",
+  "topics": [
+   "water",
+   "life"
+  ],
+  "reach": "MAINSTEM",
+  "confidence": "seasonal",
+  "tags": "temperature water temp month climate normals precipitation snow envelope seasonal typical air",
+  "html": "<p>Air normals are NWS 1991-2020. The water column is a <strong>simulation envelope</strong>, not a measured normal. Use it only when no live reading is available, and label it typical.</p>\n  <table>\n  <tr><th>Month</th><th>Air hi/lo F</th><th>Precip in</th><th>Snow in</th><th>Water</th><th>River expression</th></tr>\n  <tr><td>Jan</td><td class=\"num\">31.0 / 18.6</td><td class=\"num\">2.52</td><td class=\"num\">22.6</td><td class=\"num\">0-4 C</td><td>Ice likely, low activity, thaw spikes stage fast</td></tr>\n  <tr><td>Feb</td><td class=\"num\">33.7 / 19.5</td><td class=\"num\">2.12</td><td class=\"num\">17.2</td><td class=\"num\">0-4 C</td><td>Cold, ice, late-winter steelhead on warm spells</td></tr>\n  <tr><td>Mar</td><td class=\"num\">44.5 / 26.9</td><td class=\"num\">2.39</td><td class=\"num\">7.6</td><td class=\"num\">2-7 C</td><td>Snowmelt variability, cold-water danger, flood vigilance</td></tr>\n  <tr><td>Apr</td><td class=\"num\">57.8 / 37.3</td><td class=\"num\">3.99</td><td class=\"num\">2.0</td><td class=\"num\">7-13 C</td><td>Spawning and migration peak, rain turbidity</td></tr>\n  <tr><td>May</td><td class=\"num\">69.8 / 48.6</td><td class=\"num\">4.00</td><td class=\"num\">0</td><td class=\"num\">13-19 C</td><td>Leaf-out, nursery period, recreation climbs</td></tr>\n  <tr><td>Jun</td><td class=\"num\">79.4 / 58.3</td><td class=\"num\">3.94</td><td class=\"num\">0</td><td class=\"num\">18-23 C</td><td>Warmwater fish active, paddling, storm pulses</td></tr>\n  <tr><td>Jul</td><td class=\"num\">83.1 / 62.5</td><td class=\"num\">3.86</td><td class=\"num\">0</td><td class=\"num\">22-27 C</td><td>Warmest water, thermal stress at low flow, peak construction</td></tr>\n  <tr><td>Aug</td><td class=\"num\">80.9 / 61.2</td><td class=\"num\">3.55</td><td class=\"num\">0</td><td class=\"num\">22-27 C</td><td>Warm, low flow makes rock features legible</td></tr>\n  <tr><td>Sep</td><td class=\"num\">73.9 / 53.1</td><td class=\"num\">3.43</td><td class=\"num\">0</td><td class=\"num\">18-23 C</td><td>Cooling begins, salmon strengthen, cleanup season</td></tr>\n  <tr><td>Oct</td><td class=\"num\">60.7 / 42.2</td><td class=\"num\">4.02</td><td class=\"num\">0.3</td><td class=\"num\">10-17 C</td><td>Salmon and steelhead, leaf fall, frontal rain</td></tr>\n  <tr><td>Nov</td><td class=\"num\">47.2 / 32.8</td><td class=\"num\">3.10</td><td class=\"num\">7.1</td><td class=\"num\">4-10 C</td><td>Fast cooling, steelhead, construction winds down</td></tr>\n  <tr><td>Dec</td><td class=\"num\">36.1 / 24.7</td><td class=\"num\">2.48</td><td class=\"num\">20.8</td><td class=\"num\">0-5 C</td><td>Snow and ice return, ice-jam scenarios</td></tr>\n  </table>\n  <p>Annual normals: about 39.40 in precipitation, 77.6 in snowfall. In Fahrenheit the water runs roughly 32-38 in winter, 38-62 through spring, 65-76 in summer, 40-68 falling through autumn.</p>\n  <p><strong>Air temperature is not a proxy for water temperature.</strong> A sunny 65 F April afternoon sits over water that will still kill you.</p>"
+ },
+ {
+  "id": "flow",
+  "title": "Flow, ice and the shape of the year",
+  "topics": [
+   "water"
+  ],
+  "reach": "MAINSTEM",
+  "confidence": "seasonal",
+  "tags": "flow discharge seasonal high low spring snowmelt ice jam breakup portland comstock park robinson dynamite safe safety wade wading swim paddle current danger",
+  "html": "<p>High flows peak March and April on snowmelt, often above 7,000 cfs near Grand Rapids, with a secondary fall rain peak. Lows dominate August and September, frequently under 2,000 cfs. Late July 2026 sat near <strong>1,300 cfs at about 72 F</strong>, described by the Grand River Network as well below the seasonal average.</p>\n  <p><strong>Ice.</strong> In early February 2026 the NWS reported the river roughly 98 percent frozen from Hillsdale County to Lake Michigan, among the thickest coverage in recent years. Thick ice raises jam risk on thaw. Recurring jam points: Portland, Comstock Park, Robinson Township. A 2019 Portland jam forced evacuations with about $1.6M damage to one owner. Grand Rapids historically dynamited jams; modern practice favours tension weirs and ice-control structures.</p>\n  <p><strong>Simulation note:</strong> do not freeze the river uniformly. Shallow slack edges freeze first, faster water stays open, and thaw puts ice in motion.</p>"
+ },
+ {
+  "id": "flood",
+  "title": "Flood behaviour and the crest table",
+  "topics": [
+   "water",
+   "history"
+  ],
+  "reach": "MAINSTEM",
+  "confidence": "official",
+  "tags": "flood stage crest 2013 1904 1985 2018 bankfull major moderate fema floodwall record 21.85",
+  "html": "<p>NWS GDRM4 thresholds: <strong>12 ft bankfull, 18 ft flood, 21 ft moderate, 23 ft major.</strong> Live-check, because rating curves change.</p>\n  <table><tr><th>Date</th><th>Crest</th><th>Why it matters</th></tr>\n  <tr><td>Apr 21, 2013</td><td class=\"num\">21.85 ft</td><td>Record stage. ~700 evacuated in Kent County, ~1,000 from Plaza Towers, over $10M damage, no deaths</td></tr>\n  <tr><td>Feb 25, 2018</td><td class=\"num\">20.67 ft</td><td>Second highest modern crest</td></tr>\n  <tr><td>Mar 1, 1985</td><td class=\"num\">19.64 ft</td><td>Previous record, broken in 2013</td></tr>\n  <tr><td>May 2020</td><td class=\"num\">19.55 ft</td><td>Recent high water</td></tr>\n  <tr><td>1904</td><td class=\"num\">~19.5-20.4 ft</td><td>Largest by volume, about 54,000 cfs. Sources differ by gauge datum</td></tr>\n  <tr><td>Apr 8, 2023</td><td class=\"num\">18.86 ft</td><td>Recent flood-stage event</td></tr></table>\n  <p>By <em>volume</em> the ranking is 1904 &gt; 1905 &gt; 1948 &gt; 1947 &gt; 2013. By <em>stage</em> 2013 is the record. Earliest recorded flood: 1832. The 1904 flood prompted the floodwalls begun in 1911.</p>\n  <p><strong>Never say restoration stops flooding.</strong> FEMA's conditional review and the NRCS analysis found the Lower Reach design is not expected to increase mapped flood risk. That is the correct sentence. Flood risk remains.</p>"
+ },
+ {
+  "id": "quality",
+  "title": "Water quality: sewage conduit to recovering river",
+  "topics": [
+   "water",
+   "history"
+  ],
+  "reach": "MAINSTEM",
+  "confidence": "official",
+  "tags": "cso sewage 12.6 billion gallons 1969 sewer improvement 400 million 59 outfalls 2015 pfas eat safe fish ecoli",
+  "html": "<p>In 1969 as much as <strong>12.6 billion gallons of raw sewage</strong> entered the Grand in a single year. Beginning 1991 the City ran a roughly <strong>$400 million</strong> sewer improvement programme: <strong>59 combined sewer overflow outfalls eliminated</strong>, about 119 miles of new pipe, a 30-million-gallon retention basin. The last outfall was sealed <strong>July 13, 2015</strong> at Washington and Lafayette, more than three years ahead of the state's 2019 mandate. Pre-programme overflows averaged about 10 billion gallons a year. Now zero through those points. Ratepayers finance it through 2042. The treatment plant itself dates to 1931.</p>\n  <p><strong>Still reaching the river:</strong> urban stormwater sediment and road grit, nutrients, bacteria, chloride from road salt, and legacy contaminants.</p>\n  <p><strong>PFAS.</strong> MDHHS tightened Eat Safe Fish thresholds sharply in 2024-25: the Do Not Eat trigger fell from 300 ppb to about 49.6 ppb, and the limitation trigger from 9 ppb to 1.5 ppb. Advisories are <strong>species and reach specific</strong>. Never give eating advice from memory; send people to the current MDHHS guide.</p>\n  <p><strong>Brown water is not automatically a spill.</strong> Turbidity has many causes: storms, bank erosion, bed disturbance, construction. Check monitoring and official incident reports before naming pollution.</p>"
+ },
+ {
+  "id": "fish",
+  "title": "Fish, by guild not by wishlist",
+  "topics": [
+   "life"
+  ],
+  "reach": "MAINSTEM",
+  "confidence": "seasonal",
+  "tags": "fish species steelhead chinook coho salmon walleye smallmouth bass catfish pike sucker redhorse sturgeon guild 107",
+  "html": "<p>The 2011 DNR Grand River Assessment records <strong>107 fish species</strong> in the watershed, 14 of them introduced. State listed: lake sturgeon, river redhorse and cisco are threatened; pugnose shiner is endangered. Two are extirpated: weed shiner (last reported 1941) and American eel.</p>\n  <table><tr><th>Species</th><th>When and where</th></tr>\n  <tr><td>Steelhead</td><td>Fall through spring. Introduced Great Lakes migrant, the biggest angling draw</td></tr>\n  <tr><td>Chinook salmon</td><td>Late summer into fall migration and spawning</td></tr>\n  <tr><td>Coho salmon</td><td>Fall. Do not assume Chinook timing or abundance</td></tr>\n  <tr><td>Walleye</td><td>Year-round river use, spring spawning movements below dams</td></tr>\n  <tr><td>Smallmouth bass</td><td>Warm season, around rock and current breaks. New boulders add habitat</td></tr>\n  <tr><td>Largemouth, sunfish, rock bass</td><td>Slower margins and backwaters, not fast mid-channel</td></tr>\n  <tr><td>Channel and flathead catfish</td><td>Warm-season feeding, deeper slower zones</td></tr>\n  <tr><td>Northern pike</td><td>Slower vegetated habitat in the wider system</td></tr>\n  <tr><td>White sucker, redhorse</td><td>Strong spring movement over gravel. Ecologically important migrants</td></tr>\n  <tr><td>Lake sturgeon</td><td>Rare. State threatened since 1994. Spring spawning window. Never call it common downtown</td></tr></table>\n  <p><strong>Sturgeon population:</strong> LGROW estimates about 100 individuals. Juveniles were confirmed September 8, 2022, proving the river reproduces its own. The GRPM, John Ball Zoo, GVSU and Encompass team hold a USFWS grant of nearly $150,000.</p>\n  <p><strong>Say this:</strong> \"Cooling fall water increases the likelihood of Chinook, coho and steelhead movement.\" <strong>Not this:</strong> \"There are hundreds of salmon jumping here today.\" The second needs eyes on the water.</p>"
+ },
+ {
+  "id": "fishing",
+  "title": "Fishing calendar and access",
+  "topics": [
+   "life",
+   "people"
+  ],
+  "reach": "MAINSTEM",
+  "confidence": "seasonal",
+  "tags": "fishing calendar season salmon run steelhead walleye access sixth street fish ladder brenke license dnr regulations wade wading angler catch",
+  "html": "<table><tr><th>Season</th><th>Target</th></tr>\n  <tr><td>Mar-May</td><td>Steelhead spawning run peak, walleye below dams, suckers</td></tr>\n  <tr><td>Jun-Aug</td><td>Smallmouth, channel and flathead catfish, pike, panfish, carp and bowfishing</td></tr>\n  <tr><td>Sep-Nov</td><td>Chinook and coho, fall steelhead, lake-run browns, walleye</td></tr>\n  <tr><td>Dec-Feb</td><td>Holdover steelhead, walleye</td></tr></table>\n  <p><strong>Timing detail.</strong> Chinook enter late August as water cools; coho follow weeks later and peak mid-to-late September on Webber Dam data. MSU Extension gives 57-61 F as optimum Chinook migration temperature. Steelhead: run starts late September to early October, peaks November, holds through winter, then a large push late February through April with early March often biggest. Skamania summer-runs appear late May into early summer.</p>\n  <p><strong>Access.</strong> Grand Rapids: Sixth Street Dam and Fish Ladder Park on the west bank (built 1974, designed by artist Joseph Kinnebrew). No fishing inside the ladder itself. Lansing: Brenke Fish Ladder in Old Town, built 1981, the sixth in a series letting fish migrate 184 miles from Lake Michigan to Moores Park Dam. Also Portland, Ionia, Lyons, and the Grand Haven pier and channel.</p>\n  <p><strong>Lake sturgeon may not be targeted here.</strong> Release immediately if caught incidentally. Catch-and-release is closed statewide through July 15, opens July 16 on most waters; harvest remains illegal except in a few designated waters. Michigan licence required. DNR 2026 regulations run through March 31, 2027. <strong>Live-check before giving anyone legal advice.</strong></p>\n  <p>Dam removal will disperse the concentrated downtown fishery. Scout new stacking points once the Lower Reach is finished.</p>"
+ },
+ {
+  "id": "mussels",
+  "title": "Mussels: the river’s slow infrastructure",
+  "topics": [
+   "life",
+   "build"
+  ],
+  "reach": "LOWER",
+  "confidence": "official",
+  "tags": "mussel snuffbox relocation 9040 45000 square meters endangered biological opinion knapp street unionid zebra",
+  "html": "<p>Mussels live in and on the bed. They filter water, cycle nutrients and shape microhabitat, and they cannot move out of the way of an excavator. Many native species need a specific host fish for their larvae, which ties fish passage directly to mussel population connectivity.</p>\n  <p>The 2024 Lower Reach survey covered about <strong>45,000 square metres</strong>, roughly eight football fields, and relocated <strong>9,040 mussels</strong>: 6,933 common, 2,069 state listed, and <strong>38 federally endangered snuffbox</strong>. Crews estimated 14,000-15,000 total in the project area. Work ran August 23 to September 13, 2024. The USFWS Biological Opinion of August 14, 2024 found the project not likely to jeopardise the snuffbox with required conservation measures. FEMA issued its Conditional Letter of Map Revision December 11, 2024.</p>\n  <p>A second relocation happened below the <strong>Knapp Street bridge in July 2026</strong>, same reason: bridge work over occupied bed.</p>\n  <ul>\n    <li>Do not animate native mussels swimming around. They are a bed layer tied to substrate, depth, velocity and host access.</li>\n    <li>Disturbance is instant. Recovery is measured in <strong>years</strong>.</li>\n    <li>A good-looking new riffle is not proof the mussel community came back.</li>\n    <li>Native unionids are not zebra mussels. Do not blur them.</li>\n  </ul>"
+ },
+ {
+  "id": "benthos",
+  "title": "Why rock matters: riffle mechanics",
+  "topics": [
+   "life"
+  ],
+  "reach": "LOWER",
+  "confidence": "stable",
+  "tags": "benthic algae periphyton insect larvae crayfish oxygen aeration boundary layer shear riffle food web",
+  "html": "<p>Rock habitat is food-web structure. Periphyton, algae and biofilms colonise boulders and cobble. Insect larvae live between stones. Crayfish use crevices. Small fish feed along seams; big fish use those concentrations.</p>\n  <p>A restored rough channel changes boundary layers, shear stress, oxygen exchange, sediment pockets, light and hiding places, not just the look of the water.</p>\n  <p>NRCS expects increased turbulence <strong>may improve local dissolved oxygen</strong>, especially at low summer flow. Say \"may improve local mixing and aeration.\" Do not promise an oxygen increase: DO also depends on temperature, organic demand and photosynthesis.</p>"
+ },
+ {
+  "id": "wildlife",
+  "title": "Birds, mammals, reptiles, amphibians",
+  "topics": [
+   "life"
+  ],
+  "reach": "CORRIDOR",
+  "confidence": "seasonal",
+  "tags": "birds eagle heron otter mink beaver muskrat turtle frog migratory bobolink wood thrush",
+  "html": "<p>The federal review named migratory birds with potential occurrence: bald eagle, black-billed cuckoo, bobolink, golden-winged warbler, lesser yellowlegs, red-headed woodpecker, rusty blackbird, semipalmated sandpiper, willow flycatcher, wood thrush.</p>\n  <p><strong>\"Potential occurrence\" is not \"standing downtown right now.\"</strong> Treat as a regional seasonal possibility layer unless someone actually saw it.</p>\n  <ul>\n    <li>Great blue herons and other fish-eaters favour shallows and slow edges.</li>\n    <li>Bald eagles use open-water reaches as feeding and travel corridors.</li>\n    <li>Mink and river otter are plausible in the wider system; downtown presence should be observation based.</li>\n    <li>Turtles and frogs need soft banks, wetlands, backwaters and tributary mouths, not hard floodwall edge.</li>\n    <li>Spring and fall migration produce short diversity peaks.</li>\n  </ul>\n  <p>Corridor mammals include beaver, river otter, mink, muskrat, white-tailed deer. Turtles include spiny softshell, northern map, Blanding's, painted and snapping. The mudpuppy matters because it hosts the salamander mussel.</p>"
+ },
+ {
+  "id": "invasive",
+  "title": "Invasives and the barrier problem",
+  "topics": [
+   "life",
+   "build"
+  ],
+  "reach": "UPPER",
+  "confidence": "official",
+  "tags": "sea lamprey invasive zebra mussel round goby phragmites purple loosestrife frogbit barrier glfc",
+  "html": "<p>Sea lamprey are invasive parasites that damage Great Lakes fish populations. <strong>Sixth Street Dam is currently the first major barrier in this reach.</strong> That is why the Upper Reach cannot simply repeat the Lower Reach dam-removal approach: it must remove an aging hazardous structure <em>and</em> keep an effective lamprey barrier.</p>\n  <p>Named in the DNR assessment: common carp, round goby, sea lamprey, zebra mussel, curly-leaf pondweed, Eurasian watermilfoil. In floodplain and bank habitat: emerald ash borer, Dutch elm disease, garlic mustard, phragmites, purple loosestrife. European frogbit is an emerging aquatic invasive under management in the lower river.</p>\n  <p><strong>Watch out:</strong> rusty crayfish figures that circulate online usually belong to the <em>Ontario</em> Grand River, a different river with the same name. Same trap applies to some mussel abundance numbers.</p>\n  <p><strong>Rule:</strong> never optimise a future Sixth Street design for human recreation alone. Lamprey control is a governing Great Lakes fisheries requirement.</p>"
+ },
+ {
+  "id": "indigenous",
+  "title": "Indigenous presence, past and present tense",
+  "topics": [
+   "history",
+   "people"
+  ],
+  "reach": "BASIN",
+  "confidence": "stable",
+  "tags": "odawa anishinaabe ottawa treaty grand river bands homecoming three fires mounds hopewell",
+  "html": "<p>Indigenous presence <strong>predates and continues beyond</strong> settlement. Write it in the present tense where it is present tense.</p>\n  <ul>\n    <li>Hopewell burial mounds along the river are roughly 2,000 years old. Norton Mounds is a National Historic Landmark.</li>\n    <li>Nineteen Ottawa chiefs governed lands from Lake Michigan to Lansing, main village at what is now downtown Grand Rapids.</li>\n    <li>The 1821 Treaty of Chicago and later treaty relationships remain live political and cultural context.</li>\n    <li>The Grand River Bands of Ottawa Indians are a current community, not a historical footnote.</li>\n    <li>Homecoming of the Three Fires is a recurring June gathering at Riverside Park.</li>\n  </ul>\n  <p>Indigenous history here is present tense, not a chapter that ends in 1826. Industrial history is best read as intention versus impact rather than a search for villains.</p>"
+ },
+ {
+  "id": "industrial",
+  "title": "Dams, canals, power and the engineered channel",
+  "topics": [
+   "history",
+   "build"
+  ],
+  "reach": "MAINSTEM",
+  "confidence": "stable",
+  "tags": "campau 1826 sixth street dam canal 1849 electricity 1880 low head dams 1920s floodwall bridges gypsum dredging 300000",
+  "html": "<ul>\n    <li><strong>1826</strong> Louis Campau establishes a trading post at the rapids.</li>\n    <li><strong>1841</strong> Gypsum mining begins near Plaster Creek. Grand Rapids sits on one of North America's richest gypsum formations, with up to six miles of tunnels 85-100 ft below the city. Later reused for mushroom farming, records storage, a data centre and beer storage.</li>\n    <li><strong>1849-1860s</strong> Sixth Street Dam and the mill canals build an industrial water-power system.</li>\n    <li><strong>July 26, 1880</strong> River water power generates electric lighting, which the local historical commission identifies as a national first.</li>\n    <li><strong>1883</strong> The Great Log Jam.</li>\n    <li><strong>1920s-1931</strong> Four downstream low-head dams installed. These are the ones now being removed.</li>\n    <li><strong>1911 onward</strong> Floodwalls begun after 1904.</li>\n  </ul>\n  <p>The NRCS assessment records roughly <strong>300,000 cubic yards</strong> of gravel, cobble and boulder historically dredged out and used as riverfront fill. That is why restoration is not \"uncovering a hidden pristine river.\" It is designing a new stable urban channel that recovers some rapids function using rock, while protecting bridges, flood conveyance and utilities.</p>"
+ },
+ {
+  "id": "logjam",
+  "title": "The Great Log Jam of 1883",
+  "topics": [
+   "history"
+  ],
+  "reach": "MAINSTEM",
+  "confidence": "stable",
+  "tags": "log jam 1883 logs board feet bridges john walsh white friant lumber",
+  "html": "<p>On the morning of <strong>July 26, 1883</strong>, after two weeks of record rain, a roughly seven-mile jam above the Grand Trunk Railroad Bridge broke loose. Over <strong>600,000 logs, about 150 million board feet</strong>, tore out every railroad bridge in the city. Stewart Edward White later estimated the mass at 37 million tons.</p>\n  <p>Lumberjacks at Grand Haven reinforced booms and stopped the logs short of Lake Michigan. Captain John Walsh, a one-armed pile-driver operator born in Canada in 1838, was credited with driving the pilings that halted the jam and saved the timber. His employers gave him a gold watch. No lives lost. Damages over $500,000, roughly $15M today. Within a few years the local lumber era was over.</p>\n  <p>Earlier: log booms were run by firms like White &amp; Friant, who controlled river traffic from about 1866 to 1889. Steamboat service to Grand Haven began in the early 1830s; the first, the <em>Governor Mason</em> (1837), had no whistle, so a bugler announced arrivals. The second, the <em>Owashtanong</em>, reportedly carried the first steamboat whistle made west of Detroit.</p>"
+ },
+ {
+  "id": "timeline",
+  "title": "Full timeline",
+  "topics": [
+   "history",
+   "build"
+  ],
+  "reach": "MAINSTEM",
+  "confidence": "stable",
+  "tags": "timeline chronology dates history milestones",
+  "html": "<table><tr><th>When</th><th>What</th></tr>\n  <tr><td class=\"num\">Millennia</td><td>Indigenous people live, travel, fish and gather in the valley</td></tr>\n  <tr><td class=\"num\">1826</td><td>Louis Campau trading post</td></tr>\n  <tr><td class=\"num\">1832</td><td>Earliest recorded local flood</td></tr>\n  <tr><td class=\"num\">1838</td><td>Ice-jam flood, ice piled 20-30 ft high, river forced into a new channel. First Grand Haven lighthouse</td></tr>\n  <tr><td class=\"num\">1841</td><td>Gypsum mining begins</td></tr>\n  <tr><td class=\"num\">1849-60s</td><td>Sixth Street Dam and canals</td></tr>\n  <tr><td class=\"num\">1850</td><td>Grand Rapids incorporated</td></tr>\n  <tr><td class=\"num\">1859</td><td>Grand Haven south pier construction begins</td></tr>\n  <tr><td class=\"num\">Jul 26, 1880</td><td>Water power generates electric lighting</td></tr>\n  <tr><td class=\"num\">Jul 26, 1883</td><td>Great Log Jam</td></tr>\n  <tr><td class=\"num\">1886 / 1892 / 1915</td><td>Sixth Street Bridge; Blue Bridge span (575 ft); Gillett Bridge</td></tr>\n  <tr><td class=\"num\">1904</td><td>Largest flood by volume, ~54,000 cfs</td></tr>\n  <tr><td class=\"num\">1911</td><td>Floodwalls begun</td></tr>\n  <tr><td class=\"num\">1920s-31</td><td>Four low-head dams installed. Wastewater treatment era begins 1931</td></tr>\n  <tr><td class=\"num\">1962</td><td>Grand Haven Musical Fountain built</td></tr>\n  <tr><td class=\"num\">1969</td><td>12.6 billion gallons of raw sewage in one year</td></tr>\n  <tr><td class=\"num\">1974 / 1981</td><td>Grand Rapids fish ladder; Brenke Fish Ladder, Lansing</td></tr>\n  <tr><td class=\"num\">1985</td><td>Crest 19.64 ft</td></tr>\n  <tr><td class=\"num\">1990 / 2000 / 2010</td><td>Grand River Expedition, source to mouth</td></tr>\n  <tr><td class=\"num\">1991</td><td>Sewer improvement and CSO elimination begins</td></tr>\n  <tr><td class=\"num\">2009</td><td>Grand Rapids WhiteWater organises. ArtPrize begins</td></tr>\n  <tr><td class=\"num\">Apr 21, 2013</td><td>Record crest 21.85 ft</td></tr>\n  <tr><td class=\"num\">Jul 13, 2015</td><td>Final CSO outfall sealed</td></tr>\n  <tr><td class=\"num\">Feb 25, 2018</td><td>Crest 20.67 ft</td></tr>\n  <tr><td class=\"num\">Sep 8, 2022</td><td>Juvenile sturgeon confirmed: the river is reproducing them</td></tr>\n  <tr><td class=\"num\">Aug-Sep 2024</td><td>Lower Reach mussel relocation, 9,040 moved</td></tr>\n  <tr><td class=\"num\">Jun 23, 2025</td><td>EGLE final Lower Reach permit</td></tr>\n  <tr><td class=\"num\">Aug 2025</td><td>City adopts Climate Action and Adaptation Plan</td></tr>\n  <tr><td class=\"num\">Jan 2026</td><td>NRCS Final EA and FONSI</td></tr>\n  <tr><td class=\"num\">Feb 25, 2026</td><td>City awards Lower Reach construction contract</td></tr>\n  <tr><td class=\"num\">Mar 23, 2026</td><td>Federal funding approval announced</td></tr>\n  <tr><td class=\"num\">May 15, 2026</td><td>Acrisure Amphitheater opens, Lionel Richie</td></tr>\n  <tr><td class=\"num\">May 18, 2026</td><td>Ah-Nab-Awen mobilisation begins</td></tr>\n  <tr><td class=\"num\">Jun 1, 2026</td><td>Lower Reach groundbreaking</td></tr>\n  <tr><td class=\"num\">Jul 1, 2026</td><td>In-river work permitted to begin</td></tr>\n  <tr><td class=\"num\">Jul 2027</td><td>Upper Reach Draft EIS anticipated</td></tr>\n  <tr><td class=\"num\">Fall 2027</td><td>Lower Reach expected completion, water and weather dependent</td></tr></table>"
+ },
+ {
+  "id": "grandhaven",
+  "title": "The mouth: Grand Haven",
+  "topics": [
+   "history",
+   "people"
+  ],
+  "reach": "CORRIDOR",
+  "confidence": "stable",
+  "tags": "grand haven lighthouse pier coast guard city musical fountain dewey hill harbour",
+  "html": "<p>Congress funded a lighthouse at the river mouth in 1837; the first, a stone dwelling, went up in 1838. Erosion forced reconstruction on higher ground in 1855. The Detroit &amp; Milwaukee Railroad began the south pier in 1859 to protect its cross-lake ferries. The south pier now runs over 1,400 ft; the inner light dates to 1905, the 1904 outer light was moved back 600 ft in 1907. The two red lights are joined by a catwalk. The Coast Guard stopped maintaining them in 2009; the City owns them and the Grand Haven Lighthouse Conservancy maintains them.</p>\n  <p>Grand Haven is <strong>Coast Guard City, USA</strong> by Act of Congress, November 13, 1998.</p>"
+ },
+ {
+  "id": "lower",
+  "title": "Lower Reach: what is happening in the water",
+  "topics": [
+   "build"
+  ],
+  "reach": "LOWER",
+  "confidence": "official",
+  "tags": "lower reach construction building taplin 14562625 25982101 nrcs mobilization july 1 cofferdam causeway boulder arch riffle j-hook dam removal four dams progress",
+  "html": "<p><strong>Status, December 2026:</strong> the City counts two of the four low-head dams removed in the first season. Work in the river is paused for winter, and the last two dams, just above and just below Bridge Street, are planned for summer 2027.</p>\n  <p>Between <strong>Bridge Street and Fulton Street</strong>. The project removes four low-head dams. The drop is redistributed across <strong>two channel-wide rock grade-control structures</strong>, constructed riffles, bed grading, <strong>125+ habitat boulders</strong> and <strong>three edge / J-hook structures</strong>.</p>\n  <dl class=\"kv\">\n    <dt>Contractor</dt><dd>Taplin, awarded $14,562,625.98 by City Commission, late February 2026 (reported Feb 24-25)</dd>\n    <dt>Ceiling</dt><dd>Total authorised expenditure not to exceed about $25,982,101</dd>\n    <dt>Federal</dt><dd>$11,026,695 NRCS</dd>\n    <dt>Staging</dt><dd>Ah-Nab-Awen Park. Mobilisation May 18, 2026</dd>\n    <dt>In-river</dt><dd>Not before July 1, 2026, so Sixth Street keeps working as a lamprey barrier through the control period</dd>\n    <dt>Duration</dt><dd>Two construction seasons with a winter pause. Expected complete fall 2027</dd>\n    <dt>Footprint</dt><dd>~31.5 acres construction area, ~11.7 acres direct impact, ~6.1 acres permanent riverbed alteration</dd>\n  </dl>\n  <table><tr><th>Feature</th><th>Action</th></tr>\n  <tr><td>Dam 4, near Bridge</td><td>Remove, grade bed upstream</td></tr>\n  <tr><td>Bridge to Gillett</td><td>Bed grading, scattered habitat boulders</td></tr>\n  <tr><td>Dam 3, below Bridge</td><td>Remove</td></tr>\n  <tr><td>Dam 2, above Gillett</td><td>Remove; three boulder arches and constructed riffles. Main grade-control zone</td></tr>\n  <tr><td>Dam 1, above Pearl</td><td>Remove; constructed riffle and habitat boulders</td></tr>\n  <tr><td>Pearl to Fulton</td><td>Habitat boulders, bank vane and J-hook edge features</td></tr></table>\n  <p><strong>Not in the design any more:</strong> purpose-built standing whitewater surf waves. Natural rough water may form around rock at some discharges. Do not render a permanent surf wave.</p>"
+ },
+ {
+  "id": "onsite",
+  "title": "What you will see and hear at the construction site",
+  "topics": [
+   "build"
+  ],
+  "reach": "LOWER",
+  "confidence": "seasonal",
+  "tags": "construction site visual sound excavator causeway turbidity plume closures what does it look like",
+  "html": "<p><strong>See:</strong> excavators and loaders working off temporary rock causeways; dump trucks and rock delivery; boulder and stone stockpiles; localised cofferdam or isolated work zones; hi-vis PPE; fencing and park closures; flow squeezed around temporary access paths; sediment plumes during active bed disturbance; finished rock features appearing section by section.</p>\n  <p><strong>Hear:</strong> diesel equipment, backup alarms, rock impact and placement, trucks on the riverfront, radio comms, and the river's own sound changing as new rough-water features come alive.</p>\n  <p><strong>Access:</strong> the work zone between Bridge Street and Fulton Street is closed to the public, on the water and on the bank paths inside the fencing. The bridges stay open, and they are the best viewpoints. Rain does not automatically stop work.</p>\n  <p><strong>Turbidity is not pollution.</strong> A brown plume below the work is construction sediment under monitoring, not a spill.</p>"
+ },
+ {
+  "id": "matrix",
+  "title": "Before, during, after",
+  "topics": [
+   "build"
+  ],
+  "reach": "LOWER",
+  "confidence": "planned",
+  "tags": "before during after matrix hydraulics safety passage recreation sound visual discharge low moderate high",
+  "html": "<table><tr><th>System</th><th>Before</th><th>During</th><th>Expected after</th></tr>\n  <tr><td>Hydraulics</td><td>Four uniform drops, pooled backwater</td><td>Causeways redirect local flow</td><td>Distributed grade control, riffles, velocity diversity</td></tr>\n  <tr><td>Safety</td><td>Recirculating low-head rollers</td><td>Work-zone exclusions</td><td>Rollers gone. Current, rock, cold and high water still dangerous</td></tr>\n  <tr><td>Fish passage</td><td>Four barriers Fulton to Bridge</td><td>Temporary disturbance</td><td>Improved passage Fulton toward Sixth Street</td></tr>\n  <tr><td>Mussels</td><td>Existing bed community</td><td>Relocation, sediment control</td><td>Multi-year recolonisation</td></tr>\n  <tr><td>Look</td><td>Smooth sheets cut by straight dam lines</td><td>Industrial landscape</td><td>Irregular rock and riffle texture, broken water</td></tr>\n  <tr><td>Sound</td><td>Traffic plus concentrated drops</td><td>Equipment and rock placement</td><td>Distributed river sound across rough water</td></tr>\n  <tr><td>Recreation</td><td>Dam and bank constraints</td><td>Reduced access</td><td>More varied fishing, wading, paddling. Flow dependent</td></tr></table>\n  <p><strong>How it looks by discharge.</strong> Low: rock tops and boulder fields exposed, small fast tongues, individual riffles legible. Moderate: strongest rapids readability, whitewater lines, boulder wakes, seams and eddies distinct. High: rocks submerge, river reads broad and continuous, rough water increases but geometry hides. Flood: do not glamorise. Model volume, debris, pier turbulence, inundated edges and closures.</p>"
+ },
+ {
+  "id": "upper",
+  "title": "Upper Reach: a decision tree, not a plan",
+  "topics": [
+   "build"
+  ],
+  "reach": "UPPER",
+  "confidence": "scenario",
+  "tags": "upper reach sixth street dam removed removal eis glfc army corps alternatives draft eis july 2027 20 million barrier lamprey future decision",
+  "html": "<p><strong>Ann Street to Bridge Street.</strong> The Great Lakes Fishery Commission leads a federal Environmental Impact Statement with the US Army Corps of Engineers. The EIS resumed in spring 2026; scoping included an April 22 meeting with comments closing May 22.</p>\n  <p>Alternatives on the table:</p>\n  <ol><li>No action</li><li>Fixed barrier at the present Sixth Street location</li><li>Adjustable barrier at the present location</li><li>Fixed barrier about half a mile upstream</li><li>Adjustable barrier about half a mile upstream</li><li>Fixed barrier about a mile upstream</li><li>Adjustable barrier about a mile upstream</li></ol>\n  <p><strong>Draft EIS anticipated July 2027.</strong> Over $20 million in federal funding is identified for a new lamprey barrier, but no alternative and no construction schedule are selected.</p>\n  <p><strong>Do not render as fact:</strong> Sixth Street Dam already removed; a specific barrier already chosen; an upstream location finalised; a construction start year; uninterrupted fish passage through the lamprey control point. Any of those is a labelled SCENARIO only.</p>"
+ },
+ {
+  "id": "climate",
+  "title": "Climate: a wider operating envelope",
+  "topics": [
+   "water",
+   "build"
+  ],
+  "reach": "BASIN",
+  "confidence": "planned",
+  "tags": "climate change projection warming precipitation variability drought flood mid-century",
+  "html": "<p>City projections: average air temperature about <strong>3-5 F warmer by mid-century</strong>, summers 4-7 F warmer, days above 90 F rising from about 7.9 a year historically to roughly 20-38, annual precipitation already up about 16 percent, potentially up another 3 inches by mid-century, more winter precipitation falling as rain, and the heaviest 1 percent of events producing substantially more rain.</p>\n  <table><tr><th>Signal</th><th>River response</th></tr>\n  <tr><td>Hotter summers</td><td>Longer warm-water windows, thermal stress, human heat exposure</td></tr>\n  <tr><td>More intense rain</td><td>Sharper discharge, turbidity and debris pulses</td></tr>\n  <tr><td>More winter rain</td><td>More rain-on-snow high-water scenarios</td></tr>\n  <tr><td>Variable freeze/thaw</td><td>Less continuous ice does not remove moving-ice or jam hazard</td></tr>\n  <tr><td>Dry summer spells</td><td>Lower base flow, warmer water, less cool refuge</td></tr>\n  <tr><td>Shifted thermal seasons</td><td>Migration and spawning timing moves rather than following a date</td></tr></table>\n  <p>The concept is <strong>greater variability</strong>, not \"the river only gets higher.\" Projections are long-term distributions. They never predict a specific future Tuesday.</p>"
+ },
+ {
+  "id": "events",
+  "title": "Annual events versus one-offs",
+  "topics": [
+   "people"
+  ],
+  "reach": "DOWNTOWN",
+  "confidence": "official",
+  "tags": "events annual calendar coast guard festival cleanup world of winter artprize dam jam regatta expedition paddlefest happening this month upcoming when",
+  "html": "<p><strong>Confirmed annual.</strong></p>\n  <table><tr><th>Event</th><th>When</th><th>Note</th></tr>\n  <tr><td>Grand Regatta</td><td>June</td><td>Grand Rapids Rowing. June 13, 2026, 1,000 m sprint, Michigan State Games</td></tr>\n  <tr><td>Homecoming of the Three Fires</td><td>June</td><td>June 13-14, 2026, Riverside Park</td></tr>\n  <tr><td>Summer Science &amp; Leadership</td><td>July</td><td>July 6-17, 2026. Students study sturgeon, mussels, aquatic ecology</td></tr>\n  <tr><td>Grand Haven Coast Guard Festival</td><td>Late Jul to early Aug</td><td>10 days around Coast Guard Day. Founded 1924, first festival 1937. 350,000+ attend</td></tr>\n  <tr><td>GRPM Grand River Adventure</td><td>Mid-August</td><td>Aug 15, 2026, 4th annual</td></tr>\n  <tr><td>Mayors' Grand River Cleanup</td><td>September</td><td>WMEAC. 2026 kickoff Sept 19. Billed Michigan's largest river cleanup</td></tr>\n  <tr><td>Dam Jam</td><td>Late September</td><td>Brenke Fish Ladder, Lansing. New $3.5M amphitheatre, ~350 seats</td></tr>\n  <tr><td>ArtPrize</td><td>Late Sep to Oct</td><td>~19 days. Began 2009, biennial since 2018</td></tr>\n  <tr><td>World of Winter</td><td>Jan to Mar 1</td><td>Largest free winter festival in the US. 2026 ran Jan 9 to Mar 1</td></tr>\n  <tr><td>Musical Fountain</td><td>Nightly, Memorial Day to Labor Day</td><td>Grand Haven, Dewey Hill, since 1963</td></tr>\n  <tr><td>Fourth of July</td><td>Jul 4</td><td>Fireworks over the river, Grand Rapids and Grand Haven</td></tr></table>\n  <p><strong>Rare or one-off.</strong> The <strong>Grand River Expedition</strong> is a source-to-mouth paddle roughly every ten years: 1990 (launched by Verlen Kruger), 2000, 2010 (largest, ~300 paddlers, 54 completing 220+ miles). A 2020 edition was cancelled by COVID. Return to the River, Paddlefest, River for All, snow snake competitions, luminary bike rides and the Ionia and Flat River cleanups run as programmes or occasional events. Confirm dates with organisers each year.</p>\n  <p><strong>Rule:</strong> a regatta has a date. A salmon run has a probability window and a yearly strength. Do not write them the same way.</p>"
+ },
+ {
+  "id": "records",
+  "title": "Records and genuine superlatives",
+  "topics": [
+   "people",
+   "history"
+  ],
+  "reach": "BASIN",
+  "confidence": "stable",
+  "tags": "record fish state record chinook essex black buffalo world record musical fountain artprize log jam longest",
+  "html": "<table><tr><th>Record</th><th>Detail</th></tr>\n  <tr><td>Chinook salmon</td><td>46.06 lb, 43.5 in, 1978, Grand River, Kent County, angler Ray Essex of Grand Rapids. Held the Michigan record until Aug 7, 2021</td></tr>\n  <tr><td>Black buffalo</td><td>46.54 lb, 38.5 in, 2018, Grand River, Ottawa County, by bow. Current state record. A prior 33.25 lb record also came from the Grand (2004)</td></tr>\n  <tr><td>Longest river in Michigan</td><td>The Grand, 252 miles. Confirmed</td></tr>\n  <tr><td>Great Log Jam 1883</td><td>One of the largest logjams in US history</td></tr>\n  <tr><td>Grand Haven Musical Fountain</td><td>Built 1962 for about $50,000. World's largest musical fountain of its kind until the Bellagio opened in 1998</td></tr>\n  <tr><td>ArtPrize</td><td>World's largest art competition. 2009 purse $449,000 including a $250,000 first prize to Ran Ortner</td></tr>\n  <tr><td>Record flood</td><td>21.85 ft, April 21, 2013</td></tr>\n  <tr><td>Gypsum</td><td>One of the richest gypsum-bearing formations in North America under the city</td></tr></table>\n  <p><strong>Careful:</strong> Michigan's state-record flathead catfish (64.46 lb, 2025) came from Plum Creek in Monroe County, not the Grand, despite Grand Rapids coverage. The all-time record lake sturgeon (193 lb, 1974) came from Mullett Lake.</p>"
+ },
+ {
+  "id": "trivia",
+  "title": "Trivia worth knowing",
+  "topics": [
+   "people",
+   "history"
+  ],
+  "reach": "MAINSTEM",
+  "confidence": "stable",
+  "tags": "trivia fun facts ford gypsum drinking water bridges blue bridge artprize steamboat whistle",
+  "html": "<ul>\n    <li><strong>Nobody drinks the Grand.</strong> Grand Rapids draws from Lake Michigan through an intake nearly a mile offshore; it pumped river water from 1912 until about 1990. Lansing uses ~125 groundwater wells in the Saginaw Aquifer. Jackson uses 16 wells in the Marshall Aquifer.</li>\n    <li>The <strong>Blue Bridge</strong> is the 1892 Grand Rapids &amp; Indiana Railroad span, about 575 ft, one of Michigan's longest truss bridges, converted to pedestrian use in the 1980s and painted its signature blue.</li>\n    <li>The <strong>Sixth Street Bridge</strong> (1886, wrought iron) is a designated historic landmark. The <strong>Gillett Bridge</strong> (1915) was an interurban railway crossing.</li>\n    <li><strong>Gerald and Betty Ford</strong> are buried on the grounds of the Ford Presidential Museum, on the west bank downtown.</li>\n    <li>Gypsum tunnels under the city have held mushrooms, microfilmed legal records for about 70 percent of Michigan counties, a data centre and Founders beer. Mining subsidence sank a section of US-131 in the 1990s.</li>\n    <li>An ArtPrize entry once floated a school-of-fish mobile on a rocky islet between the Blue Bridge and Pearl Street.</li>\n    <li>Six-foot, century-old lake sturgeon still swim here.</li>\n    <li><strong>Déjà vu:</strong> 47 years before the current work, Ah-Nab-Awen Park was also a construction zone.</li>\n    <li>An LGROW Plaster Creek cleanup in July 2026 pulled <strong>seventeen shopping carts</strong> out of a tributary.</li>\n  </ul>"
+ },
+ {
+  "id": "devel",
+  "title": "Riverfront development: the human river",
+  "topics": [
+   "people",
+   "build"
+  ],
+  "reach": "DOWNTOWN",
+  "confidence": "official",
+  "tags": "amphitheater acrisure development greenway trail millage marine corps reserve center gvsu brownfield",
+  "html": "<p>The channel is not the only thing changing. Development alters what the river <em>feels like</em> without changing discharge at all.</p>\n  <ul>\n    <li><strong>Acrisure Amphitheater</strong> opened May 15, 2026. 12,000 seats, about $184M, Lionel Richie headlining with The War and Treaty and Brian Vander Ark. Anchors roughly 31 acres of riverfront redevelopment with up to 10 acres of new recreation space and a nearly four-acre Green Ribbon.</li>\n    <li>The former <strong>Marine Corps Reserve Center</strong>, 3.5 acres at 1863 Monroe Ave NW, went to federal auction: opened $1.525M on July 13, 2026, pushed to $2.8M after 47 bids under a 24-hour soft close, against an original $4.9M asking price.</li>\n    <li>A proposed <strong>20-story riverfront apartment tower</strong> is seeking transformational brownfield incentives.</li>\n    <li><strong>GVSU</strong> trustees approved buying riverfront property immediately south of the Seidman College of Business.</li>\n    <li><strong>August 4, 2026 millages</strong> in Ada Township, Plainfield Township and Ottawa County each affect the Grand River Greenway. Only Ottawa's ballot language says \"greenways,\" but all three fund trails and parks along it.</li>\n    <li>Greenway construction underway along <strong>Cannonsburg Road</strong>, led by Kent County Parks.</li>\n  </ul>\n  <p>A digital twin should keep a separate <strong>human intensity layer</strong>: pedestrians, bikes, event crowds, amplified sound, night lighting, closures, staging, fishing density, rowing density.</p>"
+ },
+ {
+  "id": "traps",
+  "title": "What people get wrong about the river",
+  "topics": [
+   "water",
+   "build",
+   "life"
+  ],
+  "reach": "MAINSTEM",
+  "confidence": "stable",
+  "tags": "errors mistakes wrong corrections myths accuracy safe safety depth deep pristine spill flood claim",
+  "html": "<div class=\"trap\"><span class=\"bad\">\"The river is 10 feet deep, the gauge says 10 ft.\"</span>Stage is relative to a datum. Say the gauge reads X ft; actual depth varies across the channel.</div>\n  <div class=\"trap\"><span class=\"bad\">\"They're removing Sixth Street Dam right now.\"</span>Active work removes four <em>downstream</em> low-head dams in the Lower Reach. Sixth Street is a separate Upper Reach question still in federal EIS.</div>\n  <div class=\"trap\"><span class=\"bad\">\"They're building a surf wave.\"</span>Not in the authorised design. Describe flow-dependent whitewater around rock structures.</div>\n  <div class=\"trap\"><span class=\"bad\">\"Restoration means it will never flood.\"</span>Say it is modelled not to increase mapped flood risk. Then use live NWS data.</div>\n  <div class=\"trap\"><span class=\"bad\">\"There are sturgeon here today.\"</span>Needs observation. Say habitat and passage improvements target sturgeon, and spring is the likely spawning window.</div>\n  <div class=\"trap\"><span class=\"bad\">\"Fish from the Grand are safe to eat.\"</span>Advisories are species and reach specific. Live-check MDHHS.</div>\n  <div class=\"trap\"><span class=\"bad\">\"The river has returned to its natural state.\"</span>Say restored habitat and processes inside an altered urban channel.</div>\n  <div class=\"trap\"><span class=\"bad\">\"Brown water means a spill.\"</span>Turbidity has many causes. Check storms, construction monitoring and official incident reports.</div>\n  <div class=\"trap\"><span class=\"bad\">\"It's warm out, so the river is warm.\"</span>Spring water lags air by many degrees. Use live water temperature.</div>\n  <div class=\"trap\"><span class=\"bad\">\"Salmon run every October 1.\"</span>Biological timing varies. Use temperature, flow and date as a probability window.</div>"
+ },
+ {
+  "id": "under",
+  "title": "What is under the river",
+  "topics": [
+   "water",
+   "history"
+  ],
+  "reach": "BASIN",
+  "confidence": "stable",
+  "tags": "under underneath below beneath layers geology rock bedrock limestone gypsum mine shale fill sediment bed strata ground",
+  "html": "<p>From the water down, through downtown:</p>\n  <table><tr><th>Layer</th><th>What it is</th></tr>\n  <tr><td>Water</td><td>A few feet deep in most of the channel, deeper in pools. Depth changes with flow. Gage height is not depth.</td></tr>\n  <tr><td>Riverbed</td><td>Originally limestone ledges, gravel, cobble and boulder. After dredging, finer sediment pooled behind the dams. The Lower Reach rebuilds a coarse rock bed.</td></tr>\n  <tr><td>Riverfront fill</td><td>Roughly 300,000 cubic yards of gravel, cobble and boulder dredged from the river and used to build up and extend the banks. It narrowed the channel.</td></tr>\n  <tr><td>River and glacial deposits</td><td>Sand, gravel and silt left by the river and by meltwater at the end of the last ice age.</td></tr>\n  <tr><td>Limestone bedrock</td><td>Mississippian-age limestone. Its ledges are the reason the rapids fell fast and loud.</td></tr>\n  <tr><td>Michigan Formation</td><td>Shale, limestone and gypsum. Grand Rapids sits on one of North America's richest gypsum deposits; mining began near Plaster Creek around 1841.</td></tr>\n  <tr><td>Gypsum mines</td><td>Up to about six miles of tunnels roughly 85 to 100 feet down under parts of the metro area, mostly southwest of downtown. Later used for mushrooms, microfilmed county records, a data centre and Founders beer.</td></tr></table>\n  <p>The 3D model at the top of the page shows these layers on the sides of the block and in the cross-section. Depths there are schematic.</p>"
+ },
+ {
+  "id": "eras",
+  "title": "How the downtown river changed, era by era",
+  "topics": [
+   "history",
+   "build"
+  ],
+  "reach": "MAINSTEM",
+  "confidence": "stable",
+  "tags": "change changed through the years eras history timeline before after dams rapids engineered restored model 3d evolution",
+  "html": "<table><tr><th>Era</th><th>What the river looked like</th></tr>\n  <tr><td>Before 1826</td><td>About 18 ft of fall over roughly a mile of limestone ledges. White water nearly bank to bank. Anishinaabe homeland, Odawa village at the rapids.</td></tr>\n  <tr><td>1849 to 1880</td><td>A dam at Sixth Street and a mill canal turn the rapids into water power. River power lights the city July 26, 1880.</td></tr>\n  <tr><td>1883</td><td>The Great Log Jam: over 600,000 logs break loose and take out every railroad bridge.</td></tr>\n  <tr><td>1911 to 1931</td><td>Floodwalls after the 1904 flood, about 300,000 cubic yards dredged into riverfront fill, four low-head dams below Sixth Street. The rapids become a staircase of pools.</td></tr>\n  <tr><td>1969</td><td>As much as 12.6 billion gallons of raw sewage in one year through combined sewer outfalls.</td></tr>\n  <tr><td>1991 to 2015</td><td>All 59 outfalls sealed, the last on July 13, 2015. Fish ladder since 1974. Record crest 21.85 ft in 2013; the walls held.</td></tr>\n  <tr><td>2026</td><td>Lower Reach construction: causeways, turbidity curtains, a cofferdam, staging at Ah-Nab-Awen. Sixth Street Dam stays.</td></tr>\n  <tr><td>Fall 2027, expected</td><td>The four dams' drop spread across two rock grade-control structures, riffles, 125 plus boulders and three J-hooks. No surf wave.</td></tr>\n  <tr><td>After 2027</td><td>Upper Reach undecided. Seven alternatives in the federal EIS; Draft EIS anticipated July 2027.</td></tr></table>\n  "
+ },
+ {
+  "id": "sources",
+  "title": "Where the facts come from",
+  "topics": [
+   "water",
+   "history",
+   "build"
+  ],
+  "reach": "BASIN",
+  "confidence": "stable",
+  "tags": "sources bibliography usgs nws nrcs egle dnr mdhhs grpm whitewater citations",
+  "html": "<ul>\n    <li>USGS 04119000 and 04118564: live discharge, stage, temperature, water quality</li>\n    <li>NOAA / NWS gauge GDRM4: flood thresholds, forecasts, historic crests</li>\n    <li>NWS Grand Rapids 1991-2020 climate normals</li>\n    <li>USDA NRCS, Lower Grand River Habitat Restoration Final EA, January 2026</li>\n    <li>Grand Rapids WhiteWater: project design, funding, permits, mussels, EIS status</li>\n    <li>City of Grand Rapids: contract award Feb 2026, funding approval Mar 2026, sewer improvement, wastewater, climate plan, River for All</li>\n    <li>Michigan EGLE: permits and biological assessments</li>\n    <li>Michigan DNR: 2026 fishing regulations (through Mar 31, 2027), Grand River Assessment 2011, species records</li>\n    <li>MDHHS Eat Safe Fish</li>\n    <li>Great Lakes Fishery Commission and USACE: Upper Reach EIS</li>\n    <li>Grand River Bands of Ottawa Indians</li>\n    <li>Grand Rapids Public Museum, History Grand Rapids, Junior League historical markers</li>\n    <li>LGROW, WMEAC, Grand Rapids Rowing, Grand River Network River Reader</li>\n  </ul>\n  <p>Base research compiled August 1, 2026. Construction, regulations, advisories and hydrology are time sensitive and get refreshed by the weekly deep dive.</p>"
+ }
+]

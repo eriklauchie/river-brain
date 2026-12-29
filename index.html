@@ -15,14 +15,29 @@ if(/^#(model|twin|places|placelist|imd|mounds|study|reader|indian-mounds-drive)\
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to the page</a>
+<a class="skip" href="#diagram">Skip the map</a>
+<main id="main">
+
+<!-- The interactive map. It has its own header, so the page's header comes after it.
+     js/explorer.js gives the frame its address and keeps links like #city/9 working from this page. -->
+<section id="river-explorer" aria-label="River Brain interactive map">
+  <iframe id="explorer" title="Explore the Grand River" allowfullscreen></iframe>
+  <script src="js/explorer.js"></script>
+  <nav id="river-links" aria-label="Map views">
+    <a class="down" href="#diagram">More below <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+    <div class="views">
+      <a id="fullmap" href="river-explorer/index.html#map">Full screen</a><a href="#city/7">City 3D</a><a href="#river">River 3D</a><a href="#rocks">Boulder arches</a><a href="#photos">Photos</a><a href="#history">River history</a><a href="#underwater/7">Underwater</a><a href="#bank/6">Riverbank</a><a href="#night">Michigan at night</a>
+    </div>
+  </nav>
+  <noscript><p class="fine">The map needs JavaScript. <a href="https://engage.grandrapidsmi.gov/lowerreach">City project updates</a></p></noscript>
+</section>
+
 <header class="top">
   <a class="logo" href="#main">River Brain</a>
   <nav aria-label="Page sections">
-    <a href="#work">The work</a><a href="#map">Map</a><a href="#now">River now</a><a href="#life">Wildlife</a><a href="#ask">Ask</a><a href="#facts">Facts</a>
+    <a href="#work">The work</a><a href="#map">Satellite &amp; project list</a><a href="#now">River now</a><a href="#life">Wildlife</a><a href="#ask">Ask</a><a href="#facts">Facts</a>
   </nav>
 </header>
-<main id="main">
 
 <section class="hero band" id="diagram" aria-labelledby="h1">
   <div class="hero-head">
@@ -56,7 +71,7 @@ if(/^#(model|twin|places|placelist|imd|mounds|study|reader|indian-mounds-drive)\
 
 <section class="mapsec" id="map" aria-labelledby="h-map">
   <div class="band maphead">
-    <h2 id="h-map">The live map</h2>
+    <h2 id="h-map">Satellite &amp; project list</h2>
     <p>The dams, the new rock and the two river gauges, plus every Grand River Greenway project from Lowell to Grandville. The moment you pick here is the same one as in the diagram.</p>
     <div class="ctl">
       <div class="seg" id="mapview" role="group" aria-label="Map view">

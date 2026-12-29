@@ -50,7 +50,7 @@ nav,button{pointer-events:auto}
 h2,p{margin:0}
 #status h2{font-size:clamp(2rem,3.65vw,4.5rem);font-weight:700;letter-spacing:-.055em;line-height:1.08;margin:4px 0 7px}
 #phaseText{font-size:clamp(1rem,1.12vw,1.25rem);line-height:1.35;color:var(--fg)}
-#timeline{position:absolute;bottom:var(--bt);left:var(--pad);right:var(--pad);height:var(--track);display:flex;align-items:flex-start;gap:clamp(35px,5vw,94px)}
+#timeRail{position:absolute;bottom:var(--bt);left:var(--pad);right:var(--pad);height:var(--track);display:flex;align-items:flex-start;gap:clamp(35px,5vw,94px)}
 #play{background:#ffda55;color:#102544;border-radius:50%;width:48px;height:48px;margin-top:5px;flex:none}
 #play i svg{width:19px;height:19px;fill:currentColor}
 .track{position:relative;height:100%;flex:1;margin-right:43px;touch-action:none;cursor:pointer}
@@ -115,7 +115,7 @@ output{color:#ffda55;font-weight:700}
 #content .controls button+button{background:#e0e8ed;color:#153864}
 #content .footnote{font-size:.82rem;border-top:1px solid #12264430;padding-top:15px}
 body.detail #backdrop{background:none;pointer-events:none}
-body.detail header,body.detail #status,body.detail #tools,body.detail #turn,body.detail #timeline,body.detail h1{visibility:hidden}
+body.detail header,body.detail #status,body.detail #tools,body.detail #turn,body.detail #timeRail,body.detail h1{visibility:hidden}
 body.detail .pin{pointer-events:none}
 body.detail #drawer{bottom:auto;max-height:calc(100% - 35px - var(--top) - var(--bt));top:50%;transform:translateY(-50%);animation:none}
 body.detail #drawerTop{padding-bottom:3px}
@@ -153,7 +153,7 @@ body.detail #exitFocus{display:flex}
  #status h2{font-size:clamp(1.85rem,7.9vw,2.7rem);margin:4px 0 5px}
  #phaseText{font-size:1rem}
  #eyebrow{font-size:.75rem}
- #timeline{gap:24px}#play{width:37px;height:37px;margin-top:4px}#play i svg{width:15px;height:15px}
+ #timeRail{gap:24px}#play{width:37px;height:37px;margin-top:4px}#play i svg{width:15px;height:15px}
  .track{margin-right:20px}#marks b:nth-child(even){display:none}
  .step{font-size:.81rem;white-space:normal;line-height:1.1;padding-top:33px;width:24%;min-height:0;max-width:69px}
  .step span{display:block}
@@ -175,7 +175,7 @@ body.detail #exitFocus{display:flex}
  .brand{font-size:.9rem}.brand svg{width:36px}
  header{top:8px}.pill{height:34px;font-size:.84rem}
  #status{bottom:calc(var(--track) + var(--bt) + 6px);max-width:34vw}#status h2{font-size:1.55rem}#eyebrow{font-size:.73rem}#phaseText,.place,#turn{display:none}
- #timeline{gap:42px}.track{margin-right:35px}.step{font-size:.83rem;padding-top:28px;min-height:43px;white-space:nowrap}.step span{display:inline}
+ #timeRail{gap:42px}.track{margin-right:35px}.step{font-size:.83rem;padding-top:28px;min-height:43px;white-space:nowrap}.step span{display:inline}
  #tools{bottom:calc(var(--track) + var(--bt) + 8px);left:auto}#clock{font-size:0;gap:0;width:40px}#play{width:36px;height:36px}
  .pin{font-size:.8rem;padding:6px 8px;gap:5px}#lighting{bottom:calc(var(--track) + var(--bt) + 57px)}
  body.detail #drawer,#drawer{top:8px;right:8px;bottom:8px;left:auto;width:43%;max-height:calc(100% - 16px);height:auto;transform:none;border-radius:17px}

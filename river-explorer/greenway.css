@@ -4,7 +4,7 @@ header{z-index:3}
 .scope button{padding:0 17px;height:36px;border-radius:30px;gap:7px;font-size:.91rem;white-space:nowrap}
 .scope i svg,#areaNav svg{width:17px;height:17px}
 .scope button[aria-pressed=true],#areaNav button[aria-pressed=true],.mapTools #mapList.isFiltered{color:#102544;background:#ffda55}
-#exploreAll,.wideView :is(#work,#tools,#status,#turn,#timeline,#callouts,#no3d,#lighting),.vista :is(#turn,#views,#pins,#timeline,#callouts,#status,h1){display:none}
+#exploreAll,.wideView :is(#work,#tools,#status,#turn,#timeRail,#callouts,#no3d,#lighting),.vista :is(#turn,#views,#pins,#timeRail,#callouts,#status,h1){display:none}
 .vista #sky{filter:saturate(.9)}
 #angles{position:absolute;left:var(--pad);bottom:calc(28px + var(--bt));padding:8px;gap:12px;background:#0c203bec;border:1px solid #ffffff47;color:white;border-radius:21px;box-shadow:0 8px 24px #051a3525}
 #angles button{width:42px;height:42px;border-radius:50%;background:#fff1;justify-content:center}

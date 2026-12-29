@@ -23,7 +23,7 @@
 .chrono #turn{position:absolute;left:auto;transform:none;right:var(--edge);bottom:calc(var(--bt) + var(--track) + 88px);width:44px;height:44px;display:flex;border:1px solid #ffffff54;background:#102452cc;color:#fff}
 .chrono #turn.on{background:white;color:#263f89}
 .chrono #turn span{display:none}
-.chrono #timeline{left:var(--edge);right:var(--edge);gap:15px;align-items:flex-start;padding-top:10px;border-top:1px solid #b0cef13a}
+.chrono #timeRail{left:var(--edge);right:var(--edge);gap:15px;align-items:flex-start;padding-top:10px;border-top:1px solid #b0cef13a}
 .chrono #eraWindow{padding:0 52px}
 .chrono #play{margin-top:4px;width:52px;height:52px;background:white;color:#233c83}
 .chrono #play svg{height:20px;width:20px}
@@ -60,7 +60,7 @@
  .chrono #backInTime{font-size:.82rem;padding:7px 10px}
  .chrono #eraSkip{margin-left:auto}
  .chrono #phaseText{font-size:.89rem;line-height:1.21}
- .chrono #timeline{gap:4px;padding-top:9px}
+ .chrono #timeRail{gap:4px;padding-top:9px}
  .chrono #play{width:42px;height:42px;margin-top:5px}
  .chrono #play svg{width:17px;height:17px}
  .chrono #track{min-width:864px}
@@ -91,7 +91,7 @@
  .chrono #eraSkip{display:none}
  .chrono #status h2{font-size:1.12rem}
  .chrono #phaseText,.chrono #turn,.chrono #eraLocation span{display:none}
- .chrono #timeline{padding-top:1px}
+ .chrono #timeRail{padding-top:1px}
  .chrono #play{width:40px;height:40px}
  .chrono .step{font-size:.86rem;min-height:46px;padding-top:33px}
  .chrono #tools #clock span{display:none}

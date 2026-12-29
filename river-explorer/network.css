@@ -42,7 +42,7 @@ body.pastRiver #tools #today{margin-right:auto}
 #backInTime i svg{width:14px;height:14px}
 #status h2{font-size:clamp(1.88rem,3.05vw,3.9rem);letter-spacing:-.042em}
 #phaseText{font-size:clamp(.94rem,1.08vw,1.18rem)}
-#timeline{gap:9px;align-items:flex-start}
+#timeRail{gap:9px;align-items:flex-start}
 #eraWindow{position:relative;flex:1;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;height:100%;padding:0 42px;touch-action:pan-x}
 #eraWindow::-webkit-scrollbar{display:none}
 #track{min-width:860px;width:100%;margin:0;touch-action:pan-x}

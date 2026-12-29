@@ -249,3 +249,13 @@ window.riverTop=url=>{
 };
 return {place,work,figures,fact,loadFacts,checked,status,words,why,opened,closed,toPage,ready,host,datesOf,factsOf,sourcesOf}
 })();
+
+/* The screen itself never scrolls, only the lists inside it. A link such as #timeline shares its
+   name with a box in the page, so the browser can jump to that box and push the screen up. Put it
+   back, except while someone types, when a phone moves the page to clear its keyboard. */
+document.addEventListener('scroll',e=>{
+ const app=document.getElementById('app'),root=document.scrollingElement;
+ if(e.target!==document&&e.target!==app)return;
+ if(document.activeElement?.matches('input,textarea,select'))return;
+ for(const el of [root,app])if(el&&(el.scrollTop||el.scrollLeft))el.scrollTo(0,0)
+},true);

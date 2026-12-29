@@ -125,6 +125,25 @@ await test('the page forwards the map\'s addresses and keeps its own', () => {
   for(const id of ['diagram', 'figure', 'work', 'map', 'upper', 'now', 'life', 'ask', 'facts', 'log']) assert(page.includes('id="' + id + '"'), 'the page lost #' + id);
   assert(page.indexOf('id="river-explorer"') < page.indexOf('class="top"') && page.indexOf('class="top"') < page.indexOf('id="diagram"'));
 });
+await test('a link to a view moves the map, and never loads this page inside its own frame', () => {
+  const at = 'https://riverbrain.carbonstories.us/', heard = {}, on = {};
+  const w = {URL, setTimeout, clearTimeout, innerHeight:900, history:{replaceState(){}}, location:new URL(at), addEventListener:(k, f) => { heard[k] = f; }};
+  let inner = '';
+  /* like a browser: an address handed to the frame's location is read against the page that hands it over */
+  const spot = {get hash(){ return new URL(inner).hash; }, replace(to){ inner = new URL(to, w.location.href).href; }};
+  const frame = {contentWindow:{location:spot, history:{replaceState(){}}, addEventListener(){}}, set src(to){ inner = new URL(to, at).href; },
+    addEventListener:(k, f) => { on[k] = f; }, scrollIntoView(){}, getBoundingClientRect:() => ({bottom:900})};
+  w.document = {baseURI:at, getElementById:id => id === 'explorer' ? frame : null, addEventListener(){}};
+  vm.runInNewContext(read('js/explorer.js'), w);
+  assert.equal(inner, at + 'river-explorer/index.html#map');
+  on.load();
+  for(const view of ['rocks', 'city/7', 'river', 'photos', 'history', 'night']){
+    w.location.hash = '#' + view; heard.hashchange();
+    assert.equal(inner, at + 'river-explorer/index.html#' + view);
+  }
+  w.location.hash = ''; heard.hashchange();
+  assert.equal(inner, at + 'river-explorer/index.html#map');
+});
 await test('shared addresses open the page that holds the map', async () => {
   assert.equal(live.rbShare('photos/abc'), 'https://riverbrain.carbonstories.us/#photos/abc');
   assert.equal(live.rbShare('#map'), 'https://riverbrain.carbonstories.us/');

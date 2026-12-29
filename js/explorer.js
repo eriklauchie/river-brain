@@ -21,8 +21,9 @@ const inside = () => { try{ return frame.contentWindow.location.hash.slice(1); }
 function show(view){
   used = false; last = view === 'map' ? '' : view;
   if(!ready){ frame.src = HOME + '#' + view; return; }
-  /* replace, so the page's own step in the Back list is the only one */
-  try{ frame.contentWindow.location.replace('#' + view); }catch{ frame.src = HOME + '#' + view; }
+  /* replace, so the page's own step in the Back list is the only one. It needs the map's whole
+     address: a bare '#city/7' is read against this page, which would load this page in its own frame. */
+  try{ frame.contentWindow.location.replace(new URL(HOME + '#' + view, document.baseURI).href); }catch{ frame.src = HOME + '#' + view; }
 }
 
 addEventListener('hashchange', () => {

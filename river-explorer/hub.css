@@ -16,7 +16,7 @@
 #app header nav button:hover{background:#ffffff18}
 #app header nav #askOpen:hover{background:white}
 #app header nav svg{height:21px;width:21px}
-body.bank :is(#scene,#status,#callouts,#turn,#tools,#angles,#timeline,#lighting,#eraPins,#historic,#sky,#groundMap,.shading,#exitFocus),body.noNames :is(#eraPins,#areaPins,#atlasMarks),body.noNames:not(.detail) #callouts{display:none!important}
+body.bank :is(#scene,#status,#callouts,#turn,#tools,#angles,#timeRail,#lighting,#eraPins,#historic,#sky,#groundMap,.shading,#exitFocus),body.noNames :is(#eraPins,#areaPins,#atlasMarks),body.noNames:not(.detail) #callouts{display:none!important}
 body.bank #scene+canvas{display:none!important}
 .atlas #leftRail{position:absolute;top:var(--uiTop);left:var(--edge);display:flex;align-items:flex-start;flex-direction:column;gap:9px}
 #leftRail button,#skyDial,#mediaBar,.pinPreview{background:var(--chip);color:var(--text);box-shadow:var(--shadow);border:1px solid var(--rule)}

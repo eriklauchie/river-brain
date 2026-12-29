@@ -23,8 +23,8 @@ h1,.scope,body #exploreAll{display:none!important}
 :is(.chrono,.orbital).bright{--fg:#fff;--accent:#aaeaff;--dim:#f0f7ff;--low:#cce9ff73;--glass:#0c2249b8}
 .bright:is(.chrono,.orbital) #play{background:white;color:#173985}
 .bright #callouts .pin,.bright #eraPins .pin{background:#1c3985;color:white}
-:is(.atlas,.dive) :is(.shading,#status,#turn,#tools,#angles,#timeline,#callouts,#historic,#eraPins,#lighting,#exitFocus),
-.orbital:not(.detail) :is(#timeline,#status),.atlas:not(.showModel) #scene,.atlas:not(.showModel) #scene+canvas,.dive #scene,.dive #scene+canvas{visibility:hidden!important;pointer-events:none!important}
+:is(.atlas,.dive) :is(.shading,#status,#turn,#tools,#angles,#timeRail,#callouts,#historic,#eraPins,#lighting,#exitFocus),
+.orbital:not(.detail) :is(#timeRail,#status),.atlas:not(.showModel) #scene,.atlas:not(.showModel) #scene+canvas,.dive #scene,.dive #scene+canvas{visibility:hidden!important;pointer-events:none!important}
 .orbital:not(.detail):not(.vista) #tools,.orbital:not(.detail) #turn{bottom:calc(28px + var(--bt))}
 .orbital:not(.detail) #turn{left:var(--pad);transform:none}
 .orbital:not(.detail) #lighting{bottom:calc(90px + var(--bt))}

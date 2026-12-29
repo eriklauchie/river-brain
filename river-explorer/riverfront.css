@@ -1,5 +1,5 @@
 /* The river path shares the map's palette. Keep camera controls independent of the playback speed. */
-body.shore :is(#scene,#cityFallback,#relief,#status,#callouts,#turn,#tools,#angles,#timeline,#lighting,#eraPins,#historic,#sky,#groundMap,.shading,#exitFocus,h1){display:none!important}
+body.shore :is(#scene,#cityFallback,#relief,#status,#callouts,#turn,#tools,#angles,#timeRail,#lighting,#eraPins,#historic,#sky,#groundMap,.shading,#exitFocus,h1){display:none!important}
 #shore{position:absolute;inset:calc(var(--top) + var(--bar)) 0 0;z-index:2;overflow:hidden;background:#afcbd1;--p:clamp(12px,2.15vw,32px)}
 #shoreScene{display:block;width:100%;height:100%;touch-action:none;outline-offset:-4px;cursor:grab}
 #shoreScene:active{cursor:grabbing}

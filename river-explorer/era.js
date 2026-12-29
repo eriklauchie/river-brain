@@ -48,7 +48,7 @@ window.riverEra=(()=>{
  const [prev,next]=skip.children;
  prev.onclick=()=>setPhase(riverIndex-1);next.onclick=()=>setPhase(riverIndex+1);
  $('steps').setAttribute('aria-label','Choose an illustrated period');
- $('timeline').setAttribute('role','region');$('timeline').setAttribute('aria-label','River timeline');
+ $('timeRail').setAttribute('role','region');$('timeRail').setAttribute('aria-label','River timeline');
  const steps=Array.from($('steps').children);
  // The wide label distinguishes the forecast from completed work.
  steps[9].textContent='2027 plan';steps[10].textContent='Proposal';

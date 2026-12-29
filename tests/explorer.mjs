@@ -108,6 +108,11 @@ await test('without the live files the panels say what the map ships', async () 
   assert.deepEqual(JSON.parse(w.run('JSON.stringify(corridorData.stops)')), w.shipped);
   for(let i = 0; i < w.stops.length; i++) assert(w.riverDetails.place(i).includes('<h2>'));
 });
+await test('no box on the map screen is named like the timeline link, which would scroll the page to it', () => {
+  const html = readFileSync(new URL('../river-explorer/index.html', import.meta.url), 'utf8');
+  assert.ok(!/\bid="timeline"/.test(html));
+});
+
 await test('the moments on the timeline use the project record', () => {
   const info = JSON.parse(live.run('JSON.stringify(stageInfo)'));
   project.stages.forEach((s, i) => { assert.equal(info[i][1], s.label + ' · ' + s.when); assert.equal(info[i][3], s.text); });

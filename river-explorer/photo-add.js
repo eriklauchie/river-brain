@@ -66,6 +66,7 @@ window.photoAdd=(()=>{
      it.meta=meta;it.taken=meta.capturedAt||'';it.date=day(it.taken);
      if(meta.lat!=null&&meta.lng!=null){if(riverContent.valid(meta.lng,meta.lat))it.gps={lat:meta.lat,lng:meta.lng};else it.outside=true}
      if(!KINDS[meta.type])throw say('Pick a JPEG, HEIC, PNG, WebP or DNG photo.');
+     if(meta.type==='tiff'&&!/\.(dng|tiff?)$/i.test(it.name))throw say('Pick a JPEG, HEIC, PNG, WebP or DNG photo.'); // Other raw files start the same way.
      if(file.size>MAX)throw say('This file is over 100 MB.')
    }).catch(e=>{it.state='bad';it.error=e.say||'This file could not be read.'}).then(paint);
    chain=chain.then(async()=>{
@@ -96,13 +97,14 @@ window.photoAdd=(()=>{
  /* Shared photos taken close by on another day */
  function mates(it){
    const at=base(it);
-   return at?R.mates(at,it.date,[...SIDES.map(k=>S[k]?.old?.id),...(it.old?R.pairsOf(it.old.id).flatMap(p=>[p.before,p.after]):[])]):[]
+   return at?R.mates(at,dated(it),[...SIDES.map(k=>S[k]?.old?.id),...(it.old?R.pairsOf(it.old.id).flatMap(p=>[p.before,p.after]):[])]):[]
  }
  const news=()=>[S.before,S.after,...S.singles].filter(it=>it&&!it.old);
  const ready=()=>news().filter(it=>it.state==='ready');
  const lost=()=>ready().filter(it=>!spot(it));
  const both=()=>good(S.before)&&good(S.after);
  const dirty=()=>!!S&&news().some(it=>it.state!=='bad');
+ const dated=it=>R.okDay(it.date)?it.date:'';
  const nameAt=p=>p?R.nearest(p)?.name||'':'';
  function autoTitle(){
    const old=S.before?.old||S.after?.old;
@@ -110,14 +112,14 @@ window.photoAdd=(()=>{
  }
 
  /* The sheet */
- const face=()=>'<div class="psFacts" hidden><label class="psDate"><span>Date</span><input type="date" min="1840-01-01" max="2100-01-01"></label><button type="button" class="psToday" hidden>Today</button><p class="psWhere"></p><button type="button" class="psPin">'+icon('MapPin')+'<span></span></button></div>';
+ const face=()=>'<div class="psFacts" hidden><label class="psDate"><span>Date</span><input type="date" min="'+R.FIRST+'"></label><button type="button" class="psToday" hidden>Today</button><p class="psWhere"></p><button type="button" class="psPin">'+icon('MapPin')+'<span></span></button></div>';
  const slot=side=>'<section class="psSlot" data-side="'+side+'" aria-label="'+NAME[side]+' photo"><div class="psTile"><div class="psArt"></div><b class="psTag">'+NAME[side]+'</b><input type="file" accept="'+ACCEPT+'" aria-label="Take or pick the '+side+' photo"><button type="button" class="psClear" aria-label="Clear the '+side+' photo" hidden>'+icon('X')+'</button></div>'+face()+'</section>';
  function build(){
    sheet=document.createElement('dialog');sheet.id='photoSheet';sheet.setAttribute('aria-label','Add photos');
    sheet.innerHTML='<div class="psTop"><b>Add photos</b><button type="button" id="psClose" aria-label="Close">'+icon('X')+'</button></div>'+
     '<div id="psScroll"><fieldset id="psBody"><div class="psMain"><div class="psSlots">'+slot('before')+slot('after')+'</div><div id="psNotes" aria-live="polite"></div></div>'+
     '<div class="psRest"><label class="psField" id="psTitleRow"><span>Title</span><input type="text" id="psTitle" maxlength="120" autocomplete="off" enterkeyhint="done"></label>'+
-    '<label class="psSwitch"><span><b>Show to everyone</b><small id="psShowNote"></small></span><input type="checkbox" role="switch" id="psShow"><i aria-hidden="true"></i></label>'+
+    '<label class="psSwitch" id="psShowRow"><span><b>Show to everyone</b><small id="psShowNote"></small></span><input type="checkbox" role="switch" id="psShow"><i aria-hidden="true"></i></label>'+
     '<div id="psSingles"></div><div class="psMore">'+icon('Plus')+'<span>Add single photos</span><input type="file" multiple accept="'+ACCEPT+'" id="psMany" aria-label="Add single photos"></div></div></fieldset></div>'+
     '<div id="psFoot"><div id="psBar" hidden><i></i></div><p id="psSay" role="status"></p><button type="button" id="psSign" hidden>Sign in</button><button type="button" id="psSave">Save</button></div>'+
     '<div id="psAsk" role="alertdialog" aria-labelledby="psAskText" hidden><div><b id="psAskText"></b><button type="button" id="psStay">Keep editing</button><button type="button" id="psLeave">Leave</button></div></div>';
@@ -158,10 +160,10 @@ window.photoAdd=(()=>{
    const at=spot(it),box=el.querySelector('.psFacts'),input=el.querySelector('.psDate input'),where=el.querySelector('.psWhere'),pin=el.querySelector('.psPin');
    box.hidden=it.state==='bad'||it.state==='reading'&&!it.meta;if(box.hidden)return;
    if(input.value!==it.date)input.value=it.date;
-   input.disabled=!!it.old;
-   el.querySelector('.psDate').classList.toggle('need',!it.date);
-   el.querySelector('.psDate span').textContent=it.date?'Date':'No date in this photo';
-   el.querySelector('.psToday').hidden=!!it.date||!!it.old;
+   input.disabled=!!it.old;input.max=R.lastDay();
+   el.querySelector('.psDate').classList.toggle('need',!dated(it));
+   el.querySelector('.psDate span').textContent=dated(it)?'Date':it.date?'Check this date':'No date in this photo';
+   el.querySelector('.psToday').hidden=!!dated(it)||!!it.old;
    const why=it.outside?'This location is outside Michigan.':'No location in this photo.',borrowed=at?.from;
    where.classList.toggle('need',!at);
    where.innerHTML=!at?esc(why):borrowed?(base(it)?'':esc(why)+' ')+'Using the '+NAME[borrowed]+' spot.':'<b>'+R.coords(at)+'</b> <span>'+esc(R.near(at))+'</span>';
@@ -177,8 +179,10 @@ window.photoAdd=(()=>{
      el.classList.toggle('full',!!it?.pic);el.querySelector('.psClear').hidden=!it;
      if(it)facts(el,it);else el.querySelector('.psFacts').hidden=true
    }
-   if(!S.titled){S.title=autoTitle();if(document.activeElement!==$('psTitle'))$('psTitle').value=S.title}
+   const auto=autoTitle();$('psTitle').placeholder=auto||'Title';
+   if(!S.titled){S.title=auto;if(document.activeElement!==$('psTitle'))$('psTitle').value=auto}
    $('psTitleRow').hidden=!good(S.before)&&!good(S.after);
+   $('psShowRow').hidden=!news().some(good); // Photos already here keep their own setting.
    $('psShow').checked=S.show;
    const hidden=both()&&S.show&&[S.before,S.after].some(it=>it.old&&!it.old.show);
    $('psShowNote').textContent=!S.show?'Only the team can see these.':hidden?'The photo already here is team only, so visitors will not see the pair.':'Visitors can see the photos and where they were taken.';
@@ -189,8 +193,8 @@ window.photoAdd=(()=>{
    const rows=[],a=good(S.before),b=good(S.after);
    if(S.note)rows.push('<p>'+esc(S.note)+'</p>');
    if(a&&b){
-     const gap=apart(),A=a.taken&&day(a.taken)===a.date?a.taken:a.old?.capturedAt||a.date,B=b.taken&&day(b.taken)===b.date?b.taken:b.old?.capturedAt||b.date;
-     if(a.date&&b.date&&(a.date>b.date||a.date===b.date&&A.length>10&&B.length>10&&A>B))rows.push('<p>The After photo is older.</p>'+choice('swap',icon('MoveHorizontal')+'Swap'));
+     const gap=apart(),x=dated(a),y=dated(b),A=a.taken&&day(a.taken)===a.date?a.taken:a.old?.capturedAt||a.date,B=b.taken&&day(b.taken)===b.date?b.taken:b.old?.capturedAt||b.date;
+     if(x&&y&&(x>y||x===y&&A.length>10&&B.length>10&&A>B))rows.push('<p>The After photo is older.</p>'+choice('swap',icon('MoveHorizontal')+'Swap'));
      if(gap>FAR)rows.push('<p>These were taken '+R.far(gap)+' apart.</p><div class="psPick" role="group" aria-label="Which spot to use">'+choice('use:both','Keep both spots',S.use==='both')+(b.old?'':choice('use:before','Use the Before spot',S.use==='before'))+(a.old?'':choice('use:after','Use the After spot',S.use==='after'))+'</div>');
      if(a.state==='ready'&&b.state==='ready')rows.push(choice('line',icon(lined()?'Check':'Layers2')+(lined()?'Lined up':'Line up')))
    }else if(a||b){
@@ -218,7 +222,8 @@ window.photoAdd=(()=>{
      }
      const el=it.el,art=el.querySelector('.psArt'),name=el.querySelector('.psName'),html=it.pic?image(it.pic):it.state==='bad'?icon('X'):'<span class="psWait">Reading</span>';
      if(art.dataset.html!==html){art.innerHTML=html;art.dataset.html=html}
-     if(!it.titled){it.title=nameAt(spot(it))||S.place?.title||'';if(document.activeElement!==name)name.value=it.title}
+     const auto=nameAt(spot(it))||S.place?.title||'';name.placeholder=auto||'Title';
+     if(!it.titled){it.title=auto;if(document.activeElement!==name)name.value=auto}
      name.hidden=it.state==='bad';facts(el,it);
      let list='';
      if(it.state==='bad')list='<p class="psBad">'+esc(it.error)+'</p>';
@@ -230,7 +235,7 @@ window.photoAdd=(()=>{
    const save=$('psSave'),n=ready().length,wait=news().filter(it=>it.state==='reading').length,miss=lost().length,pair=both();
    $('psBody').disabled=S.saving;sheet.classList.toggle('saving',S.saving);$('psBar').hidden=!S.saving;
    if(S.saving)return save.disabled=true;
-   $('psSign').hidden=S.problem?.status!==401;
+   $('psSign').hidden=S.problem?.status!==401||!(S.problem.login||R.state.login);
    save.disabled=!!wait||!(n||pair);
    save.textContent=wait?'Reading':miss>1?'Drop '+miss+' pins':miss?'Drop a pin':S.problem?'Try again':n>2||n>1&&!pair?'Save '+n+' photos':n===1&&!pair?'Save this photo':'Save';
    $('psSay').textContent=S.problem?S.problem.message:wait?'Reading '+wait+(wait>1?' photos':' photo'):miss>1?'One pin can place them all.':n===1&&!pair&&!S.singles.length?'Add the '+(S.before?'after':'before')+' photo, or save this one alone.':'';
@@ -279,16 +284,17 @@ window.photoAdd=(()=>{
      try{return await run()}catch(e){
        if(S!==mine)throw STOP;
        if(e.status!==0)throw e;
-       if(check){const found=await check();if(found)return found}
+       $('psSay').textContent='Connection dropped. Trying again';
+       const found=await(check||R.signedIn)();if(found)return found;
        if(n===2)throw e;
-       $('psSay').textContent='Connection dropped. Trying again';await pause(n?5000:1800);
+       await pause(n?5000:1800);
        if(S!==mine)throw STOP
      }
    }
  }
  function record(it){
    const at=spot(it),slot=sideOf(it),title=((slot?S.title:it.title)||'').trim()||nameAt(at)||'Grand River';
-   return {title,capturedAt:it.date&&it.date===day(it.taken)?it.taken:it.date,lat:+at.lat.toFixed(6),lng:+at.lng.toFixed(6),placed:at.placed,heading:it.meta.heading??null,show:S.show}
+   return {title,capturedAt:dated(it)&&it.date===day(it.taken)?it.taken:dated(it),lat:+at.lat.toFixed(6),lng:+at.lng.toFixed(6),placed:at.placed,heading:it.meta.heading??null,show:S.show}
  }
  async function send(it,i,n,mine){
    const files={original:it.file,view:it.view,thumb:it.thumb},total=it.file.size+it.view.size+it.thumb.size;let done=0;
@@ -304,8 +310,9 @@ window.photoAdd=(()=>{
    }
    const now=record(it);
    if(!it.saved){
-     const mineIs=async()=>{await R.load('now');return R.state.photos.find(p=>p.original&&p.original.endsWith('/'+it.up.original.split('/').pop()))};
-     try{it.saved=await again(()=>R.addPhoto({...it.up,...now,w:it.w,h:it.h}),mine,mineIs)}catch(e){if(e.status===404)it.up={};throw e}
+     /* The answer can get lost after the photo was kept. Then it is already in the list. */
+     const mineIs=async()=>{await R.signedIn();return R.state.photos.find(p=>p.original.endsWith('/'+it.up.original)&&p.title===now.title&&p.capturedAt===now.capturedAt&&R.metres(p,now)<1)};
+     try{it.saved=await again(()=>R.addPhoto({...it.up,...now,w:it.w,h:it.h}),mine,mineIs)}catch(e){if(e.status===400||e.status===404)it.up={};throw e} // A file went missing there: send them all again.
    }else{
      const changes=Object.fromEntries(Object.entries(now).filter(([k,v])=>it.sent[k]!==v));
      if(Object.keys(changes).length)it.saved=await again(()=>R.editPhoto(R.photo(it.saved.id)||it.saved,changes),mine)
@@ -319,6 +326,7 @@ window.photoAdd=(()=>{
    paint();
    let awake;try{awake=await navigator.wakeLock?.request('screen')}catch{}
    try{
+     if(!R.state.team)await R.signedIn();
      const items=ready();let pair=null;
      for(const [i,it] of items.entries()){await send(it,i,items.length,mine);if(S!==mine)throw STOP}
      const id=it=>it.old?.id||it.saved.id;

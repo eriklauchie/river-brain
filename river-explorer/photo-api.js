@@ -33,6 +33,10 @@ window.riverPhotos=(()=>{
  const mates=(at,date,skip=[])=>!date?[]:state.photos.filter(p=>p.capturedAt&&p.capturedAt.slice(0,10)!==date.slice(0,10)&&!skip.includes(p.id))
    .map(p=>({p,m:metres(at,p)})).filter(o=>o.m<=60).sort((a,b)=>a.m-b.m).slice(0,2).map(o=>o.p);
 
+ /* A day a photo can have. The server takes nothing that is still to come. */
+ const FIRST='1840-01-01',lastDay=()=>new Date(Date.now()+864e5).toISOString().slice(0,10);
+ const okDay=v=>/^\d{4}-\d\d-\d\d$/.test(v||'')&&v>=FIRST&&v<=lastDay();
+
  /* Dates stay in the camera's own local time. No zone is ever added. */
  function when(value,clock){
    const p=/^(\d{4})-(\d\d)-(\d\d)(?:T(\d\d):(\d\d))?/.exec(value||'');if(!p)return '';
@@ -89,13 +93,18 @@ window.riverPhotos=(()=>{
    if(!r.ok||!answer)throw new Problem(r.ok?500:r.status,answer);
    return answer
  }
+ /* The server hangs up on a large upload from anyone not signed in, which looks like a dropped connection. This tells the two apart. */
+ async function signedIn(){
+   await load('now');
+   if(!state.team&&!state.offline)throw new Problem(401,{login:state.login})
+ }
  const TYPES={jpeg:'image/jpeg',png:'image/png',webp:'image/webp',heic:'image/heic',tiff:'image/tiff'};
  /* XHR, because fetch cannot say how much has gone up. A stall of a minute counts as a dropped connection. */
  function upload(kind,file,name,type,progress,signal){
    return new Promise((ok,no)=>{
      const x=new XMLHttpRequest();let clock;
      const wait=ms=>{clearTimeout(clock);clock=setTimeout(()=>x.abort(),ms)};
-     x.open('POST',root+'/file?kind='+kind+'&name='+encodeURIComponent(name.slice(-120)));
+     x.open('POST',root+'/file?kind='+kind+'&name='+encodeURIComponent(name.slice(-120).replace(/^[\udc00-\udfff]/,'')));
      x.setRequestHeader('Content-Type',TYPES[type]||'application/octet-stream');
      x.upload.onprogress=e=>{wait(60000);progress(e.loaded)};x.upload.onload=()=>wait(180000);
      x.onload=()=>{clearTimeout(clock);const a=parse(x.responseText);x.status>=200&&x.status<300&&typeof a?.file==='string'?ok(a.file):no(new Problem(x.status<300?500:x.status,a))};
@@ -112,7 +121,7 @@ window.riverPhotos=(()=>{
  const keepPhoto=p=>keep(state.photos,photo,p),keepPair=p=>keep(state.pairs,pair,p);
  const gone=error=>{if(error.status!==404)throw error};
  return {
-   state,load,upload,metres,nearest,near,far,coords,when,mates,photo:photoOf,
+   state,load,signedIn,upload,okDay,lastDay,FIRST,metres,nearest,near,far,coords,when,mates,photo:photoOf,
    pair:id=>state.pairs.find(p=>p.id===id),
    pairsOf:id=>state.pairs.filter(p=>p.before===id||p.after===id),
    addPhoto:async body=>keepPhoto((await send('POST','/photos',body)).photo),

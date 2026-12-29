@@ -191,7 +191,7 @@ window.shotMap=(()=>{
  const start=p=>({id:p.id,title:p.title,date:day(p.capturedAt),spot:null,show:p.show});
  function form(p,note){
    return '<form id="photoEdit" class="editBox"><label class="psField"><span>Title</span><input type="text" id="editTitle" maxlength="120" autocomplete="off" value="'+esc(draft.title)+'"></label>'+
-    '<label class="psField"><span>Date</span><input type="date" id="editDate" min="1840-01-01" max="2100-01-01" value="'+esc(draft.date)+'"></label>'+
+    '<label class="psField"><span>Date</span><input type="date" id="editDate" min="'+R.FIRST+'" max="'+R.lastDay()+'" value="'+esc(draft.date)+'"></label>'+
     '<div class="editSpot"><span>'+(draft.spot?'<b>New spot</b> ':'')+esc(R.near(draft.spot||p))+'</span>'+pill('move','Move pin','MapPin')+'</div>'+
     '<label class="psSwitch"><span><b>Show to everyone</b><small>Visitors can see this photo and where it was taken.</small></span><input type="checkbox" role="switch" id="editShow"'+(draft.show?' checked':'')+'><i aria-hidden="true"></i></label>'+
     '<p class="editNote" role="status">'+esc(note)+'</p><div class="filmActions"><button type="submit" class="main"><span>Save</span></button>'+pill('cancel','Cancel')+pill('remove','Remove','','quiet')+'</div></form>'

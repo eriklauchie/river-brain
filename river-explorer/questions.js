@@ -27,8 +27,15 @@ function guide(q){
    return result((obs.value?obs.value+' '+obs.unit+' · ':'')+obs.title,a,'gauge/'+id,'See chart',obs.when,'https://waterdata.usgs.gov/monitoring-location/USGS-'+(['00065','00060'].includes(id)?'04119000':'04118564')+'/')
  }
  if(has(/sixth|6th|lamprey|upper reach/))return dam('Sixth Street Dam',P.upper.text);
- if(has(/rock|boulder|arches|riffle|j hook|whitewater/))return result('At Gillett Bridge','Short boulder crests sit upstream of the footbridge. The exposed rocks cover part of the channel. Three J-hooks sit along the west bank farther downstream.','rocks','See the rocks',project,P.sources.city.url);
- if(has(/dam|construct|restor|remov|build|how many remain|dredg|next|happening|work zone|progress|project|when.*finish/))return dam('Two removed · Two remain','Crews removed dams 1 and 2 in 2026. Dams 3 and 4 at Bridge Street are planned for removal in summer 2027. Sixth Street is a separate project.');
+ if(has(/rock|boulder|arches|riffle|j ?hook|whitewater/)){
+   const [key,dest]=has(/hook/)?['jhooks','city/6']:has(/habitat/)?['boulders','city/3']:['arches','rocks'],f=P.features[key];
+   return result(f.name+' · '+f.tag,f.text,dest,'See it in 3D',project,P.sources[[].concat(f.src)[0]].url)
+ }
+ if(has(/dam|construct|restor|remov|build|how many remain|dredg|next|happening|work zone|progress|project|when.*finish/)){
+   const ahead=has(/next|finish|2027/)&&P.stages[nowStage+1],end=P.next.find(x=>x.f==='riffle');
+   if(ahead)return dam(stageInfo[nowStage+1][1],ahead.text+(end?' '+end.what+': '+end.when+'. '+end.text:''));
+   return dam(P.figures[0].n+' dams removed',P.headline+' '+P.stages[nowStage].text+' Sixth Street Dam is a separate project.')
+ }
  if(has(/muskrat|duck|bird|heron|mammal|mallard|bank|wildlife|animal/))return animal('Along the bank','Look for a swimming muskrat and mallards in the shallows. Try June for ducklings and a hunting great blue heron.','bank/6');
  if(has(/salmon|chinook/))return animal('Fall run','Chinook return from Lake Michigan in late summer and fall. September and October are good months to explore their upstream migration.','underwater/10/riffle');
  if(has(/sturgeon/))return animal('Lake sturgeon','Watch the bottom in the spring riffle. These uncommon visitors use four sensory barbels to search for food.','underwater/5/riffle');
@@ -52,6 +59,10 @@ function guide(q){
    if(n>score){best=stop;score=n}
  }
  if(best)return result(best.name,best.blurb,'place/'+best.id,'See on map',best.place,best.sources?.[0]||'');
+ const known=riverDetails.fact(words);
+ if(known)return result(known.title,known.text,'','','River Brain facts',site+'#c-'+known.id);
+ const n=words.length?corridorData.stops.findIndex((s,i)=>words.every(w=>riverDetails.words(i).includes(w))):-1;
+ if(n>=0){const s=corridorData.stops[n];return result(s.name,riverDetails.why(n,words)||s.blurb,'place/'+s.id,'See on map',s.place,s.sources?.[0]||'')}
  return result('Try the full river guide','I couldn’t match that to the observations, places or history in this map. Ask the full River Brain service for a researched answer.','','','River Brain · Ask',site+'#ask');
 }
 window.riverGuide=guide;
@@ -85,6 +96,7 @@ function more(idx,button){
  const timer=setTimeout(finish,65000)
 }
 window.askRiver=()=>{
+ riverDetails.loadFacts();
  panel('ask','<span class="kicker">Grand River · Field guide</span><h2>Ask the river</h2><form id="askLocal"><input id="question" maxlength="500" aria-label="Your river question" placeholder="What’s happening on the river?" required autocomplete="off"><button aria-label="Ask">'+icon('Send')+'</button></form><div class="askIdeas">'+prompts.map(q=>'<button>'+esc(q)+'</button>').join('')+'</div><div id="askLog" aria-live="polite"></div><p class="meta">Quick answers use the map, seasonal guide and dated readings.</p><div class="sources"><a href="'+site+'#ask" target="_blank" rel="noopener">Full River Brain service '+icon('ExternalLink')+'</a></div>');
  drawer.setAttribute('aria-label','Ask the river');
  const input=$('question');

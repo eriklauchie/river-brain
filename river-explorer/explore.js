@@ -10,7 +10,7 @@ window.riverUI=(()=>{
    if(section)closePanel();timePanel(false);playing(false);spinSet(false);
    if(vista>=0)setVista(-1);
    if(wideView)classic.switchView(false);
-   if(riverIndex<0)setPhase(2,true);
+   if(riverIndex<0)setPhase(nowStage,true);
    if(mode!=='shore')window.greenway3D?.stop();
    if(mode!=='dive')riverLife.stop();
    if(mode!=='bank')window.riverBank?.stop();
@@ -24,7 +24,7 @@ window.riverUI=(()=>{
    if(!window.exploring){init();recenter();atlas.redraw=true;adjust()}
  }
  function focusCity(){
-   setMode('orbital');history.replaceState(null,'','#downtown');setPhase(2,true);light(riverClimate.solar);
+   setMode('orbital');history.replaceState(null,'','#downtown');setPhase(nowStage,true);light(riverClimate.solar);
  }
  function zoomOut(){
    setMode('atlas');atlas.open('downtown');atlas.move({...atlas.cam,k:atlas.cam.k*.56})
@@ -32,7 +32,7 @@ window.riverUI=(()=>{
  function applyHash(){
    let id=location.hash.slice(1);
    if(id==='river'||id.startsWith('river/')){setMode('shore');greenway3D.start(id.split('/')[1]);return true}
-   if(id.startsWith('city/')){setMode('orbital');light(riverClimate.solar);setPhase(2,true);setVista(clamp(parseInt(id.split('/')[1])||0,0,perspectives.length-1));return true}
+   if(id.startsWith('city/')){setMode('orbital');light(riverClimate.solar);setPhase(nowStage,true);setVista(clamp(parseInt(id.split('/')[1])||0,0,perspectives.length-1));return true}
    if(id==='bank'||id.startsWith('bank/')){
      setMode('bank');riverBank.start(Math.min(12,Math.max(1,parseInt(id.split('/')[1])||riverClimate.month)));return true
    }
@@ -40,7 +40,7 @@ window.riverUI=(()=>{
      setMode('dive');riverLife.start(+id.split('/')[1],id.split('/')[2]);return true
    }
    if(id==='history'||id.startsWith('history/')||id.startsWith('timeline/')||id==='timeline'){
-     setMode('chrono');light(riverClimate.solar);if(id==='timeline'){setPhase(2,true);return true}
+     setMode('chrono');light(riverClimate.solar);if(id==='timeline'){setPhase(nowStage,true);return true}
      return false
    }
    if(id.startsWith('parks/tour')||id.startsWith('greenway/tour')){
@@ -54,23 +54,22 @@ window.riverUI=(()=>{
    setMode('atlas');atlas.open(id==='night'?'michigan':v);
    if(id==='work')updateList('done');
    if(id==='ask')askRiver();
-   if(id==='photos'||id==='content'||id==='compare')shotMap.show(id==='compare');
+   const [top,item]=id.split('/');
+   if(['photos','content','compare'].includes(top))window.shotMap?.show?.(top==='compare',item);
    if(id==='night'){window.changeLight(22);history.replaceState(null,'','#night')}
    if(id==='now')$('readings').querySelector('button')?.click();
    if(id.startsWith('place/')){const n=stops.findIndex(s=>s.id===id.slice(6));if(n>=0){atlas.focus(n);place(n)}}
    return true
  }
- const status={anchor:'Place',completed:'Completed',construction:'Construction project',upcoming:'Upcoming',future:'Planned or studied'};
+ const {status}=riverDetails;
  const target={66:'park',67:'rapids',69:'rapids',71:'hooks',72:'blue',73:'blue',74:'rapids'};
  function place(i,back){
    let s=stops[i];if(!s)return;
    if(!body.classList.contains('atlas')){setMode('atlas');atlas.open('resume')}
    let where=riverStretch.locate(i),isOxford=i===84||s.name==='Oxford Trail Bridge';
-   modal(s.name,'<span class="kicker">'+clean(s.place)+'</span><h2>'+clean(s.name)+'</h2><p>'+clean(s.blurb)+'</p>'+
-     '<div class="controls">'+button('loc',i,'Center map')+button('jump','river/'+i,'River 3D')+(isOxford?button('jump','parks/tour/7','Oxford Trail tour'):'')+(target[i]?button('city',target[i],'View in 3D'):'')+'</div>'+
-     '<p class="meta">'+clean(status[s.status])+' · Approximate location. Check current access with the project team.</p>'+
-     '<div class="sources">'+(s.sources||[]).filter(x=>/^https:\/\//.test(x)).slice(0,2).map(x=>'<a href="'+clean(x)+'" target="_blank" rel="noopener">'+clean(new URL(x).hostname)+icon('ExternalLink')+'</a>').join('')+
-     '<a target="_blank" rel="noopener" href="'+mapsAt(where,17)+'">Satellite view on Google Maps '+icon('ExternalLink')+'</a></div>');
+   modal(s.name,riverDetails.place(i,'<div class="controls">'+button('loc',i,'Center map')+button('jump','river/'+i,'River 3D')+(isOxford?button('jump','parks/tour/7','Oxford Trail tour'):'')+(target[i]?button('city',target[i],'View in 3D'):'')+'</div>',
+     '<a target="_blank" rel="noopener" href="'+mapsAt(where,17)+'">Satellite view on Google Maps'+icon('ExternalLink')+'</a>'));
+   riverDetails.opened(i,back);
    if(back){$('previous').hidden=false;$('previous').innerHTML=icon('ChevronLeft')+'Find a place'}
  }
  let phrase='',area='all',filter='all';
@@ -82,10 +81,13 @@ window.riverUI=(()=>{
    function render(){
      phrase=input.value;area=region.value;filter=type.value;
      let q=phrase.toLowerCase().trim(),tokens=q.split(/\s+/),match=stops.map((s,i)=>({...s,i})).filter(s=>
-      (filter==='all'||s.status===filter)&&(area==='all'||(area==='local'?riverStretch.nameAt(s.i):riverStretch.parts.find(p=>p[0]===area)?.slice(6).includes(s.i)))&&tokens.every(v=>[s.name,s.place,s.blurb,s.lead].join(' ').toLowerCase().includes(v)));
+      (filter==='all'||s.status===filter)&&(area==='all'||(area==='local'?riverStretch.nameAt(s.i):riverStretch.parts.find(p=>p[0]===area)?.slice(6).includes(s.i)))&&tokens.every(v=>riverDetails.words(s.i).includes(v)));
      if(q)match.sort((a,b)=>Number(b.name.toLowerCase().startsWith(q))-Number(a.name.toLowerCase().startsWith(q)));
      $('foundN').textContent=match.length+(match.length===1?' place':' places');
-     $('found').innerHTML=match.map(s=>'<button class="record" data-spot="'+s.i+'"><div><small>'+clean(s.place)+'</small><strong>'+clean(s.name)+'</strong></div>'+icon('MapPin')+'</button>').join('')||'<p>No matches. Try a neighborhood or remove a filter.</p>'
+     $('found').innerHTML=match.map(s=>{
+      const fact=q&&riverDetails.why(s.i,tokens);
+      return '<button class="record" data-spot="'+s.i+'"><div><small>'+clean(s.place)+'</small><strong>'+clean(s.name)+'</strong>'+(fact&&'<span>'+clean(fact)+'</span>')+'</div>'+icon('MapPin')+'</button>'
+     }).join('')||'<p>No matches. Try a neighborhood or remove a filter.</p>'
    }
    $('allReset').onclick=()=>{input.value='';type.value=region.value='all';render()};
    input.oninput=type.onchange=region.onchange=render;render();input.focus()
@@ -110,7 +112,7 @@ window.riverUI=(()=>{
    const b=e.target.closest('button');if(!b)return;const d=b.dataset;
    if(d.spot!==undefined)place(+d.spot,true);
    if(d.loc!==undefined){closePanel();atlas.focus(+d.loc)}
-   if(d.city){focusCity();openDetails(d.city,2)}
+   if(d.city){focusCity();openDetails(d.city,nowStage)}
    if(d.jump)go(d.jump)
  });
  $('finder').onclick=search;$('mapMode').onclick=()=>body.classList.contains('atlas')?atlas.fly('downtown'):go('map/return');

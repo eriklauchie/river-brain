@@ -15,7 +15,7 @@ window.setupRiverHub=function(){
  labelsOn(saved);$('pins').onclick=()=>labelsOn(!labels);
  $('rbHome').onclick=()=>riverUI.go('map');
  $('navMore').onclick=()=>{
-   const options=[['finder','Search','Find a place'],['photos','Camera','Photo map'],['river3','Waves','River 3D'],['city3','Building2','City 3D'],['work','HardHat','Construction'],['marks','MapPin',labels?'Hide labels':'Show labels'],['wx','SunMoon','Weather & time'],['tour','Route','Tours'],['info','Info','About River Brain']];
+   const options=[['finder','Search','Find a place'],['photos','Camera','Photo map'],['river3','Waves','River 3D'],['city3','Building2','City 3D'],['work','HardHat','Construction'],['marks','MapPin',labels?'Hide labels':'Show labels'],['wx','SunMoon','Weather & time'],['tour','Route','Tours'],['info','Info','About River Brain'],['page','ChevronDown',riverDetails.host()?'Rest of the page':'River Brain page']];
    panel('more','<h2>River Brain</h2>'+options.map(([id,s,n])=>'<button class="record" data-option="'+id+'"><strong>'+n+'</strong>'+icon(s)+'</button>').join(''));
    drawer.setAttribute('aria-label','More tools');
    for(const b of content.querySelectorAll('[data-option]'))b.onclick=()=>{
@@ -29,6 +29,7 @@ window.setupRiverHub=function(){
        requestAnimationFrame(open)
      }else if(key==='tour')$('tourOpen').click();
      else if(key==='info')riverUI.aboutMap();
+     else if(key==='page')riverDetails.toPage('diagram');
      else $(key).click()
    }
  };

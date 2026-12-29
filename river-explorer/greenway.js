@@ -223,7 +223,7 @@ function size(){
  return {w:innerWidth,h:innerHeight,fit,start,end,y:start+room*.515,theta}
 }
 function isValid(i){
- let s=stops[i];return (stretch?(area==='all'?!!RS.nameAt(i):RS.parts.find(p=>p[0]===area)?.slice(6).includes(i)):(!s.localOnly&&(area==='all'||s.area===area)))&&(filter==='all'||s.status===filter)&&(!query||[s.name,s.place,s.lead,s.blurb].join(' ').toLowerCase().includes(query.toLowerCase()))
+ let s=stops[i];return (stretch?(area==='all'?!!RS.nameAt(i):RS.parts.find(p=>p[0]===area)?.slice(6).includes(i)):(!s.localOnly&&(area==='all'||s.area===area)))&&(filter==='all'||s.status===filter)&&(!query||riverDetails.words(i).includes(query.toLowerCase()))
 }
 function project([X,Z],y=0){
  const {a,x,z,k,t}=cam;let dx=X-x,dz=Z-z;
@@ -454,7 +454,7 @@ function fly(id,instant=false){
 const cssSel=document.querySelector('h1 text');
 let priorLight=19;
 function switchView(toMap,parks=false){
- tourExit();if(riverIndex<0)setPhase(2,true);
+ tourExit();if(riverIndex<0)setPhase(nowStage,true);
  stretch=parks;views=stretch?RS.parts:regions;
  document.body.classList.toggle('stretch',stretch);
  $('areaNav').innerHTML=views.map(([id,n])=>'<button data-area="'+id+'">'+format(n)+'</button>').join('');
@@ -503,7 +503,7 @@ function route(){
    }else if(id==='skyline')setVista(1);
    else if(id==='freeway')setVista(0);
    else if(id==='rocks')setVista(4);
-   else {if(vista>=0)setVista(-1);if(riverIndex<0||id==='downtown')setPhase(2,true)}
+   else {if(vista>=0)setVista(-1);if(riverIndex<0||id==='downtown')setPhase(nowStage,true)}
  }
 }
 function showPanel(name,ht){
@@ -546,21 +546,13 @@ function showPlace(i,fromList=false){
  selection=i;area=stretch?RS.nameAt(i):s.area;
  if(!fromList){lastListArea=null;showing=null;query='';filter='all'}
  updateBar();orient(i);
- const special=i===33,focus=localTargets[i];
- let badge=special?'Possible connection':i===67?'Winter pause':i===66?'Park improvements planned':names[s.status];
- const body='<span class="kicker">'+format(s.place)+'</span><h2>'+format(s.name)+'</h2><div class="projectFlag"><b style="background:'+alpha[s.status]+'"></b>'+badge+'</div>'+
- '<p>'+format(special?'This is a possible link from the Knapp Street path to a future rail corridor trail. The connection point has not been confirmed.':s.blurb)+'</p>'+
- (i===84?'<button id="walkOxford" class="action">'+icon("Route")+'Explore Oxford Trail</button>':'')+
- (s.goal&&s.status!=='anchor'?'<p class="meta">'+(s.status==='completed'?'Project record':'Original target')+' · '+format(s.goal)+'</p>':'')+
- (s.lead?'<p class="meta">Lead · '+format(s.lead)+'</p>':'')+
- '<div class="controls">'+(focus?'<button class="action" id="downtownDetail">'+icon('Building2')+'Open in 3D</button>':'')+'<button id="locate" class="action">'+icon('LocateFixed')+'Show on map</button></div>'+
- '<p class="meta">'+(s.localOnly?'Park and trail illustration':i>=98?'Regional context · Ottawa County records, 2026':(i===66||i===67||i===74)?'Lower Reach record · December 2026':i===54?'Grand River Network · December 2026':'Project inventory · November 2026')+'. '+(s.precision==='site'?'Site marker.':'Approximate location.')+' Check the latest notice for access.</p>'+
- '<div class="sources">'+(s.sources.slice(0,2).map(x=>sourceLink(x)).join('')||sourceLink('https://grandriver.network/projects/','Project directory'))+'</div>';
- showPanel(s.name,body);
+ const focus=localTargets[i];
+ showPanel(s.name,riverDetails.place(i,(i===84?'<button id="walkOxford" class="action">'+icon("Route")+'Explore Oxford Trail</button>':'')+
+ '<div class="controls">'+(focus?'<button class="action" id="downtownDetail">'+icon('Building2')+'Open in 3D</button>':'')+'<button id="locate" class="action">'+icon('LocateFixed')+'Show on map</button></div>'));
  $('previous').hidden=false;$('previous').innerHTML=icon('ChevronLeft')+'Browse places';
  if(i===84)$('walkOxford').onclick=()=>{closePanel();if(!stretch)switchView(true,true);fly('oxford');tourAt(6)};
  $('locate').onclick=()=>{closePanel();orient(i)};
- if(focus)$('downtownDetail').onclick=()=>{history.replaceState(null,'','#downtown');switchView(false);recenter();openDetails(focus,2)};
+ if(focus)$('downtownDetail').onclick=()=>{history.replaceState(null,'','#downtown');switchView(false);recenter();openDetails(focus,nowStage)};
 }
 function notes(){
  if(stretch){
@@ -590,7 +582,7 @@ $('homeMap').onclick=()=>fly('all');$('mapMore').onclick=()=>viewScale(1.6);$('m
 $('style').onclick=()=>{flat=!flat;control('style',flat?'Switch to relief map':'Switch to overhead map',flat?'Orbit':'Layers');orient(selection)};
 $('exploreAll').onclick=()=>{fly('all');showList()};
 $('mapList').onclick=()=>showList();$('mapNotes').onclick=notes;
-$('cityMode').onclick=()=>{if(!wideView){recenter();if(riverIndex<=0)setPhase(2);return}navigate('downtown')};
+$('cityMode').onclick=()=>{if(!wideView){recenter();if(riverIndex<=0)setPhase(nowStage);return}navigate('downtown')};
 $('regionMode').onclick=()=>wideView&&!stretch?fly('all'):navigate('greenway');
 $('parkMode').onclick=()=>wideView&&stretch?fly('all'):navigate('parks');
 const oldPrev=$('previous').onclick;

@@ -61,8 +61,7 @@ window.riverEra=(()=>{
  }
  function change(){
    prev.disabled=riverIndex===firstEra;next.disabled=riverIndex===4;
-   document.body.classList.toggle('futureEra',riverIndex>=3);
-   if(riverIndex===4)$('eyebrow').textContent='Proposed design';
+   document.body.classList.toggle('futureEra',riverIndex>nowStage);
  }
  $('reset').addEventListener('click',()=>{if(active()){choose(0);recenter()}});
  window.addEventListener('resize',()=>{if(active()&&vista<0&&!detail){if(goal.zoom===1&&!spin)goal=start();adjust()}});

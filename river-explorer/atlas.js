@@ -334,7 +334,7 @@ function markers(){
    let b=pool[count];
    if(!b){
      b=document.createElement('button');b.className='atlasPin';root.append(b);pool.push(b);
-     b.onclick=()=>{let v=b.dataset.target;if(v==='home')return fly('downtown');if(v==='line')return fly('greenway');if(v.startsWith('local:')){riverUI.focusCity();openDetails(v.slice(6),2);return}riverUI.place(+v)}
+     b.onclick=()=>{let v=b.dataset.target;if(v==='home')return fly('downtown');if(v==='line')return fly('greenway');if(v.startsWith('local:')){riverUI.focusCity();openDetails(v.slice(6),nowStage);return}riverUI.place(+v)}
    }
    b.hidden=false;
    if(b.dataset.target!==String(id)||b.dataset.title!==title){b.dataset.target=id;b.dataset.title=title;b.innerHTML='<span>'+icon(type)+title+'</span><u></u><em></em>';b.classList.toggle('primary',main)}

@@ -1,0 +1,53 @@
+/* Place and construction panels written by details.js, and tap sizes in the drawer. */
+#close{width:44px;height:44px}
+#previous,#drawer .action,.tabs button,.compare button{min-height:44px}
+#content .projectFlag{margin:0 0 6px}.projectFlag b{flex:none}
+#content .rbDates{font-weight:700;color:#14355a;margin:0 0 4px}
+#content .rbLead{font-size:.94rem;margin:0 0 14px}
+#content .rbLead b{color:#526379;font-weight:400;margin-right:4px}
+#content .stageNote{margin:14px 0 6px}
+#content .stageNote b{display:block;color:#14355a}
+.placePhotos:empty{display:none}
+
+.rbFacts,.rbDated{list-style:none;margin:0;padding:0;color:#334963;line-height:1.45}
+.rbFacts li{position:relative;padding:5px 0 5px 17px;overflow-wrap:anywhere}
+.rbFacts li:before{content:"";position:absolute;left:2px;top:.98em;width:6px;height:6px;border-radius:50%;background:#00a2d3}
+.rbDated li{padding:12px 0 6px;border-top:1px solid #12264422}
+.rbDated li:first-child{border-top:0}
+.rbDated small{display:block;font-size:.88rem;color:#526379}
+.rbDated b{color:#14355a}
+#content .rbDated p{margin:2px 0 4px;line-height:1.45}
+
+.rbWork{border-top:1px solid #12264422}
+.rbWork:last-of-type{border-bottom:1px solid #12264422}
+.rbWork summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 2px;list-style:none;line-height:1.25;color:#17285a}
+.rbWork summary::-webkit-details-marker{display:none}
+.rbWork summary span{flex:1;min-width:0}
+.rbWork summary em{flex:none;max-width:46%;font-style:normal;font-weight:400;font-size:.86rem;padding:4px 10px;border-radius:14px;background:#dff0fa;color:#14355a}
+.rbWork summary:after{content:"";flex:none;width:8px;height:8px;margin:-4px 5px 0 0;border:solid #255888;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.rbWork[open] summary:after{margin-top:4px;transform:rotate(225deg)}
+#content .rbWork p{margin:0 0 6px}
+#content .rbWork .meta{margin:0 0 4px}
+
+#content .rbCite{display:flex;flex-wrap:wrap;gap:0 18px;margin:0}
+.rbCite a,.rbSources a{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:.92rem}
+.rbSources a{display:flex}
+.rbCite svg,.rbSources svg{display:block;width:15px;height:15px}
+.rbMore{min-height:44px;margin:6px 0 0;padding:0 18px;border:1px solid #255888;border-radius:24px;color:#194e84;font-weight:700;font-size:.93rem}
+.rbMore:hover{background:#e7f2ff}
+
+.rbFigures{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;margin:22px 0 10px}
+.rbFigures dt{font-size:1.6rem;font-weight:700;letter-spacing:-.03em;color:#213984;line-height:1.1}
+.rbFigures dd{margin:3px 0 0;font-size:.92rem;line-height:1.35;color:#334963}
+
+/* The caption of a moment on the timeline. Phones show two lines of it and a More button. */
+#stageMore{display:none}
+@media(max-width:855px),(max-aspect-ratio:4/5){
+ #phaseText{display:flex;align-items:center;gap:10px}
+ #phaseText span{min-width:0}
+ #phaseText span:not(:last-child){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ #stageMore{display:block;position:relative;flex:none;height:32px;padding:0 14px;border-radius:20px;border:1px solid var(--low);background:#132f67a8;color:#fff;font-weight:700;font-size:.82rem}
+ #stageMore:after{content:"";position:absolute;inset:-6px 0}
+}
+@media(max-width:430px){.chrono #eyebrow{min-width:0;font-size:.7rem}}
+@media(max-height:530px) and (min-aspect-ratio:13/10){#phaseText{display:none}}

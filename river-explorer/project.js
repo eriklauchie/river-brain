@@ -1,3 +1,4 @@
+// A copy of ../data/project.json, used when that file cannot be loaded.
 window.riverProject={
   "note": "Hand-checked status of the Lower Reach. This file drives the diagram, the season lists and the map. Edit it when the City posts a change, then update 'checked'. The weekly robot does not write here.",
   "checked": "2026-12-22",
@@ -89,12 +90,12 @@ window.riverProject={
     "arches": {
       "name": "Boulder drop structures",
       "tag": "Built 2026",
-      "text": "Three short, uneven whitewater crests sit west of center near the former Dam 2. The east side shows separate boulders in shallow water.",
+      "text": "Rows of large rock set from bank to bank between Dams 2 and 1. They hold the riverbed the way the dam did, but fish can climb them, and water breaks white over them.",
       "src": [
         "grn",
         "fox"
       ],
-      "note": "Visible surface breaks interpreted from November drone views. Water level changes which rocks are exposed."
+      "note": "Drawn as three rows because the City's project manager described three rows of boulders. Exact spots are schematic."
     },
     "boulders": {
       "name": "Habitat boulders",
@@ -169,7 +170,7 @@ window.riverProject={
       "f": "arches",
       "when": "Summer",
       "what": "Built the first rapids",
-      "text": "The new boulders create short whitewater crests upstream of Gillett Bridge, and in November a worker saw salmon spawning at the new rock.",
+      "text": "Boulder structures now run bank to bank near Gillett Bridge, and in November a worker saw salmon spawning at the new rock.",
       "src": "mlive"
     },
     {

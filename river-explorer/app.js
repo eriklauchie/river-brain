@@ -5,26 +5,28 @@ const mobile=()=>matchMedia('(max-width:700px),(max-aspect-ratio:4/5)').matches&
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const icon=name=>'<i>'+I[name]+'</i>';
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=I[el.dataset.icon]);
-const stageInfo=[
- ['Before','Before construction','Four low-head dams','Straight ledges divided the river into pools.'],
- ['Summer <span>2026</span>','Summer 2026','First removals','Crews take out Dam 2 and start on Dam 1.'],
- ['Winter <span>2026–27</span>','Winter 2026–27','Winter pause','Two dams out. Two remain at Bridge Street.'],
- ['Summer <span>2027</span>','Summer 2027 · Planned','The next two dams','Removal depends on weather and river levels.'],
- ['Restored','Proposed outcome','Rapids restored','Four dams replaced by rocky slopes and riffles.']
-];
+/* Labels, dates and captions of the five moments come from the project record. */
+const stageTitles=['Four low-head dams','First removals','Winter pause','The next two dams','Rapids restored'],stageInfo=[];
+const stageNow=()=>Math.max(0,P.stages.findIndex(s=>s.id===P.now));
+let nowStage=stageNow();
+function readStages(){
+ P.stages.forEach(({label,when,text},i)=>stageInfo[i]=[label,label+' · '+when,stageTitles[i],text]);
+ Array.from(document.querySelectorAll('.step')).slice(-4).forEach((b,i)=>{b.title=stageInfo[i+1][1];b.setAttribute('aria-label',b.title)})
+}
+readStages();
 const places={
- bridge:['Bridge Street','Dams 3 & 4',446,.06,'HardHat','The two remaining dams sit on either side of Bridge Street. Dam 4 is upstream and Dam 3 is downstream.','Crews plan to remove both in summer 2027, then reshape the bed and add habitat rock. Timing depends on river levels and weather.',['city','grww']],
- park:['Ah-Nab-Awen Park','West bank staging area',570,-1.32,'Trees','The north end of Ah-Nab-Awen Park is the staging area for the Lower Reach. Crews brought equipment and materials here in May 2026.','The north end and adjacent west bank trail stay closed through the second season. Accessible paths and river access are planned after construction, subject to funding.',['city','park']],
- rapids:['Gillett Bridge','Dam 2 & the new rapids',654,-.32,'Waves','Dam 2 stood in front of Ah-Nab-Awen Park. Crews removed it first. The November aerial view shows three broken crests west of center, across roughly two fifths of the channel.','Upstream of Gillett Bridge, water curls around scattered boulders farther east. Visible crests vary with flow. The illustration shows surface patterns and cannot locate submerged rock.',['grn','city']],
- pearl:['Pearl Street','Dam 1',858,-.32,'Waves','Crews started on Dam 1 in September 2026, a year earlier than planned. It sat just upstream of Pearl Street.','The October progress report described the start of excavation. By winter the City reported that two of the four dams had been removed.',['city','grn']],
- blue:['Blue Bridge','Habitat boulders',1096,.23,'Fish','Large Michigan boulders sit downstream of the Blue Bridge and between the first two dam sites. Fish can rest in the slower water behind them.','Crews plan to place more rock upstream in the second season. The Lower Reach design calls for more than 125 habitat boulders in all.',['grn','grww']],
- hooks:['Public Museum','Rock J-hooks',959,-.83,'Waves','Crews built three curved rock structures along the river’s edge between Pearl and Fulton streets. The first went in near the Grand Rapids Public Museum.','Each hook turns some of the flow away from the bank. The slower water behind the rock forms an eddy. The model shows approximate positions.',['grn','grww']],
- fulton:['Fulton Street','Lower Reach boundary',1255,-.04,'MapPin','Fulton Street marks the downstream end of the Lower Reach. The project extends just upstream of Bridge Street.','The planned riverbed spreads the drop across rock and shallow riffles. Sixth Street Dam is upstream, outside this project, and remains a separate study.',['city','grww']]
+ bridge:['Bridge Street','Dams 3 & 4',446,.06,'HardHat',['city','grww']],
+ park:['Ah-Nab-Awen Park','West bank staging area',570,-1.32,'Trees',['city','park']],
+ rapids:['Gillett Bridge','Dam 2 & the new rapids',654,-.32,'Waves',['grn','city']],
+ pearl:['Pearl Street','Dam 1',858,-.32,'Waves',['city','grn']],
+ blue:['Blue Bridge','Habitat boulders',1096,.23,'Fish',['grn','grww']],
+ hooks:['Public Museum','Rock J-hooks',959,-.83,'Waves',['grn','grww']],
+ fulton:['Fulton Street','Lower Reach boundary',1255,-.04,'MapPin',['city','grww']]
 };
 const anchor=id=>{let [,,z,t]=places[id],r=river(z);return [r.x+r.w*t/2,id==='blue'?26:id==='park'?13:id==='bridge'||id==='fulton'?15:4,z]};
 const canvas=$('scene'),callouts=$('callouts'),drawer=$('drawer'),content=$('content');
 let wideView=false,vista=-1;
-let stage=P.stages.findIndex(s=>s.id===P.now),lighting=riverClimate.solar,labels=false,spin=false,model,detail=null,section=null,run=false,lastOpen=null,dirty=true;
+let stage=nowStage,lighting=riverClimate.solar,labels=false,spin=false,model,detail=null,section=null,run=false,lastOpen=null,dirty=true;
 let time=0,rafLast=0,lastDraw=-100,lastMoved=0,clipTime=0;
 const defaults=()=>window.riverEra?.active()?riverEra.start():({angle:-.94,tilt:mobile()?.795:.555,zoom:1,focusX:0,focusZ:624,focusY:0});
 let goal=defaults(),state={...goal,angle:goal.angle+(reduce?0:.23),zoom:reduce?1:.956};
@@ -33,10 +35,17 @@ function adjust(){dirty=true;lastMoved=performance.now()}
 function recenter(){if(vista>=0){setVista(-1);return}spinSet(false);goal=defaults();adjust()}
 const years=window.riverYears, firstEra=1-years.length;
 let riverIndex=stage,historyProjection;
-const timeRow=years.concat([{id:'summer',date:'Summer ’26'},{id:'now',date:'Today'},{id:'2027',date:'2027'},{id:'future',date:'Restored'}]);
+const timeRow=years.concat([{id:'summer',date:'Summer ’26'},{id:'now',date:'Today'},{id:'2027',date:'2027'},{id:'future',date:'Finished'}]);
 function placeYear(){
  const box=$('eraWindow'),b=$('steps').children[riverIndex-firstEra];if(!b||!box.clientWidth)return;
  box.scrollTo({left:b.offsetLeft+$('track').offsetLeft-box.clientWidth*.5,behavior:reduce?'instant':'smooth'})
+}
+// The caption of the moment on screen. Phones have room for two lines, so they get a More button.
+function showCaption(words,about){
+ const line=document.createElement('span');line.textContent=words;$('phaseText').replaceChildren(line);
+ if(!about)return;
+ const b=document.createElement('button');b.id='stageMore';b.textContent='More';b.setAttribute('aria-label','More about '+about);
+ b.onclick=()=>updateList(stage>nowStage?'next':'done');$('phaseText').append(b)
 }
 function setPhase(i,auto=false){
  if(!auto){playing(false);paused=i<4}
@@ -46,14 +55,14 @@ function setPhase(i,auto=false){
  $('historic').hidden=$('eraPins').hidden=!past;
  $('today').hidden=riverIndex>0;
  let [,e,h,p]=stageInfo[stage];
- $('eyebrow').textContent=entry?.tag||e;$('phaseName').textContent=entry?.title||h;$('phaseText').textContent=entry?.caption||p;
+ $('eyebrow').textContent=entry?.tag||e;$('phaseName').textContent=entry?.title||h;showCaption(entry?.caption||p,!entry&&e);
  $('backInTime').innerHTML=entry?'The story '+icon('ChevronRight'):icon('RotateCcw')+'River history';
  $('eraPins').innerHTML=past?entry.pins.map(([name])=>'<button class="pin">'+name+icon('Plus')+'</button>').join(''):'';
  let pos=riverIndex-firstEra;
  $('track').style.setProperty('--played',100*pos/(timeRow.length-1)+'%');
  document.querySelectorAll('.step').forEach((b,n)=>{b.classList.toggle('past',pos>n);if(pos===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
  if(!wideView&&!detail&&vista<0&&(!auto||run)&&!section){
-   let hash=entry?'#history/'+entry.id:stage===2?(document.body.classList.contains('chrono')?'#timeline':'#downtown'):'#timeline/'+timeRow[pos].id;
+   let hash=entry?'#history/'+entry.id:stage===nowStage?(document.body.classList.contains('chrono')?'#timeline':'#downtown'):'#timeline/'+timeRow[pos].id;
    history.replaceState(null,'',hash)
  }
  window.riverEra?.change();requestAnimationFrame(placeYear);adjust()
@@ -86,7 +95,7 @@ function historyPins(){
  })
 }
 $('backInTime').onclick=()=>{if(riverIndex<=0)return historicalStory();recenter();setPhase(firstEra)};
-$('today').onclick=()=>{recenter();setPhase(2)};
+$('today').onclick=()=>{recenter();setPhase(nowStage)};
 $('eraPins').onclick=e=>{if(e.target.closest('button'))historicalStory()};
 $('marks').innerHTML='<b></b>'.repeat(161);
 $('steps').innerHTML=timeRow.map(({date,tag},n)=>'<button class="step" aria-label="'+(tag||stageInfo[n+firstEra][1])+'" style="left:'+100*n/(timeRow.length-1)+'%">'+date+'</button>').join('');
@@ -102,7 +111,7 @@ let paused=false;
 function playing(on){
  if(!on&&run)paused=stage<4;
  run=on;control('play',on?'Pause timeline':'Play river timeline',on?'Pause':'Play');
- if(on){recenter();if(!paused||riverIndex===4||riverIndex===2)setPhase(firstEra,true);clipTime=performance.now()}
+ if(on){recenter();if(!paused||riverIndex===4||riverIndex===nowStage)setPhase(firstEra,true);clipTime=performance.now()}
 }
 $('play').onclick=()=>playing(!run);
 function spinSet(on){spin=on;control('turn',on?'Pause rotation':'Start automatic rotation',on?'Pause':'Rotate3d');$('turn').innerHTML+='<span>'+(on?'Pause rotation':'Drag to rotate')+'</span>';$('turn').classList.toggle('on',on);adjust()}
@@ -203,7 +212,7 @@ function loop(now){
  if(rafLast && gap>86 && now-lastDraw<gap+200)busyFrames+=1;
  if(busyFrames>=2)slow=true;
  let dt=Math.min(.27,gap*.001);rafLast=now;
- if(run&&now-clipTime>=5000){clipTime=now;if(riverIndex===4||riverIndex===2)playing(false);else setPhase(riverIndex+1,true)}
+ if(run&&now-clipTime>=5000){clipTime=now;if(riverIndex===4||riverIndex===nowStage)playing(false);else setPhase(riverIndex+1,true)}
  if(spin){goal.angle+=dt*.18;dirty=true}
  if(!reduce&&!slow&&run&&!window.riverEra?.active())goal.angle-=.05*dt;
  let moving=false;
@@ -277,10 +286,13 @@ function init(){
  }
 }
 
-const site='https://riverbrain.carbonstories.us/';
-const summary='Grand River restoration · Lower Reach, Grand Rapids\nWinter 2026–27\n\nCrews removed two of four low-head dams in 2026. Work in the river has paused for winter. The north end of Ah-Nab-Awen Park and the adjacent west bank trail remain closed through the second season. Removal of the two remaining dams at Bridge Street is planned for summer 2027, subject to weather and river levels.\n\nCity project update\n'+P.sources.city.url;
+// The page this map belongs to: one folder up when it runs inside the River Brain site.
+const site=/\/river-explorer\//.test(location.pathname)?new URL('../',location.href).href:'https://riverbrain.carbonstories.us/';
+const summary=()=>'Grand River restoration · Lower Reach, Grand Rapids\n'+stageInfo[nowStage][1]+'\n\n'+P.headline+' '+P.stages[nowStage].text+'\n\n'+P.next[0].text+'\n\nChecked '+P.checked+'\n'+P.sources.city.url;
 const exit=document.createElement('button');exit.className='pill';exit.id='exitFocus';exit.innerHTML=icon('Scan')+'Full view';$('app').append(exit);
-const worksMap={park:'park',coffer:'rapids',d2:'rapids',arches:'rapids',jhooks:'hooks',d1:'pearl',d4:'bridge',boulders:'blue',riffle:'fulton',sixth:'fulton'};
+// which parts of the project record belong to which place
+const worksAt={bridge:['d4','d3'],park:['park'],rapids:['d2','arches','coffer'],pearl:['d1'],blue:['boulders'],hooks:['jhooks'],fulton:['riffle','sixth']};
+const worksMap=Object.fromEntries(Object.entries(worksAt).flatMap(([id,list])=>list.map(f=>[f,id])));
 const srcs=ids=>'<div class="sources">'+ids.map(k=>'<a target="_blank" rel="noopener" href="'+P.sources[k].url+'">'+P.sources[k].name+icon('ExternalLink')+'</a>').join('')+'</div>';
 let returnView=null,backTab=null;
 function panel(name,html){
@@ -296,7 +308,7 @@ function panel(name,html){
  $('close').focus({preventScroll:true});adjust()
 }
 function closePanel(){
- section=detail=null;drawer.hidden=true;$('backdrop').hidden=true;document.body.classList.remove('detail');
+ window.riverDetails?.closed();section=detail=null;drawer.hidden=true;$('backdrop').hidden=true;document.body.classList.remove('detail');
  if(returnView){goal=returnView;returnView=null}
  if(lastOpen&&lastOpen.offsetParent)lastOpen.focus({preventScroll:true});else canvas.focus({preventScroll:true});
  adjust()
@@ -305,34 +317,38 @@ function updateList(tab='done'){
  if(returnView){goal=returnView;returnView=null}
  detail=null;backTab=tab;
  const rows=tab==='places'?Object.entries(places).map(([k,[n,l]])=>[k,l,n,'']):P[tab==='done'?'did':'next'].map(({f,when,what,text})=>[worksMap[f],when,what,text]);
+ const cited=tab==='places'?['city','grn','grww','park']:[...new Set(P[tab==='done'?'did':'next'].map(x=>x.src))];
+ const shown=P.stages[tab==='done'?clamp(stage,1,nowStage):clamp(stage,nowStage+1,4)];
  const title=tab==='places'?'Explore the Lower Reach':tab==='done'?'Construction':'What’s next in 2027';
  panel('work','<span class="kicker">Lower Reach · Grand Rapids</span><h2>'+title+'</h2>'+
- '<div class="damProgress"><b>2 of 4 dams removed</b><span>Winter pause</span><i></i><i></i><i></i><i></i></div><a class="trailNotice" href="https://engage.grandrapidsmi.gov/lowerreach" target="_blank" rel="noopener">'+icon('HardHat')+'<span><b>Trail closure</b>North Ah-Nab-Awen · West bank</span>'+icon('ExternalLink')+'</a>'+
+ '<div class="damProgress"><b>'+P.figures[0].n+' dams removed</b><span>'+stageTitles[nowStage]+'</span><i></i><i></i><i></i><i></i></div><a class="trailNotice" href="https://engage.grandrapidsmi.gov/lowerreach" target="_blank" rel="noopener">'+icon('HardHat')+'<span><b>Trail closure</b>North Ah-Nab-Awen · West bank</span>'+icon('ExternalLink')+'</a>'+
  '<div class="tabs" role="tablist" aria-label="View construction updates">'+[['done','2026 work'],['next','What’s next'],['places','Locations']].map(([id,label])=>'<button role="tab" aria-selected="'+(tab===id)+'" data-tab="'+id+'">'+label+'</button>').join('')+'</div>'+
- rows.map(([k,when,what,txt],j)=>'<button class="record" data-place="'+k+'" data-step="'+(tab==='places'?stage:tab==='done'?1:(j===0?2:j>=3?4:3))+'"><div><small>'+when+'</small><strong>'+what+'</strong>'+'</div>'+icon('ChevronRight')+'</button>').join('')+
- ''+
- '<button class="action" id="copySummary">'+icon('Copy')+'Copy winter update</button><p class="meta">Project record checked December 22, 2026. Dates for future work depend on weather and river levels.</p>'+srcs(['city','grn','grww','park']));
+ (tab==='places'||!shown?'':'<p class="stageNote"><b>'+shown.label+' · '+shown.when+'</b>'+shown.text+'</p>')+
+ rows.map(([k,when,what,txt],j)=>'<button class="record" data-place="'+k+'" data-step="'+(tab==='places'?stage:tab==='done'?1:(j===0?nowStage:j>=3?4:3))+'"><div><small>'+when+'</small><strong>'+what+'</strong>'+(txt&&'<span>'+txt+'</span>')+'</div>'+icon('ChevronRight')+'</button>').join('')+
+ (tab==='done'&&window.riverDetails?.figures()||'')+
+ '<button class="action" id="copySummary">'+icon('Copy')+'Copy update</button><p class="meta">'+checkedOn()+' Dates for future work depend on weather and river levels.</p>'+srcs(cited));
 }
+const checkedOn=()=>window.riverDetails?.checked()||'Checked '+P.checked+'.';
 function atStage(id){
  const a={
   park:['The park before staging','Crews use the park for equipment and access','The north staging area and trail remain closed','The staging area is expected to remain closed','Park improvements depend on funding'],
   bridge:['Both dams in place','Both dams remain','Both dams remain','Removal planned','Both dams removed in this scenario'],
   rapids:['Dam 2 in place','Removal and boulder placement','Dam 2 removed','Boulder drops in place','New rapids in this scenario'],
-  pearl:['Dam 1 in place','Work begins on Dam 1','Dam 1 removed','Dam 1 already removed','Rocky channel in this scenario'],
+  pearl:['Dam 1 in place','Dam 1 removed a year early','Dam 1 removed','Dam 1 already removed','Rocky channel in this scenario'],
   hooks:['Before the J-hooks','Three rock hooks installed','Three J-hooks in place','Three J-hooks in place','Three J-hooks in this scenario'],
   blue:['Before rock placement','Habitat boulders placed','New rock downstream of the bridge','More boulders planned upstream','Habitat rock in this scenario'],
   fulton:['Four dams upstream','First season of work','Two dams removed','Second season planned','Lower Reach design goal']
  };return a[id][stage]
 }
 function detailMarkup(id){
- const [name,sub,z,t,ic,,,src]=places[id];const [p,q]=story(id);
+ const [name,sub,,,ic,src]=places[id],today=stage===nowStage;
  const now=stageInfo[stage][1];
  return '<span class="kicker">'+now+'</span><h2>'+name+'</h2><div class="focusStatus">'+icon(ic)+'<b>'+atStage(id)+'</b></div>'+
  '<div class="compare" aria-label="Compare this location">'+stageInfo.map(([s,d],i)=>'<button data-compare="'+i+'" aria-label="'+d+'" aria-pressed="'+(stage===i)+'">'+['Before','2026','Winter','2027','Goal'][i]+'</button>').join('')+'</div>'+
- '<h3>'+sub+'</h3><p>'+p+'</p><p>'+q+'</p>'+
+ '<h3>'+sub+'</h3>'+(today?'':'<p>'+story(id).join('</p><p>')+'</p>')+(window.riverDetails?.work(id)||'')+
  (id==='park'?'<p class="notice">Check the City’s latest access notice before visiting.</p>':'')+
- '<p class="meta">Lower Reach · Checked Dec 22, 2026<br>Model positions and lighting are illustrative.</p>'+
- srcs(src)+'<div class="controls"><button class="action" id="copySpot">'+icon('Copy')+'Copy update</button><button class="action" data-next="'+id+'">Next location</button></div>';
+ '<p class="meta">Lower Reach. '+checkedOn()+'<br>Model positions and lighting are illustrative.</p>'+
+ (today?'':srcs(src))+'<div class="controls"><button class="action" id="copySpot">'+icon('Copy')+'Copy update</button><button class="action" data-next="'+id+'">Next location</button></div>';
 }
 function openDetails(id,s=stage){
  if(window.exploring||wideView)window.riverUI?.focusCity();
@@ -350,13 +366,13 @@ function about(){
  panel('about','<span class="kicker">Grand River Network</span><h2>River Brain</h2>'+
  '<p>Explore how the Grand River is changing through downtown Grand Rapids, from Sixth Street Dam to Fulton Street.</p>'+
  '<h3>Explore the model</h3><p>Drag to rotate or tilt. Pinch or scroll to zoom. Tap a label to fly in, then switch between dates to compare the same view. The clock changes the lighting. Tap the camera to compare different parts of downtown, starting with the elevated freeway. Park to park follows the river from Riverside Park to Johnson Park.</p>'+
- '<p>Choose River history to start around 1700, before European settlement. Play moves from each illustration to the next through today. Select 2027 and Restored to see the proposed changes. Timing depends on water levels and weather.</p>'+
+ '<p>Choose River history to start around 1700, before European settlement. Play moves from each illustration to the next through today. Select 2027 and Finished to see the proposed changes. Timing depends on water levels and weather.</p>'+
  '<button class="action" data-tab="places">'+icon('MapPin')+'Explore locations</button>'+
  '<h3>Project information</h3><p>This is an illustrated construction model. The main towers use published heights and window patterns estimated from photos. Freeway alignments follow mapped segments with interpolated connections. Deck heights and support spacing are estimates. The miniature exaggerates height and channel width. Rock positions, equipment, tree placement and lighting are illustrative. For access or conditions, use the latest official information.</p>'+
  '<div class="sources"><a href="'+site+'#now" target="_blank" rel="noopener">River Brain live conditions '+icon('ExternalLink')+'</a><a href="#greenway" id="aboutRegion">Full Greenway map</a></div>'+
  '<div class="sources"><a href="https://www.nrcs.usda.gov/sites/default/files/2026-01/MI_LowerGrandEAFinal.pdf#page=34" target="_blank" rel="noopener">USDA restoration plan, pp. 34–35</a><a target="_blank" rel="noopener" href="https://www.michigan.gov/MDOT/-/Media/Project/Websites/MDOT/Programs/Research-Administration/Final-Reports/SPR-1704-Report.pdf#page=157">MDOT interchange reference</a></div>'+
  '<h3>Skyline references</h3><p class="meta"><a href="https://www.skyscrapercenter.com/city/grand-rapids" target="_blank" rel="noopener">Building heights</a> · <a href="https://www.gensler.com/blog/how-the-renovation-of-a-landmark-hotel-sets-a-new-benchmark" target="_blank" rel="noopener">Amway Grand Plaza</a> · <a href="https://www.gpchicago.com/architecture/jw-marriott-grand-rapids/" target="_blank" rel="noopener">JW Marriott</a> · <a href="https://www.pioneerinc.com/project-archive/bridgewater-place/" target="_blank" rel="noopener">Bridgewater Place</a></p><h3>Project sources</h3>'+srcs(['city','grn','grww','park'])+
- '<p class="meta">Construction snapshot checked Dec 22, 2026. The Sixth Street Dam is part of a separate Upper Reach study.</p>'+
+ '<p class="meta">Construction snapshot. '+checkedOn()+' The Sixth Street Dam is part of a separate Upper Reach study.</p>'+
  '<p class="footnote">Color reference · <a href="https://grandriver.network/wp-content/uploads/2025/07/GRG-Vision-and-Framework.pdf#page=17" target="_blank" rel="noopener">Greenway framework</a>. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL). <a href="city.js" download>Model map data</a> · Graphics by <a href="assets/Three-LICENSE.txt" target="_blank">Three.js</a> · <a href="assets/Lucide-LICENSE.txt" target="_blank">Lucide icons</a></p>');
 }
 async function copyUpdate(button,txt){
@@ -375,20 +391,20 @@ content.onclick=e=>{
    setPhase(+d.compare);content.innerHTML=detailMarkup(detail);content.querySelector('[data-compare="'+stage+'"]').focus({preventScroll:true});content.scrollTop=0;
  }
  if(d.next){let ids=Object.keys(places);openDetails(ids[(ids.indexOf(d.next)+1)%ids.length])}
- if(b.id==='copySummary')copyUpdate(b,summary);
+ if(b.id==='copySummary')copyUpdate(b,summary());
  if(b.id==='copySpot'){
-   let [name,,,,,,,src]=places[detail];let [p,q]=story(detail);
-   copyUpdate(b,'Grand River · Lower Reach · '+name+'\n'+stageInfo[stage][1]+' · '+atStage(detail)+'\n\n'+p+' '+q+'\n\n'+src.map(k=>P.sources[k].url).join('\n'))
+   let [name,,,,,src]=places[detail];
+   copyUpdate(b,'Grand River · Lower Reach · '+name+'\n'+stageInfo[stage][1]+' · '+atStage(detail)+'\n\n'+story(detail).join('\n\n')+'\n\n'+src.map(k=>P.sources[k].url).join('\n'))
  }
 };
-$('work').onclick=()=>updateList(stage>=3?'next':'done');$('info').onclick=about;$('listFallback').onclick=()=>updateList('places');
+$('work').onclick=()=>updateList(stage>nowStage?'next':'done');$('info').onclick=about;$('listFallback').onclick=()=>updateList('places');
 $('close').onclick=$('backdrop').onclick=exit.onclick=closePanel;$('previous').onclick=()=>updateList(backTab||'places');
 document.addEventListener('keydown',e=>{
  if(wideView)return;
  if(window.exploring&&!section)return;
  if(e.key==='Escape'){if(section)closePanel();else if(!$('lighting').hidden)timePanel(false);else recenter()}
  if(e.key==='Tab'&&section){
-  const focus=[...drawer.querySelectorAll('button:not([hidden]),a,textarea,input,select')],a=focus[0],b=focus[focus.length-1];
+  const focus=[...drawer.querySelectorAll('button:not([hidden]),summary,a,textarea,input,select')].filter(n=>n.offsetParent),a=focus[0],b=focus[focus.length-1];
   if((e.shiftKey&&document.activeElement===a)||!drawer.contains(document.activeElement)){e.preventDefault();b.focus()}
   else if(!e.shiftKey&&document.activeElement===b){e.preventDefault();a.focus()}
  }
@@ -399,8 +415,8 @@ setPhase(stage,true);light(lighting);
 
 // A short narrative for each phase keeps the comparison and the copied text aligned.
 function story(id){
- const current=places[id].slice(5,7);
- if(stage===2)return current;
+ // today's words are the project record's own
+ if(stage===nowStage)return worksAt[id].map(k=>P.features[k].name+'. '+P.features[k].text);
  const before={
   bridge:'Two straight ledges straddle Bridge Street. Dam 4 sits just upstream and Dam 3 just downstream.',
   park:'The west riverbank between Bridge Street and Gillett Bridge is the future staging area for in-river work.',
@@ -415,7 +431,7 @@ function story(id){
   park:'On May 18, crews began staging equipment and materials in the park. The June 1 groundbreaking took place on Gillett Bridge.',
   rapids:'A temporary rock road reaches into the river. Sandbags hold water back so crews can excavate the west half of Dam 2. By late October the full dam is out.',
   pearl:'The plan called for Dam 1 to come out in the second year. Crews get an early start on the west end in September 2026.',
-  hooks:'Crews set the first J-hook at the Public Museum in late summer. All three are in place by the end of the season.',
+  hooks:'Crews set all three J-hooks in late summer. The first is at the Public Museum.',
   blue:'Crews place Michigan boulders downstream of Blue Bridge and between the first two dam sites. Slower pockets of water form behind the rocks.',
   fulton:'The first season changes the stretch below Gillett Bridge. Crews install curved rock structures on the edges and habitat boulders in the channel.'
  };
@@ -437,7 +453,7 @@ function story(id){
   blue:'The full plan includes more than 125 habitat boulders. Individual rocks break up the current and create resting places for fish.',
   fulton:'The Lower Reach design removes four low-head dams and restores a series of riffles. Sixth Street Dam is a separate project upstream.'
  };
- return [[before,summer,null,plans,future][stage][id],[
+ return [[before,summer,summer,plans,future][stage][id],[
  'This view shows the river before in-channel construction began on July 1, 2026.',
  'This view combines work from different points in the first season. Equipment positions are illustrative.',
  '', 'The planned return depends on river levels and weather. The layout of temporary work areas is illustrative.',
@@ -468,7 +484,7 @@ function setVista(index){
    if(savedVista)goal=savedVista;
    savedVista=null;vista=-1;$('angles').hidden=true;document.body.classList.remove('vista');
  }else{
-   if(riverIndex<0)setPhase(2,true);if(vista<0)savedVista={...goal};
+   if(riverIndex<0)setPhase(nowStage,true);if(vista<0)savedVista={...goal};
    playing(false);spinSet(false);timePanel(false);vista=index%perspectives.length;
    let [name,focusX,focusY,focusZ,ang,tilt]=perspectives[vista];
    goal={angle:ang+Math.round((state.angle-ang)/(Math.PI*2))*Math.PI*2,tilt,focusX,focusY,focusZ,zoom:2.25};

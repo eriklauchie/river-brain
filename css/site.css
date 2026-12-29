@@ -30,6 +30,22 @@ ul,ol{list-style:none}
 .top nav a{flex:none;padding:14px 11px;font-size:15px}
 .top nav a:hover{text-decoration:underline}
 
+/* the interactive map, first on the page. The strip under it stays on the first screen,
+   because a finger or a wheel on the map moves the map and not the page. */
+#river-explorer{--strip:54px;background:#fff}
+#explorer{display:block;width:100%;border:0;height:calc(100vh - var(--strip));height:calc(100svh - var(--strip));min-height:270px;background:#dbe9f5}
+#river-links{display:flex;align-items:center;gap:6px;height:var(--strip);padding:0 0 0 max(12px,calc((100vw - 1240px)/2),4vw);border-top:1px solid var(--rule)}
+#river-links a{flex:none;display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:500;white-space:nowrap;text-decoration:none}
+#river-links .down{gap:6px;padding:0 14px 0 17px;border-radius:99px;background:var(--river);color:#fff;font-weight:700}
+#river-links .down:hover{background:var(--deep)}
+#river-links .views{display:flex;overflow-x:auto;scrollbar-width:none;padding-right:16px;-webkit-mask-image:linear-gradient(to right,transparent,#000 10px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to right,transparent,#000 10px,#000 calc(100% - 26px),transparent)}
+#river-links .views a{padding:0 11px;color:var(--river)}
+#river-links .views a:hover{text-decoration:underline}
+#river-links a:focus-visible{outline-offset:-3px}
+@media(max-height:520px) and (min-aspect-ratio:13/10){#river-explorer{--strip:46px}}
+/* The header above it is about 52px high; the page's own scroll padding would leave a sliver of the strip showing. */
+#diagram{scroll-margin-top:-12px}
+
 /* hero */
 .hero{background:var(--river);color:#fff;padding-top:clamp(20px,2.6vw,36px);padding-bottom:36px}
 .hero-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:end}

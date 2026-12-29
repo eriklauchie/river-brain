@@ -2,16 +2,17 @@
 
 What crews did in the Grand River in summer 2026, what they plan for summer 2027, and what the river is doing right now.
 
-1. **A diagram of the work.** The river from Sixth Street Dam to Fulton Street, from above and from the side, at five moments: before, summer 2026, winter, summer 2027 and finished. Tap a dam, a row of rock or the park to see what happened there and who reported it.
-2. **A live, interactive map.** The dams and new rock on real coordinates, live gauge readings pinned where they are measured, and every Greenway project with search and filters. It follows the same five moments as the diagram.
-3. **The river right now.** USGS readings, the past week and the National Weather Service forecast, refreshed every five minutes. If a source is down the page says so and shows no number.
-4. **Wildlife by month, Ask, facts, and the weekly search notes.**
+1. **The interactive map.** The river from Lowell to Lake Michigan, a 3D downtown, the river's history, wildlife under the water and on the bank, and the photo map. Every place opens a panel with dates, who leads it, facts and named sources.
+2. **A diagram of the work.** The river from Sixth Street Dam to Fulton Street, from above and from the side, at five moments: before, summer 2026, winter, summer 2027 and finished. Tap a dam, a row of rock or the park to see what happened there and who reported it.
+3. **Satellite & project list.** The dams and new rock on real coordinates, live gauge readings pinned where they are measured, and every Greenway project with search and filters. It follows the same five moments as the diagram.
+4. **The river right now.** USGS readings, the past week and the National Weather Service forecast, refreshed every five minutes. If a source is down the page says so and shows no number.
+5. **Wildlife by month, Ask, facts, and the weekly search notes.**
 
 ---
 
 ## Keeping the status current
 
-**Edit `data/project.json`.** It holds the headline, the five moments, what each dam and rock structure says, the done and next lists, the figures and their sources. The diagram, the lists, the map cards and Ask all read it. When something changes in the river:
+**Edit `data/project.json`.** It holds the headline, the five moments, what each dam and rock structure says, the done and next lists, the figures and their sources. The diagram, the lists, the map cards, Ask, and the panels and timeline of the interactive map all read it. When something changes in the river:
 
 1. Change the text, and give each claim a source from `sources`.
 2. Set `now` to the current stage: `before`, `season1`, `winter`, `season2` or `done`.
@@ -62,6 +63,17 @@ Distances along the river in the diagram are to scale. The side view is stretche
 
 Stops, dates and sources live in `data/greenway.json`. Change a stop there and push; the Greenway map data workflow then redraws the routes from OpenStreetMap. Link to a stop with `index.html#stop=<id>`. Old `map.html` links forward to the same stop.
 
+## The interactive map
+
+`river-explorer/` is a site of its own, shown in a frame at the top of the page. `js/explorer.js` gives the frame its address and keeps the two in step.
+
+- **Links.** The page passes the map's own addresses on: `#photos`, `#photos/<id>`, `#compare/<id>`, `#place/<stop id>`, `#parks/oxford`, `#greenway`, `#river/84`, `#city/9`, `#underwater/5`, `#bank/6`, `#timeline`, `#history`, `#rocks`, `#night`. The page's own sections (`#diagram`, `#work`, `#map`, `#now`, `#ask` and the rest) and `#stop=<id>` stay with the page.
+- **What the panels say.** `river-explorer/details.js` loads `data/greenway.json` and `data/project.json`, joins them to the map's places by `id`, and writes the panels. Where the two disagree about the Lower Reach, `project.json` wins; the few exceptions are in `NEWER` at the top of that file. Notes in `facts` that are meant for editors are left out.
+- **If a file cannot be loaded**, the panels use what the map ships: `region-data.js` for places and `project.js`, a copy of `data/project.json`. After a change to `project.json`, copy it into `project.js` too. The test below says when they differ.
+- **A new stop** in `greenway.json` shows in the map's search and opens a panel. Its own marker needs an entry in `region-data.js`.
+
+`node tests/explorer.mjs` checks all of this in a second: addresses, ids, facts, dates, sources and the shipped copy. It needs nothing installed.
+
 ## The old site
 
 `classic.html` is the previous front page, kept whole for the 3D model, the Indian Mounds Drive study and the River Reader. Old links into those sections forward there. It uses `river-brain.js`, `home.*` and `imd*`. Its project text dates from before this rebuild, so trust `index.html` on status.
@@ -95,10 +107,15 @@ Timing is typical for the Grand at Grand Rapids, from DNR guidance and the resea
 ```
 index.html              the page
 css/site.css            all styling
+river-explorer/         the interactive map at the top of the page
+  details.js, .css      what its panels say, from data/, and its links to the page
+  project.js            copy of data/project.json for when that cannot load
+  region-data.js        its places, river and trail lines
+js/explorer.js          the frame that holds the map, and its addresses
 js/app.js               wires the page together: lists, wildlife, facts, weekly notes
 js/diagram.js           the diagram, from above and from the side
 js/live.js              gauges, forecast, weather, the week chart
-js/map.js               the map (MapLibre from jsDelivr)
+js/map.js               the satellite map (MapLibre from jsDelivr)
 js/ask.js               Ask, with the rules below
 js/util.js              small helpers
 data/project.json       the hand-checked project status
@@ -113,6 +130,7 @@ map.html                forwards old map links
 classic.html            the old site, with river-brain.js, home.*, imd*, data/imd-* and art/imd/
 art/                    painted species illustrations
 scripts/                the three workflow scripts
+tests/                  checks for the interactive map and its page
 .github/workflows/      weekly research, city map, Greenway lines, Pages deploy
 ```
 

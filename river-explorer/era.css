@@ -1,0 +1,105 @@
+/* Reserve a consistent map window while the scene changes. */
+#eraLocation,#eraSkip{display:none}
+.chrono{--track:clamp(86px,11vh,116px);--panel:rgba(15,37,83,.91)}
+.chrono:not(.detail):not(.vista) #eraLocation{display:flex;position:absolute;left:var(--edge);top:calc(var(--bar) + var(--top) + 15px);align-items:center;gap:13px;pointer-events:none}
+.chrono #eraScope{display:flex;align-items:center;gap:1px;padding:4px;border:1px solid #fff8;background:#fff;box-shadow:var(--shadow);border-radius:100px;color:#1f3b75}
+.chrono #eraScope button{min-height:35px;font-size:.91rem;font-weight:700;padding:0 15px;border-radius:100px}
+.chrono #eraScope button[aria-pressed=true]{background:#263f89;color:#fff}
+.chrono #eraScope button[aria-pressed=false]:hover{background:#e7f2ff}
+#eraLocation span{font-size:.88rem;font-weight:700;padding:7px 13px;color:white;border-radius:50px;background:#0e2654df;letter-spacing:.01em}
+.chrono:not(.detail):not(.vista) .shading{background:linear-gradient(to top,#0b2148 0,rgba(11,33,72,.95) calc(var(--bt) + var(--track)),rgba(10,32,72,.83) calc(var(--bt) + var(--track) + 65px),transparent calc(var(--bt) + var(--track) + 192px))}
+.chrono #status{bottom:calc(var(--bt) + var(--track) + 14px);left:var(--edge);max-width:min(50vw,740px)}
+.chrono #status h2{font-size:clamp(1.5rem,2.12vw,2rem);margin:4px 0;letter-spacing:-.03em}
+.chrono #status p{font-size:1rem}
+.chrono #eraSkip{display:flex;gap:4px}
+.chrono #eraSkip button{border:1px solid var(--low);background:#132f67a8;border-radius:50%;display:grid;place-items:center;height:32px;width:32px;color:#fff}
+.chrono #eraSkip button:hover{background:#283f8d}
+.chrono #yearHead{gap:10px}
+.chrono #eyebrow{font-size:.82rem;letter-spacing:.075em;text-shadow:0 1px 2px #142a4d}
+.chrono #backInTime{font-size:.85rem;padding:6px 11px}
+.chrono #tools{bottom:calc(var(--bt) + var(--track) + 34px);right:var(--edge);color:white}
+.chrono #tools :is(.circle,.zoom,.pill){border-color:#ffffff62;background:#102452cc;color:#fff}
+.chrono #tools :is(.circle,.zoom,.pill):hover{background:#263f89}
+.chrono #turn{position:absolute;left:auto;transform:none;right:var(--edge);bottom:calc(var(--bt) + var(--track) + 88px);width:44px;height:44px;display:flex;border:1px solid #ffffff54;background:#102452cc;color:#fff}
+.chrono #turn.on{background:white;color:#263f89}
+.chrono #turn span{display:none}
+.chrono #timeRail{left:var(--edge);right:var(--edge);gap:15px;align-items:flex-start;padding-top:10px;border-top:1px solid #b0cef13a}
+.chrono #eraWindow{padding:0 52px}
+.chrono #play{margin-top:4px;width:52px;height:52px;background:white;color:#233c83}
+.chrono #play svg{height:20px;width:20px}
+.chrono #track{min-width:928px;touch-action:pan-x}
+.chrono #marks{height:15px}
+.chrono #line{height:3px;top:23px;background:linear-gradient(to right,#819abe 80%,transparent 80%)}
+.chrono #line:after{content:"";position:absolute;right:0;top:0;bottom:0;width:20%;border-top:3px dashed #b4bfe2}
+.chrono #line:before{max-width:80%;background:#82e3ff}
+.chrono .step{font-size:clamp(.94rem,1.04vw,1.1rem);color:#e9f1ff;line-height:1.15;white-space:nowrap;width:auto;max-width:none;min-height:63px;padding-top:40px}
+.chrono .step:before{top:19.5px;box-shadow:0 0 0 2px #0f2a58}
+.chrono .step[aria-current=step]{font-weight:700;color:#95e8ff}
+.chrono .step[aria-current=step]:before{top:17.5px;background:currentColor;outline:2px solid currentColor;outline-offset:4px;box-shadow:0 0 0 5px #0d2753}
+.chrono .step:nth-child(n+10){font-style:normal;color:#c2cee5}
+.chrono .step:nth-child(n+10):not([aria-current=step]):before{background:#152749;border:1.4px solid currentColor;box-sizing:border-box}
+.chrono.futureEra #eyebrow,.chrono .step:nth-child(n+10)[aria-current=step]{color:#ffdc92}
+@media(max-width:1060px){
+ .chrono #turn{display:none}
+ .chrono #status{max-width:calc(100% - 417px)}
+ .chrono #tools{gap:5px}
+ .chrono #tools #clock{padding-inline:10px}
+ .chrono #phaseText{font-size:.94rem}
+}
+@media(max-width:855px),(max-aspect-ratio:4/5){
+ .chrono{--track:86px}
+ .chrono #tools{left:var(--edge);right:var(--edge);bottom:calc(var(--bt) + var(--track) + 119px);justify-content:flex-end}
+ .chrono #tools .circle,.chrono #tools .pill,.chrono #tools .zoom{height:40px}
+ .chrono #tools .circle:not(#clock),.chrono #tools .zoom button{width:39px}
+ .chrono #tools #clock{margin-right:auto}
+ .chrono #tools #today{padding-inline:10px;height:39px}
+ .chrono #status{max-width:100%;left:var(--edge);right:var(--edge);bottom:calc(var(--bt) + var(--track) + 10px)}
+ .chrono #yearHead{gap:6px}
+ .chrono #status h2{font-size:1.38rem;margin:3px 0 4px}
+ .chrono #eyebrow{font-size:.75rem;letter-spacing:.05em;line-height:1.15}
+ .chrono #backInTime{font-size:.82rem;padding:7px 10px}
+ .chrono #eraSkip{margin-left:auto}
+ .chrono #phaseText{font-size:.89rem;line-height:1.21}
+ .chrono #timeRail{gap:4px;padding-top:9px}
+ .chrono #play{width:42px;height:42px;margin-top:5px}
+ .chrono #play svg{width:17px;height:17px}
+ .chrono #track{min-width:864px}
+ .chrono #eraWindow{padding-inline:42px 50px}
+ .chrono .step{font-size:.93rem}
+ .chrono:not(.detail):not(.vista) #eraLocation{left:50%;transform:translateX(-50%);top:calc(var(--bar) + var(--top) + 11px);white-space:nowrap}
+ .chrono #eraScope button{min-height:34px;padding:0 clamp(10px,3.5vw,18px);font-size:.88rem}
+ .chrono #eraLocation span{display:none}
+}
+@media(max-width:399px){
+ .chrono #tools #clock{gap:0;font-size:0}
+ .chrono #tools #clock span{display:none}
+ .chrono #backInTime{font-size:.8rem;padding:6px 8px}
+ .chrono #yearHead #eraSkip button{width:30px;height:30px}
+}
+@media(max-height:670px) and (max-width:700px){
+ .chrono{--track:78px}
+ .chrono #tools{bottom:calc(var(--bt) + var(--track) + 82px)}
+ .chrono #phaseText{display:none}
+ .chrono #eraScope button{min-height:31px}
+}
+@media(max-height:535px) and (min-aspect-ratio:13/10){
+ .chrono{--track:60px}
+ .chrono #tools{left:auto;bottom:calc(var(--bt) + var(--track) + 12px)}
+ .chrono #status{bottom:calc(var(--bt) + var(--track) + 5px);max-width:calc(100% - 310px)}
+ .chrono #backInTime{font-size:.78rem;padding-block:4px}
+ .chrono #eyebrow{font-size:.73rem}
+ .chrono #eraSkip{display:none}
+ .chrono #status h2{font-size:1.12rem}
+ .chrono #phaseText,.chrono #turn,.chrono #eraLocation span{display:none}
+ .chrono #timeRail{padding-top:1px}
+ .chrono #play{width:40px;height:40px}
+ .chrono .step{font-size:.86rem;min-height:46px;padding-top:33px}
+ .chrono #tools #clock span{display:none}
+ .chrono #tools #clock{gap:0}
+ .chrono:not(.detail):not(.vista) #eraLocation{top:calc(var(--bar) + var(--top) + 6px);left:var(--edge);transform:none}
+ .chrono #eraScope{padding:2px}
+ .chrono #eraScope button{min-height:30px;padding:0 10px;font-size:.875rem}
+}
+body.pastRiver.chrono #tools #clock{display:flex}
+body.chrono.vista #tools{bottom:calc(var(--bt) + 96px)}
+body.chrono.vista #turn{display:none}

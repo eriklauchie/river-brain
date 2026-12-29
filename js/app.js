@@ -89,7 +89,11 @@ async function facts(){
     open(); addEventListener('hashchange', open);
   }catch(e){ fail('#factlist', 'The facts')(e); }
 }
-/^#c-/.test(location.hash) ? facts() : near($('#facts'), facts);
+/* once, when someone gets there or when an address asks for one fact */
+let listed;
+const showFacts = () => listed ??= facts();
+/^#c-/.test(location.hash) ? showFacts() : near($('#facts'), showFacts);
+addEventListener('hashchange', () => { if(/^#c-/.test(location.hash)) showFacts(); });
 
 /* ---- weekly notes: newest week only, cleaned of the robot's preamble ---- */
 near($('#log'), async () => {

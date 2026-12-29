@@ -1,0 +1,125 @@
+/* Grand River Network | the 2025 Greenway framework */
+:root{--network:#283f8d;--river:#00ace0;--fg:#fff;--accent:#96e8ff;--hi:#fff;--glass:#172f7f73;--low:#c1deff69;--dim:#e9f0ff}
+body{background:var(--network)}
+#app{background:#293e89}
+body:not(.bright) #sky:after{content:"";position:absolute;inset:0;background:linear-gradient(165deg,#293f90be,transparent 70%),linear-gradient(0deg,#223278ad,transparent 43%)}
+.wideView #sky{background:radial-gradient(ellipse at 54% 50%,#627db7 0%,#3b569c 50%,#213d87 90%)!important}
+#app::before{content:"";position:absolute;pointer-events:none;inset:0;background:#253d88;z-index:0}
+#sky{overflow:hidden}
+#sky:before{content:"";display:block;position:absolute;left:-4%;right:-4%;height:27%;bottom:-15%;background:#12297749;border-radius:51% 48% 0 0/44% 86% 0 0;transform:rotate(-3.7deg)}
+.bright #sky:before{background:#ffffff17}
+h1 text{fill:#fff;stroke:#fff;font-family:Arial,Roboto,sans-serif;stroke-width:9;letter-spacing:0;word-spacing:2px}
+.bright h1 text{fill:var(--network);stroke:var(--network)}
+.brand{pointer-events:auto;display:inline-flex}
+.brand img{display:block;width:clamp(117px,10.6vw,164px);height:auto}
+.bright:not(.vista) .brand img{filter:brightness(0) saturate(100%) invert(23%) sepia(45%) saturate(2066%) hue-rotate(201deg) brightness(83%)}
+body.bright{--accent:#172d76;--low:#31488860;--fg:#172b65;--dim:#1f3267}
+body.vista.bright header{--accent:#94e2ff}
+.scope button[aria-pressed=true],.scope button[aria-pressed=true]:hover,#areaNav button[aria-pressed=true],#areaNav button[aria-pressed=true]:hover,#play,#play:hover,.mapTools #mapList.isFiltered{background:#fff;color:#243b85}
+.bright:not(.vista) .scope button[aria-pressed=true],.bright #play,.compare button[aria-pressed=true],.tabs button[aria-selected=true],#drawer .action{background:#283f8d;color:white}
+.pin,.gPin span,#angles{background:#172e72f5}
+.pin i,.gPin span svg,output,#times button:hover{color:#84e7ff}
+.gPin.named em{background:#a6ebff}
+#sunTime{accent-color:#91ecff}
+.pin:hover,.pin.selected,.gPin:hover span,.pin:hover i,.gPin:hover svg{background:#fff;color:#243b85}
+.gPin.named:before{background:#163473}
+.gPin.grouped{background:#223985}
+#drawer{background:#fafbfd;color:#17285a}
+#drawer h2,#drawer h3{color:#213984}
+#drawer .kicker{color:#176697}
+#drawer a{color:#213e94}
+#drawer .notice{background:#e2f4fb}
+#historic{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#eraPins{position:absolute;inset:0;pointer-events:none}
+body.pastRiver #scene,body.pastRiver #scene+canvas:not(#historic){opacity:0}
+body.pastRiver :is(#callouts,#views,#clock),body.wideView :is(#eraPins,#historic),body.detail #eraPins{display:none}
+body.pastRiver #tools #today{margin-right:auto}
+#eraPins button:before{content:"";height:calc(var(--leader) - 16px);transform:rotate(var(--slant)) translateY(16px);transform-origin:top;background:#122961;position:absolute;top:50%;left:50%;width:2px;pointer-events:none;z-index:-1;box-shadow:0 0 1px white}
+#eraPins button:after{content:"";position:absolute;left:50%;top:50%;margin:-4px 0 0 -4px;transform:rotate(var(--slant)) translateY(var(--leader));background:#9eeaff;width:8px;height:8px;border:1.5px solid white;border-radius:50%;box-shadow:0 0 6px #163067}
+#yearHead,#backInTime{display:flex;align-items:center;gap:12px}
+#yearHead{line-height:1.1}
+#backInTime{font-size:.83rem;font-weight:700;gap:5px;padding:6px 10px;border-radius:20px;border:1px solid var(--low);white-space:nowrap;background:var(--glass);color:var(--fg)}
+#backInTime i svg{width:14px;height:14px}
+#status h2{font-size:clamp(1.88rem,3.05vw,3.9rem);letter-spacing:-.042em}
+#phaseText{font-size:clamp(.94rem,1.08vw,1.18rem)}
+#timeRail{gap:9px;align-items:flex-start}
+#eraWindow{position:relative;flex:1;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;height:100%;padding:0 42px;touch-action:pan-x}
+#eraWindow::-webkit-scrollbar{display:none}
+#track{min-width:860px;width:100%;margin:0;touch-action:pan-x}
+.step{font-size:clamp(.8rem,1vw,1.02rem);width:auto;padding-inline:3px;white-space:nowrap;touch-action:pan-x;max-width:none}
+.step[aria-current=step]{color:var(--accent)}
+.step:nth-child(n+10){font-style:italic}
+#marks b{opacity:.32}
+#today{padding:0 13px}
+#tour{gap:7px}
+#tour,#tourBar{pointer-events:auto}
+#tourBar{position:absolute;top:calc(var(--top) + clamp(80px,11vh,136px));left:50%;width:min(616px,84%);transform:translateX(-50%);color:white;background:#142a6df0;border:1px solid #c4efff66;box-shadow:0 6px 26px #081d4538;border-radius:18px;backdrop-filter:blur(15px);display:flex;align-items:center;gap:10px;padding:13px}
+#tourBar div{flex:1;line-height:1.24}
+#tourBar small,#tourBar b,#tourBar span{display:block}
+#tourBar b{font-size:1.3rem;letter-spacing:-.025em;margin:3px 0}
+#tourBar small{font-size:.72rem;text-transform:uppercase;letter-spacing:.075em;font-weight:700;color:#88e6ff}
+#tourBar span{font-size:.93rem;color:#f1f9ff}
+#tourBar button{height:38px;width:38px;border-radius:50%;display:grid;place-items:center;background:#ffffff1c}
+#tourBar #tourEnd{background:transparent}
+.touring #region #areaNav,.touring #tour,.touring #style,.touring #exploreAll,.touring #mapList,.touring #mapSummary,.touring h1{display:none}
+.touring #mapUI .panelrow{justify-content:flex-end;margin-bottom:10px;align-items:flex-end}
+#locator{position:absolute;top:calc(var(--top) + clamp(92px,12vh,147px));right:var(--pad);background:#152d71e0;text-align:center;box-shadow:0 4px 20px #12286133;border:1px solid #95d6ff77;border-radius:14px;color:white;padding:8px 11px;pointer-events:none}
+#where{display:block;width:157px;height:42px}
+#whereText{font-size:.72rem;font-weight:700;letter-spacing:.01em}
+#distance{display:inline-block;white-space:nowrap;border-bottom:2px solid currentColor;position:relative;font-size:.72rem;text-align:center;line-height:1.6}
+#distance:before,#distance:after{content:"";width:2px;height:5px;position:absolute;bottom:0;background:currentColor}
+#distance:before{left:0}#distance:after{right:0}
+.oxford .key span:first-child{font-size:0;gap:0}
+.oxford .key span:first-child:before{border-color:#19398d;box-shadow:0 0 0 1px white;order:0;margin-right:7px}
+.oxford .key span:first-child:after{content:"Oxford Trail";font-size:.8rem}
+@media(max-width:1100px){
+ .touring #locator{top:auto;bottom:calc(48px + var(--bt));left:var(--pad);right:auto}
+ .mapTools .pill{padding:0 12px;gap:5px}
+ #mapArea{font-size:1.8rem}
+ #status h2{font-size:1.8rem}
+}
+@media(max-width:935px) and (min-width:701px){
+ .mapTools{gap:4px}.mapTools .pill{padding:0 9px}.mapTools #tour i{display:none}
+ #mapArea{font-size:1.42rem}#mapSummary{max-width:41%}
+ #tools #today i{display:none}#status{max-width:39vw}
+ #yearHead{gap:6px}#eyebrow{font-size:.7rem}#status h2{font-size:1.57rem}
+}
+@media(max-width:700px),(max-aspect-ratio:4/5){
+ #status{max-width:90vw}
+ .brand img{width:106px}
+ #yearHead{gap:9px}#backInTime{font-size:.77rem;padding:5px 9px}
+ #eraWindow{padding-inline:30px 39px}#track{min-width:734px}
+ .step{font-size:.8rem}
+ #status h2{font-size:clamp(1.48rem,6.9vw,2.18rem)}
+ #phaseText{font-size:.92rem;line-height:1.24}
+ #eyebrow{font-size:.68rem}
+ #tourBar{top:calc(var(--top) + 119px);width:calc(100% - 24px);padding:11px 9px 11px 13px;gap:5px}
+ #tourBar #tourEnd{position:absolute;right:2px;top:1px;width:31px;height:31px}
+ #tourBar #tourEnd svg{width:15px;height:15px}
+ #tourBar b{font-size:1.08rem}#tourBar small{font-size:.61rem}
+ #tourBar span{font-size:.825rem}#tourBar button{width:31px;height:31px}
+ .mapTools{gap:6px}.mapTools .pill{font-size:.83rem;padding:0 12px}
+ #locator{top:calc(120px + var(--top));padding:4px 8px;font-size:.64rem;border-radius:10px}
+ #where{width:102px;height:27px}#whereText{font-size:.58rem}
+ .touring #locator{bottom:calc(66px + var(--bt));top:auto;left:var(--pad)}
+ .touring #mapUI .panelrow{margin-bottom:19px}
+ #distance{display:none}
+ .oxford .key span:first-child:after{font-size:.73rem}
+ #mapArea{font-size:clamp(1.36rem,6.55vw,1.94rem)}
+ .scope button{font-size:.83rem}
+ #tour i svg{width:17px;height:17px}
+ #mapList i{display:none}
+ #today{margin-right:auto}
+ body:has(#today:not([hidden])) #clock{display:none}
+}
+@media(max-width:360px){#tour i{display:none}#status h2{font-size:1.42rem}.mapTools .pill{padding:0 9px}.mapTools{gap:4px}.scope button{font-size:.77rem}}
+@media(max-height:530px) and (min-aspect-ratio:13/10){
+ #tourBar{left:var(--pad);width:min(37vw,380px);transform:none;top:69px;gap:5px;padding:9px}
+ #tourBar small{font-size:.62rem}#tourBar b{font-size:1rem}#tourBar span{font-size:.81rem}
+ #tourBar button{width:28px;height:28px}
+ #tourBar #tourEnd{position:absolute;top:0;right:0}
+ .brand img{width:89px}#status h2{font-size:1.42rem}#status{max-width:47vw}
+ #yearHead #backInTime{font-size:.74rem;padding:3px 7px}
+ #locator{top:65px}#where{width:126px;height:32px}
+ .touring #locator{top:auto;bottom:35px}#track{min-width:769px}#mapArea{font-size:1.3rem}
+}

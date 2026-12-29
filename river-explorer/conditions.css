@@ -1,0 +1,114 @@
+/* Compact river conditions */
+#readings{padding:12px var(--edge) 0;grid-template-columns:1.25fr repeat(4,1fr)}
+#readings button.metric{padding-inline:clamp(10px,1.9vw,38px)}
+#readings button:nth-child(5){padding-right:0}
+#readings .metric small{display:flex;align-items:center;gap:5px;white-space:nowrap}
+#readings .metric svg.gIcon{width:16px;height:16px;fill:none;color:#264c8d;display:block}
+#readings .metric>svg{fill:currentColor;width:clamp(42px,5.4vw,84px)}
+#readings #riverSummary{grid-column:1/-1;border:0;border-top:1px solid #dde5f0;margin-top:10px;display:flex;padding:0;align-items:center;height:37px;gap:21px;font-size:.86rem;white-space:nowrap;letter-spacing:-.012em;--tone:#097467}
+#readings #riverSummary[data-alert=high],#riverSummary[data-alert=action]{--tone:#975000}
+#readings #riverSummary[data-alert=flood]{--tone:#9f2022}
+#riverSummary strong,#riverSummary .grLearn{display:flex;gap:6px;align-items:center;color:var(--tone)}
+#riverSummary strong i{display:block;border-radius:50%;width:8px;height:8px;background:currentColor}
+#riverSummary .grLearn{margin-left:auto;color:#244b92}
+#riverSummary .grLearn span{font-size:1.5em}
+#riverSummary .grFlood{font-weight:400}
+#riverSummary .earlier{color:#64748b;font-weight:400}
+.grMini{border-radius:8px;background:linear-gradient(to right,#c6d4e8 25%,#7acfc7 25% 75%,#b9c7df 75%);position:relative;width:min(108px,10vw);height:7px}
+.grMini i,.grDial i{position:absolute;top:50%;transform:translate(-50%,-50%);height:13px;width:13px;border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px #15376566;background:#193973}
+#padMap{top:calc(var(--bar) + var(--top) + 125px)}
+#content #gLive .meta{margin:6px 0 14px}
+#content #gLive h2{font-size:1.5rem;margin:10px 0}
+.grValue{font-size:2.4rem;font-weight:700;letter-spacing:-.04em}
+.grValue em{font-style:normal;font-size:.67em}
+.grSummary{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;color:#134b62;background:#def2f6;font-size:.9rem;padding:13px 15px;border-radius:14px;margin-bottom:14px}
+.grSummary:empty{display:none}
+.grSummary[data-tier]:not([data-tier="0"]){background:#ffe1cf;color:#853615}
+.grSummary b{font-size:1.06rem}
+.grSummary span:last-child:not(:first-child){flex:1 0 100%}
+.grRange{padding:14px 16px;background:white;border:1px solid #dde4ec;border-radius:15px;}
+.grDial{font-size:.78rem;display:grid;grid-template-columns:1fr 2fr 1fr;text-align:center;position:relative;margin:14px 0 8px}
+.grDial span:after{content:"";display:block;height:10px;border-radius:5px;background:#c6d4e8;margin:10px 1px 0}
+.grDial span:nth-child(2):after{background:#62c4ba}
+.grDial i{top:auto;bottom:-4px;transform:translateX(-50%);height:18px;width:18px}
+.grTicks{display:flex;justify-content:space-between;font-size:.89rem}
+.grTicks b{width:50%;text-align:center}
+#content .grRange p{font-size:.87rem;margin:10px 0 1px}
+.grRange small{color:#52647a;font-size:.79rem}
+.floodChart{height:153px;display:grid;grid-template-columns:1fr 2fr;gap:12px;align-items:stretch;margin:20px 0 18px}
+.floodAxis{position:relative;display:flex;flex-direction:column-reverse;align-items:end;padding-right:8px}
+.floodAxis span{width:14px;background:#9bd8ea}
+.floodAxis span:nth-child(2){background:#ffce70}.floodAxis span:nth-child(3){background:#ee9451}.floodAxis span:nth-child(4){background:#d84848}.floodAxis span:nth-child(5){background:#794691;border-radius:5px 5px 0 0}
+.floodAxis em{font-style:normal;color:white;border-radius:5px;background:#223d80;padding:5px 7px;position:absolute;right:23px;transform:translateY(50%);font-weight:700;font-size:.86rem;white-space:nowrap}
+.floodLabels{display:flex;flex-direction:column;justify-content:space-around}
+.floodLabels span{display:flex;align-items:center;gap:9px;font-size:.86rem}
+.floodLabels span:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--flood)}
+.fl1{--flood:#ffce70}.fl2{--flood:#ee9451}.fl3{--flood:#d84848}.fl4{--flood:#794691}.reached{font-weight:bold}
+#content #gLive details{margin:16px 0;font-size:.93rem}
+#content summary{cursor:pointer;font-weight:700}
+.grStages>div{display:grid;grid-template-columns:48px 1fr;gap:10px;border-bottom:1px solid #d4dce5;padding:10px 0;font-size:.9rem}
+.grNws{font-weight:bold}
+.damProgress{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 5px;margin:16px 0}
+.damProgress>*{grid-column:span 2}.damProgress span{text-align:right}.damProgress i{grid-column:span 1;height:9px;border-radius:10px;background:#cfdbe9}
+.damProgress i:nth-child(-n+4){background:#0d8190}
+#drawer .trailNotice{display:flex;align-items:center;gap:12px;text-decoration:none;background:#fff0cd;color:#6f4815;padding:13px;border-radius:14px;font-size:.9rem}
+.trailNotice b{display:block;margin-bottom:4px}.trailNotice i:last-child{margin-left:auto}
+@media(max-width:1090px){#readings .metric>svg{display:none}#readings{grid-template-columns:1.5fr repeat(4,1fr)}#readings #riverSummary{gap:13px}}
+@media(max-width:795px){.grMini,#riverSummary .grFlood{display:none}}
+@media(max-width:700px),(max-aspect-ratio:4/5){
+ #readings{grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 10px 0;gap:6px 0}
+ #readings button.metric{padding:0 2px;gap:2px}
+ #readings .metric svg.gIcon{width:13px;height:13px}
+ #readings .metric small{gap:3px;font-size:.70rem}
+ #readings .metric>svg{display:block;width:65px;height:17px}
+ #readings #riverSummary{margin-top:1px;gap:10px;height:34px;font-size:.758rem;padding-inline:4px}
+ #riverSummary .earlier{display:none}
+ #riverSummary .grLearn{font-size:.74rem;gap:4px}
+ #padMap{top:calc(var(--bar) + var(--top) + 145px)}
+ #readings .metric b{font-size:clamp(.8rem,4vw,1rem)}
+ #readings .metric em{font-size:.68rem}
+}
+@media(max-width:365px){#readings .metric svg.gIcon{display:none}#readings #riverSummary{font-size:.69rem;gap:6px}.grLearn{font-size:0!important}.grLearn span{font-size:18px!important}}
+@media(max-height:530px) and (min-aspect-ratio:13/10){
+ #readings{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:0;padding:5px 7px 0}
+ #readings .station{grid-column:auto}#readings .metric>svg,#readings .metric svg.gIcon{display:none}
+ #readings #riverSummary{margin-top:3px;height:24px;justify-content:center;font-size:.72rem}
+ #padMap{top:calc(130px + var(--top))}
+}
+
+#pool3d{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#pool3d:active{cursor:grabbing}
+#diveCopy{display:none}
+#diveInfo{top:23px}#diveTitle{font-size:clamp(1.65rem,2.6vw,2.6rem);margin:4px 0 13px}
+#habitatPick,#aquaticNav,#focusAnimal{display:flex;align-items:center;background:#092a40bb;border:1px solid #daffff59;border-radius:28px;padding:3px;backdrop-filter:blur(14px);pointer-events:auto}
+#habitatPick button,#aquaticNav button,#focusAnimal button{color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:22px;height:37px;padding:0 14px;font-size:.91rem}
+#habitatPick #bedGuide,#focusAnimal #animalBack,#aquaticNav button{width:37px;padding:0}
+#habitatPick button[aria-pressed=true],#speciesStrip button[aria-pressed=true]{background:white;color:#15427a}
+#habitatPick svg,#focusAnimal svg,#aquaticNav svg,.bioTags svg{width:17px;height:17px}
+#habitatPick button:hover,#aquaticNav button:hover,#focusAnimal button:hover{background:#244c80;color:white}
+#aquaticNav{position:absolute;z-index:1;top:44%;right:var(--edge);transform:translateY(-50%);flex-direction:column}
+#aquaticNav #algae{color:#b9ee99}
+#focusAnimal{position:absolute;z-index:2;bottom:calc(155px + var(--bt));left:50%;transform:translateX(-50%);white-space:nowrap}
+#focusAnimal #animalMore{font-size:1rem}
+.bioTags{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:20px;font-size:.9rem}
+.bioTags i:nth-child(2){margin-left:8px}
+@media(max-width:700px),(max-aspect-ratio:4/5){
+ #diveInfo{top:14px}#diveInfo>div:first-child{padding-top:33px}
+ #diveTitle{margin:6px 0 9px;font-size:1.6rem}#diveEyebrow{max-width:60%}
+ #habitatPick{width:calc(100vw - var(--edge)*2);justify-content:space-between}
+ #habitatPick button{font-size:.8rem;gap:4px;padding:0 8px;height:33px;flex-grow:1}
+ #habitatPick #bedGuide{flex-grow:0;width:31px}
+ #aquaticNav{right:8px;top:45%;padding:1px}
+ #aquaticNav button{height:34px;width:34px}
+ #focusAnimal{bottom:calc(194px + var(--bt))}
+ #focusAnimal:not([hidden])~#speciesStrip{visibility:hidden}
+ #focusAnimal{bottom:calc(123px + var(--bt))}
+}
+@media(max-width:360px){#habitatPick button[data-bed] i{display:none}}
+@media(max-height:530px) and (min-aspect-ratio:13/10){
+ #diveInfo{top:8px}#diveInfo>div:first-child{display:flex;gap:10px;align-items:center;padding-top:0}
+ #diveEyebrow{display:none}#diveTitle{font-size:1.2rem;margin:0}
+ #habitatPick{width:auto}#habitatPick button{font-size:.74rem;height:29px;padding:0 7px}
+ #habitatPick button[data-bed] i{display:none}
+ #focusAnimal{bottom:60px}#focusAnimal:not([hidden])~#speciesStrip{visibility:hidden}
+ #aquaticNav{right:8px;top:46%;flex-direction:row}#aquaticNav button{width:28px;height:28px}
+}

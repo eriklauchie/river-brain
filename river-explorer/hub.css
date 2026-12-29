@@ -1,0 +1,176 @@
+/* An uninterrupted map, plus tools that stay in the same place at each scale. */
+:root{--bar:60px;--ink:#19396e;--edge:clamp(17px,2.35vw,44px);--ice:#96ebff;--chip:#fff;--text:#193970;--rule:#1b397023;--hover:#e8f3ff;--glassBg:#fff;--uiTop:calc(var(--bar) + var(--top) + 128px)}
+#app header{background:#253e89;display:flex;justify-content:space-between;align-items:center;padding:var(--top) var(--edge) 0;box-shadow:0 1px 7px #07194317}
+#rbHome{letter-spacing:-.048em;font-size:1.32rem;color:white;white-space:nowrap}
+#app header .modes{position:absolute;top:var(--top);bottom:auto;align-items:stretch;justify-content:center;left:48%;gap:clamp(16px,2.5vw,46px);transform:translateX(-50%);width:auto;height:var(--bar)}
+#app header .modes button{display:flex;align-items:center;gap:8px;font-size:.96rem;color:#e3ebff;font-weight:400}
+#app header .modes button[aria-pressed=true]{color:white;font-weight:700}
+#app header .modes button[aria-pressed=true]:after{height:3px;background:var(--ice)}
+#app header .modes button i{display:flex}
+#app header .modes button i svg{width:20px;height:20px}
+#app header nav{gap:6px;align-items:center}
+#app header nav button{display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:40px;min-height:39px;width:39px;color:white;padding:0;background:transparent}
+#app header nav #work,#app header nav #info,#app header nav #exploreAll{display:none}
+#app header nav #askOpen{background:#e5f9ff;color:#163672;width:auto;min-height:36px;font-size:.95rem;padding:0 15px;order:2}
+#app header nav #navMore{order:3}
+#app header nav button:hover{background:#ffffff18}
+#app header nav #askOpen:hover{background:white}
+#app header nav svg{height:21px;width:21px}
+body.bank :is(#scene,#status,#callouts,#turn,#tools,#angles,#timeRail,#lighting,#eraPins,#historic,#sky,#groundMap,.shading,#exitFocus),body.noNames :is(#eraPins,#areaPins,#atlasMarks),body.noNames:not(.detail) #callouts{display:none!important}
+body.bank #scene+canvas{display:none!important}
+.atlas #leftRail{position:absolute;top:var(--uiTop);left:var(--edge);display:flex;align-items:flex-start;flex-direction:column;gap:9px}
+#leftRail button,#skyDial,#mediaBar,.pinPreview{background:var(--chip);color:var(--text);box-shadow:var(--shadow);border:1px solid var(--rule)}
+#leftRail button{display:flex;border-radius:25px;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 14px;font-size:.92rem;font-variant-numeric:tabular-nums}
+#leftRail button:hover,#padMap button:hover{background:var(--hover)}
+#leftRail button[aria-pressed=true],#leftRail button[aria-expanded=true]{background:#24478e;color:white}
+#leftRail em{font-style:normal;border-left:1px solid var(--rule);padding-left:8px;font-weight:400}
+#padMap{top:var(--uiTop);right:var(--edge)}
+#padMap button{width:42px;height:44px}
+#padMap #marksToggle[aria-pressed=true],#pins[aria-pressed=true]{color:#163a6c;background:var(--ice)}
+#precip{position:absolute;inset:0;pointer-events:none;z-index:2}
+#skyDial{position:fixed;z-index:6;left:var(--edge);top:calc(var(--uiTop) + 50px);width:min(344px,calc(100% - 2 * var(--edge)));border-radius:22px;padding:16px 19px;max-height:calc(100% - var(--uiTop) - 72px - var(--bt));overflow:auto;box-shadow:0 16px 55px #04183540}
+body:not(.atlas) #skyDial{top:calc(var(--top) + var(--bar) + 16px);right:var(--edge);left:auto;max-height:calc(100% - var(--bar) - 36px - var(--top) - var(--bt))}
+#skyDial .skyRow,#localSky,#dayparts,#dayparts button,#closeSky{display:flex;align-items:center}
+#skyDial .skyRow{gap:12px;justify-content:space-between}
+#localTime{font-weight:700;color:inherit;font-variant-numeric:tabular-nums}
+#localSky{font-size:.86rem;margin:8px 0 18px;border-bottom:1px solid var(--rule);padding-bottom:15px}
+#localSky a{color:inherit;text-underline-offset:3px}
+#resetSky{margin-left:auto}
+#resetSky,#closeSky{padding:4px 10px;border-radius:15px;font-size:.9rem;background:var(--hover)}
+#closeSky{padding:5px}
+#localHour{width:100%;height:25px;appearance:none;-webkit-appearance:none;margin:10px 0 0;border:0;background:linear-gradient(90deg,#12234c,#27419c 21%,#f3a797 30%,#ffe79a 39%,#89d4ff 52%,#fbd282 68%,#eb9f88 76%,#2b4388 86%,#142547) center / 100% 9px no-repeat;cursor:pointer;accent-color:#2564b5;touch-action:pan-y}
+#localHour::-webkit-slider-thumb{appearance:none;width:19px;height:19px;background:white;border-radius:50%;border:3px solid #234493;box-shadow:0 0 0 2px white, 0 3px 8px #11224444}
+#dayparts{justify-content:space-between;margin:5px 0 12px;gap:5px}
+#dayparts button{justify-content:center;flex-direction:column;gap:3px;font-size:.87rem;font-weight:400;flex:1;padding:8px 0;border-radius:12px}
+#dayparts svg{width:22px;height:22px}
+#seasonButtons{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;border-top:1px solid var(--rule);padding-top:11px}
+#seasonButtons button{border-radius:16px;font-size:.86rem;padding:8px 0}
+#skyDial button:hover{background:var(--hover)}
+#skyDial button[aria-pressed=true]{background:#25438d;color:white}
+#weatherHelp{font-size:.8rem;margin:12px 0 0;text-align:center}
+body.nightMap{--chip:#142849ef;--glassBg:#0f2241;--text:#e7f0ff;--rule:#cde3ff36;--hover:#263d65;--shadow:0 3px 12px #020e2644,0 0 0 1px #c5eaff18}
+.nightMap #app header{background:#162d64}
+.nightMap #app #readings{background:var(--glassBg);color:var(--text);box-shadow:0 2px 10px #00193745}
+.nightMap :is(#padMap,#presets,#atFoot>button){background:var(--chip);color:var(--text)}
+.nightMap #compass svg{fill:#b6ddff}
+.nightMap #atFoot button:hover,.nightMap #padMap button:hover{background:var(--hover)}
+.nightMap #atFoot [aria-pressed=true],.nightMap #skyDial button[aria-pressed=true],.nightMap #leftRail button[aria-pressed=true]{color:#112952;background:#9beaff}
+.nightMap #readings :is(button,#riverSummary),.nightMap #padMap button{border-color:var(--rule)}
+.nightMap #readings button:is(.station,.metric) small,.nightMap #riverSummary .earlier{color:#b7ccea}
+.nightMap #readings .metric svg,.nightMap #readings button:hover b,.nightMap #riverSummary .grLearn{color:#8bd6ff}
+.nightMap #readings .metric:nth-child(4) svg{color:#8ee7d6}
+.nightMap #readings #riverSummary{--tone:#8cedd1}
+.nightMap #readings #riverSummary:is([data-alert="high"],[data-alert="action"]){--tone:#ffce7b}
+.nightMap #readings #riverSummary[data-alert="flood"]{--tone:#ff9c91}
+.nightMap #readings .grMini{background:linear-gradient(90deg,#3e587a 25%,#58bba6 25% 75%,#3e587a 75%)}
+.nightMap #scaleBar,.nightMap #creditMap{color:#d6e7ff;border-color:#bed6ff;background:#091937b8;text-shadow:none}
+.nightMap #skyDial{background:#112446}
+.nightMap #atFoot #presets button[aria-pressed=true]{background:#95e4ff;color:#152f63}
+#drawer{color-scheme:light}
+body:not(.wideView) #tools #clock{display:flex}
+@media(min-width:950px){#app header nav #work{display:flex;width:39px}#app header nav #work span{display:none}}
+@media(max-width:1024px){
+ #app header .modes{left:46%;gap:18px}
+ #app header .modes button{font-size:.9rem;gap:5px}
+}
+@media(max-width:900px){
+ #app header .brand{display:none}
+ #app header .modes{left:var(--edge);transform:none;gap:4vw}
+ #app header nav{margin-left:auto}
+}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+ :root{--bar:56px;--edge:13px;--uiTop:calc(var(--bar) + var(--top) + 144px)}
+ #app header{padding:var(--top) 7px 0}
+ #app header .modes{position:static;width:auto;flex:1;justify-content:space-evenly;gap:0;padding-right:4px}
+ #app header .modes button{flex:1;flex-direction:column;line-height:1.1;font-size:clamp(.72rem,2.9vw,.83rem);gap:4px;padding-inline:3px}
+ #app header .modes button i svg{width:20px;height:20px}
+ #app header .modes button:after{width:60%;margin:auto}
+ #app header nav{gap:0}
+ #app header nav #askOpen{flex-direction:column;font-size:.75rem;line-height:1.1;border-radius:13px;padding:5px 11px;gap:2px}
+ #app header nav #finder{display:none}
+ #app header nav #navMore{width:35px}
+ #leftRail button{min-height:38px;gap:6px;padding-inline:10px;font-size:.85rem}
+ #leftRail svg{width:17px;height:17px}
+ #padMap{right:12px}#padMap button{height:41px;width:39px}
+ #skyDial{top:calc(var(--uiTop) + 44px)}
+}
+@media(max-width:359px){#app header nav #askOpen{padding-inline:7px}#app header .modes button{font-size:.675rem}#app header nav #navMore{width:28px}}
+@media(max-height:620px){#skyDial{top:calc(var(--top) + var(--bar) + 4px);max-height:calc(100% - var(--bar) - 16px - var(--top) - var(--bt))}}
+@media(max-height:520px) and (min-aspect-ratio:13/10){
+ :root{--uiTop:calc(var(--top) + var(--bar) + 70px)}
+ #skyDial{max-height:calc(100% - var(--bar) - 16px - var(--top))}
+ #padMap{display:grid;grid-template-columns:repeat(2,37px);border-radius:15px}
+ #padMap button{width:37px;height:36px;border:0}#marksToggle{grid-column:1/-1;justify-self:center}
+ #atFoot{gap:5px}
+}
+
+#mediaPins{pointer-events:none;position:absolute;inset:0;overflow:hidden}
+.framePin{position:absolute;pointer-events:auto;width:53px;height:43px;border:3px solid white;background:#223a81;color:#fff;border-radius:11px;transform:translate(-50%,calc(-100% - 7px));box-shadow:0 2px 10px #03132e80}
+.framePin img{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block}
+.framePin:after{position:absolute;content:"";top:100%;left:50%;transform:translateX(-50%);border:8px solid transparent;border-top:10px solid white}
+.framePin b{position:absolute;right:-10px;top:-10px;background:#214089;border:1.8px solid white;line-height:21px;min-width:24px;padding:0 5px;font-size:.8rem;border-radius:50px}
+.framePin:is(.active,:hover,:focus-visible){z-index:1;box-shadow:0 0 0 3px #00c3fd,0 6px 15px #04152d66}
+#mediaBar{position:absolute;display:flex;align-items:center;gap:3px;padding:5px;bottom:calc(var(--bt) + 102px);left:50%;transform:translateX(-50%);border-radius:30px;white-space:nowrap}
+#mediaBar button,.filmActions button,.rbLinks button,.importBtn{display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 13px;border-radius:23px;font-size:.93rem}
+#mediaBar button:first-child,#mediaBar button[data-shoot=save],.importBtn{background:#25418c;color:white}
+#mediaBar button:last-child{padding:9px}
+#mediaBar button:last-child span{display:none}
+#mediaBar button:hover{background:var(--hover);color:var(--text)}
+.placeHint{font-size:.85rem;padding:0 10px}
+#targetPoint{position:absolute;pointer-events:none;box-sizing:border-box;border-radius:100% 100% 100% 0;background:#2163ed;box-shadow:0 3px 15px #06163173;width:33px;height:33px;transform:translate(-50%,-121%) rotate(-45deg);border:3px solid white}
+#targetPoint:before{position:absolute;inset:8px;content:"";border-radius:50%;background:white}
+
+.filmActions,.rbLinks,.askIdeas{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.filmActions button,.rbLinks button,.askIdeas button{color:#204785;background:#e5effb}
+.filmActions button:hover,.rbLinks button:hover,.askIdeas button:hover{background:#cbe3fc}
+.filmActions button{font-size:.86rem;padding:10px 12px}
+.filmActions svg,.rbLinks svg,#mediaBar svg{width:17px;height:17px}
+#shootDate,#askLocal input{font:inherit;color:inherit;padding:12px 16px;background:white;border:1px solid #c2d3e5;border-radius:24px}
+#shootDate{margin-top:12px}
+.contactSheet{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:21px 0 10px}
+.contactSheet button{min-width:0;text-align:left;font-size:.94rem}
+.contactSheet img,.contactSheet button>i{display:block;object-fit:cover;border-radius:10px;width:100%;aspect-ratio:16/10;box-shadow:0 1px 5px #21385922;background:#daeafa}
+.contactSheet button>i{display:grid;place-items:center}
+.contactSheet strong,.contactSheet small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.contactSheet strong{margin:7px 0 3px}
+.contactSheet small{font-size:.82rem;color:#465e7d;font-weight:400}
+.contactSheet.strip{display:flex;gap:6px;overflow:auto;padding:5px}
+.contactSheet.strip button{min-width:78px;max-width:78px}
+.contactSheet.strip [aria-pressed=true]{outline:3px solid #2876b1;outline-offset:1px;border-radius:10px}
+#fullFrame,.frameImage{display:block;width:100%;border-radius:14px}
+.lightbox{border:0;padding:0;background:transparent;color:white;max-width:97%;max-height:97%;margin:auto}
+.lightbox::backdrop{background:#061633ed}
+.lightbox img{display:block;max-height:94dvh;width:min(95vw,1150px);object-fit:contain}
+.lightbox button{position:absolute;top:12px;right:14px;border-radius:50%;background:#122645bc;width:42px;height:42px;display:grid;place-items:center}
+.importBtn{cursor:pointer;font-weight:bold;padding:15px;position:relative}
+.importBtn:focus-within{outline:2px solid #e07429}
+.importBtn input{opacity:0;position:absolute;inset:0;width:100%;cursor:pointer}
+#askLocal{position:relative;display:flex;align-items:center}
+#askLocal input{width:100%;border-radius:50px;padding-right:54px;height:53px;min-width:0}
+#askLocal button{display:grid;place-items:center;position:absolute;right:6px;top:6px;width:41px;height:41px;background:#263f89;color:white;border-radius:50%}
+.askIdeas{margin:16px 0}
+.askIdeas button{padding:9px 13px;font-size:.88rem;border-radius:100px}
+#askLog article{border-top:1px solid #ccd8e7;padding:19px 0 10px;margin:11px 0;word-break:break-word}
+.rbUser{max-width:92%;width:max-content;margin-left:auto;border-radius:18px 18px 4px 18px;padding:10px 14px;background:#263f89;color:white}
+#askLog article h3{font-size:1.23rem;margin:16px 0 5px}
+#askLog article p{margin:6px 0 11px;font-size:1rem}
+.rbLinks{margin:14px 0 4px}
+#askLog .rbLinks button{font-size:.87rem;min-height:38px;width:auto;flex:0 1 auto;padding:9px 14px;margin:0}
+.rbDeep{white-space:pre-line}
+.rbSource,#askLog small{color:#355584;font-size:.87rem;display:inline-flex;gap:7px;align-items:center}
+.rbSource svg{width:15px;height:15px}
+@media(max-width:700px),(max-aspect-ratio:4/5){
+ .framePin{width:43px;height:35px}
+ #mediaBar{bottom:calc(var(--bt) + 132px);max-width:95%}
+ #mediaBar .placeHint{padding:0 6px;font-size:.77rem;white-space:normal}
+}
+@media(max-height:520px) and (min-aspect-ratio:13/10){#mediaBar{bottom:calc(var(--bt) + 72px)}}
+
+.chrono #groundMap,.orbital #groundMap{filter:none}
+#app .modes button[aria-pressed=true]{text-shadow:none}
+@media (max-height:520px) and (min-aspect-ratio:13/10){#readings #riverSummary{display:none}#readings{padding-bottom:9px}#padMap{max-height:none}}
+
+#targetPoint img{position:absolute;transform:rotate(45deg);right:-111px;top:-59px;width:86px;height:58px;border:3px solid white;box-shadow:var(--shadow);border-radius:11px;object-fit:cover}
+body:is(.pastRiver,.dive,.bank) #cityFallback{display:none!important}
+.wideView #cityFallback{display:none}
+body:not(.atlas) #relief{display:none!important}

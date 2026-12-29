@@ -2,7 +2,7 @@
   --paper:#fff;--ink:#252A36;--soft:#4A5263;--rule:#D9E1E2;--wash:#EEF3F8;
   --river:#1D4289;--deep:#153268;--sky:#307FE2;--rock:#F3E7CB;--sun:#FFB81C;--orange:#FF8F1C;--forest:#007A58;--violet:#6B4FBB;--red:#C5281C}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.015em}
 h1{font-size:clamp(30px,4.4vw,50px);font-weight:900}
@@ -39,8 +39,6 @@ ul,ol{list-style:none}
 #explorer{display:block;width:100%;border:0;height:calc(100vh - var(--bar));height:calc(100svh - var(--bar));min-height:270px;background:#dbe9f5}
 #explorer:focus,#explorer:focus-visible{outline:none}
 @media(max-height:520px) and (min-aspect-ratio:13/10){:root{--bar:46px}}
-/* The page's own scroll padding would leave a sliver of the map showing above the first section. */
-#diagram{scroll-margin-top:calc(var(--bar) - 64px)}
 
 /* hero */
 .hero{background:var(--river);color:#fff;padding-top:clamp(20px,2.6vw,36px);padding-bottom:36px}

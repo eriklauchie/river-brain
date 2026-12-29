@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>River Brain photo preview</title>
+<style>
+body{margin:0;padding:20px;font:16px/1.4 Roboto,Arial,sans-serif;background:#fafbfd;color:#17285a}
+main{max-width:560px;margin:auto;display:grid;gap:12px}
+h1{font-size:1.4rem;margin:0}
+p{margin:0;color:#303030}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button,a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:0;border-radius:24px;background:#e5effb;color:#204785;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+button[aria-pressed=true],a.main{background:#25418c;color:#fff}
+</style>
+</head>
+<body>
+<main>
+<h1>Photo preview</h1>
+<p id="state" role="status">Starting</p>
+<div class="row"><button data-set="team=1&expired=0">Team</button><button data-set="team=0">Visitor</button></div>
+<div class="row"><button data-set="drop=1">Drop 1 upload</button><button data-set="drop=4">Drop 4 uploads</button><button data-toggle="slow">Slow uploads</button><button data-toggle="expired">Sign in expired</button><button data-toggle="away">Server away</button></div>
+<div class="row"><button data-set="fresh=1">Start over</button></div>
+<div class="row"><a class="main" href="river-explorer/index.html#photos">Open the map</a><a href="index.html">Open the page</a></div>
+<div class="row"><a href="phone.html?p=river-explorer/index.html%23photos">Phone view</a><a href="phone.html?size=side&amp;p=river-explorer/index.html%23photos">Phone on its side</a></div>
+</main>
+<script>
+const say=t=>document.getElementById('state').textContent=t;
+async function send(query=''){
+  const s=await(await fetch('mock-control?'+query,{cache:'no-store'})).json();
+  say((s.team?'Team':'Visitor')+' · '+s.photos+' photos · '+s.pairs+' pairs'+(s.drop?' · next '+s.drop+' uploads drop':''));
+  for(const b of document.querySelectorAll('button')){
+    if(b.dataset.toggle)b.setAttribute('aria-pressed',s[b.dataset.toggle]);
+    if(b.dataset.set?.startsWith('team='))b.setAttribute('aria-pressed',b.dataset.set.startsWith('team='+(s.team?1:0)))
+  }
+}
+document.onclick=e=>{const b=e.target.closest('button');if(!b)return;send(b.dataset.set||b.dataset.toggle+'='+(b.getAttribute('aria-pressed')==='true'?0:1))};
+(async()=>{
+  if(!navigator.serviceWorker)return say('This browser blocks the preview. Open it over https, outside a private window.');
+  try{
+    await navigator.serviceWorker.register('mock-sw.js',{updateViaCache:'none'});await navigator.serviceWorker.ready;
+    if(!navigator.serviceWorker.controller)await new Promise(ok=>navigator.serviceWorker.addEventListener('controllerchange',ok,{once:true}));
+    const q=new URLSearchParams(location.search);
+    await send(q.has('team')?'team='+(q.get('team')==='0'?0:1)+'&expired=0':'');
+    if(q.has('go'))location.replace('river-explorer/index.html#photos')
+  }catch(e){say('The preview did not start: '+e.message)}
+})()
+</script>
+</body>
+</html>

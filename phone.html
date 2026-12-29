@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Phone view</title>
+<style>
+body{margin:0;padding:14px;font:15px/1.4 Roboto,Arial,sans-serif;background:#303030;color:#fff;display:grid;justify-items:center;gap:12px}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+button,a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#555555;color:#fff;font:inherit;text-decoration:none;cursor:pointer}
+button[aria-pressed=true]{background:#fff;color:#303030}
+iframe{border:0;background:#fff;box-shadow:0 0 0 8px #000;border-radius:4px;margin:8px;flex:none}
+</style>
+</head>
+<body>
+<nav><button data-size="phone">390 by 844</button><button data-size="side">844 by 390</button><button data-size="wide">1440 by 900</button><button id="again">Reload</button><a href="mock.html">Switches</a></nav>
+<iframe id="view" title="Page" allow="geolocation; clipboard-write; fullscreen; screen-wake-lock"></iframe>
+<script>
+const SIZES={phone:[390,844],side:[844,390],wide:[1440,900]},q=new URLSearchParams(location.search),view=document.getElementById('view');
+let page=new URL('index.html',location.href);
+try{const u=new URL(q.get('p')||'index.html',location.href);if(u.origin===location.origin&&/^https?:$/.test(u.protocol))page=u}catch{}
+function size(name){
+  const [w,h]=SIZES[name]||SIZES.phone;view.width=w;view.height=h;
+  for(const b of document.querySelectorAll('[data-size]'))b.setAttribute('aria-pressed',String(b.dataset.size===(SIZES[name]?name:'phone')));
+  q.set('size',name);history.replaceState(null,'','?'+q)
+}
+for(const b of document.querySelectorAll('[data-size]'))b.onclick=()=>size(b.dataset.size);
+document.getElementById('again').onclick=()=>view.contentWindow.location.reload();
+size(q.get('size')||'phone');view.src=page.href;
+</script>
+</body>
+</html>

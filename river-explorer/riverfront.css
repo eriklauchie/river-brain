@@ -1,0 +1,96 @@
+/* The river path shares the map's palette. Keep camera controls independent of the playback speed. */
+body.shore :is(#scene,#cityFallback,#relief,#status,#callouts,#turn,#tools,#angles,#timeline,#lighting,#eraPins,#historic,#sky,#groundMap,.shading,#exitFocus,h1){display:none!important}
+#shore{position:absolute;inset:calc(var(--top) + var(--bar)) 0 0;z-index:2;overflow:hidden;background:#afcbd1;--p:clamp(12px,2.15vw,32px)}
+#shoreScene{display:block;width:100%;height:100%;touch-action:none;outline-offset:-4px;cursor:grab}
+#shoreScene:active{cursor:grabbing}
+.rfTop,.rfBottom,.rfZoom{position:absolute;display:flex;align-items:center;pointer-events:none}
+.rfTop{top:var(--p);left:var(--p);right:var(--p);justify-content:space-between}
+.rfGlass{pointer-events:auto;display:flex;align-items:center;background:#102957ed;box-shadow:0 3px 25px #09193940;border-radius:26px;color:#fff;border:1px solid #d5efff48;backdrop-filter:blur(10px);padding:4px}
+.rfGlass button,.rfGlass i,.rfLabel div{display:flex;align-items:center;justify-content:center}
+.rfGlass button{color:inherit;min-width:40px;min-height:40px;border-radius:40px;gap:8px;padding:0 10px;font-weight:700}
+.rfLabel div{flex-direction:column;align-items:flex-start;padding:5px 0 5px 5px}
+.rfGlass button:hover{background:#ffffff1c}
+.rfGlass button:disabled{opacity:.42}
+.rfGlass svg{width:20px;height:20px}
+.rfGlass small,.rfFoot{font-size:.78rem;font-weight:400}
+.rfGlass small{color:#aeefff}
+#rfMi{padding-right:12px}
+#rfSelect{padding:1px 12px 0 0;min-height:0;font-size:1rem;text-align:left}
+#rfSelect svg{width:15px;height:15px}
+.rfZoom{top:45%;transform:translateY(-50%);right:var(--p);flex-direction:column;pointer-events:auto}
+.rfBottom{bottom:calc(9px + var(--bt));left:50%;transform:translateX(-50%);flex-direction:column;width:min(620px,100% - 24px);gap:10px}
+#rfSwitch button{font-size:.9rem;padding:0 13px;min-height:34px}
+#rfSwitch svg{width:17px;height:17px}
+.rfRoute{width:100%;padding:7px;gap:5px;border-radius:40px}
+#rfPlay{background:#97edff;color:#142f60}
+#rfBar{flex:1;min-width:60px;margin:0 6px 0 10px}
+#rfBar div{display:flex;justify-content:space-between;margin-top:4px;font-size:.87rem}
+#rfTravel{touch-action:none;padding:0;margin:0;display:block;cursor:pointer;width:100%;height:26px;appearance:none;background:transparent;accent-color:white}
+#rfTravel::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#9ceaff var(--progress),#90aec6aa var(--progress))}
+#rfTravel::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;background:white;margin-top:-6px;box-shadow:0 0 0 2px #1d4681}
+#rfTravel::-moz-range-track{background:#78bad7}
+#rfTravel::-moz-range-thumb{background:white}
+.rfFoot{text-align:center;color:white;padding:2px 9px;background:#0b2645ab;border-radius:10px}
+body.shore #skyDial{z-index:6;top:calc(var(--bar) + var(--top) + 78px)}
+@media(min-width:701px) and (max-width:970px){#atFoot>button{padding:0 11px;font-size:.83rem} #atFoot{gap:5px}#atFoot #presets button{padding:0 9px}}
+@media(max-width:700px){
+ #rfMi{padding-right:7px}
+ #rfName{max-width:calc(100vw - 210px);text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+ #rfSelect{font-size:.93rem;gap:3px;padding-right:4px}
+ #atFoot>button{font-size:.82rem;padding:0 clamp(6px,3vw,13px);gap:5px}
+ #mediaBar button{padding:9px;font-size:.84rem;gap:5px}
+ #mediaBar [data-shoot="compare"] i{display:none}
+ #rfBar div{font-size:.8rem}
+ .rfRoute{padding:4px;gap:2px}
+ .rfFoot{font-size:.7rem}
+}
+@media(max-height:490px){.rfTop{top:8px}.rfBottom{bottom:4px;gap:4px;width:min(56%,440px)}.rfZoom{top:50%}.rfFoot{display:none}#rfSwitch{position:absolute;bottom:1px;right:calc(100% + 7px);flex-direction:column}#rfSwitch button{font-size:.8rem;white-space:nowrap}}
+
+#riverCompare{margin:auto;position:fixed;inset:0;max-height:none;max-width:none;border:0;color:#f4fbff;background:#07172e;width:100%;height:100%;padding:max(16px,var(--top)) max(16px,2.3vw) max(16px,var(--bt));overflow:hidden}
+#riverCompare[open]{display:grid;grid-template-rows:auto 1fr auto;gap:14px}
+#riverCompare::backdrop{background:#07172e}
+.compareTop,.cmpTools,.cmpNav,#cmpList,#riverCompare button{display:flex;align-items:center}
+.compareTop{justify-content:space-between}
+.cmpTools,.cmpNav,#cmpList{gap:10px}
+.cmpNav,#riverCompare button{justify-content:center}
+#riverCompare button{border-radius:44px;background:#243a56;min-height:42px;min-width:42px;color:white}
+#riverCompare button:hover,#riverCompare #cmpGrow[aria-pressed=true]{background:#335685}
+#riverCompare h2{margin:1px 0 0;font-size:clamp(1.16rem,2.5vw,1.6rem);letter-spacing:-.035em;color:white}
+#riverCompare small{color:#95ecff;font-size:.9rem}
+.compareStage{min-height:0;min-width:0;position:relative;display:grid;place-items:center;overflow:hidden}
+#cmpViewport{position:absolute;isolation:isolate;overflow:hidden;border-radius:14px;user-select:none;-webkit-user-select:none;touch-action:none}
+.cmpStack,.cmpLater,#cmpLine,#cmpDateA,#cmpDateB,#cmpRange{position:absolute}
+.cmpStack img{width:100%;height:100%;max-width:none;display:block;transform-origin:0 0;pointer-events:none;object-fit:fill}
+.cmpLater{inset:0;clip-path:inset(0 0 0 var(--split));overflow:hidden}
+#cmpLine{top:0;bottom:0;left:var(--split);width:2px;background:white;box-shadow:0 0 4px #02112788}
+#cmpLine span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;color:#142f60;background:white;box-shadow:0 2px 12px #01122844;display:grid;place-items:center}
+#riverCompare #cmpRange{inset:0;opacity:0;height:100%;width:100%;padding:0;margin:0;cursor:ew-resize;touch-action:none;appearance:none}
+#cmpViewport:has(:focus-visible) #cmpLine span{outline:4px solid #8ee6ff}
+#cmpRange::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+#cmpDateA,#cmpDateB{font-size:clamp(.8rem,1.8vw,1rem);top:12px;padding:6px 12px;background:#041630cb;border:1px solid #ffffff42;border-radius:22px;font-weight:700}
+#cmpDateA{left:12px}#cmpDateB{right:12px}
+#cmpReference{text-align:center;font-size:.87rem;color:#bed1e7;margin-bottom:10px}
+#cmpList{position:relative;overflow:auto;max-width:min(70vw,710px);padding:4px;scrollbar-width:none}
+#riverCompare #cmpList button{min-width:78px;width:78px;height:51px;border-radius:9px;overflow:hidden;opacity:.68;flex-shrink:0}
+#riverCompare #cmpList button[aria-pressed=true]{outline:2px solid #92edff;outline-offset:2px;opacity:1}
+#cmpList img{width:50%;height:100%;object-fit:cover}
+#mediaBar [data-shoot=compare],#content .filmActions [data-shoot=compare]{background:#9beaff;color:#123255}
+@media(max-width:620px){
+ #riverCompare[open]{padding-inline:9px}
+ .compareTop{padding-inline:6px}
+ #cmpReference{font-size:.8rem;margin:0 8px 14px}
+ #cmpDateA,#cmpDateB{top:6px;padding:4px 8px;font-size:.78rem}
+ #cmpDateA{left:6px}#cmpDateB{right:6px}
+ #riverCompare #cmpList button{min-width:64px;width:64px;height:46px}
+ #cmpList{max-width:60vw}
+ #cmpLine span{height:36px;width:36px}
+}
+@media(max-height:530px) and (min-aspect-ratio:13/10){
+ #riverCompare[open]{grid-template-columns:1fr 132px;grid-template-rows:1fr auto;padding:8px 10px;gap:6px}
+ .compareStage{grid-column:1;grid-row:1/3}
+ .compareTop,#cmpFoot{grid-column:2}
+ .compareTop{flex-direction:column-reverse;align-self:start;gap:7px}
+ .cmpTools{gap:2px}
+ #riverCompare h2{font-size:1rem}
+ #riverCompare small,#cmpReference{font-size:.75rem}#cmpList{display:none}
+}

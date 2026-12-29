@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>River Brain · Grand River Greenway</title>
+<meta name="description" content="Follow Grand Rapids’ river restoration from the rapids at Owashtanong to today. Explore the Grand River Greenway from Lowell to Lake Michigan.">
+<link rel="icon" href="assets/current.svg" type="image/svg+xml">
+<link rel="preload" href="assets/700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="river.css">
+<link rel="stylesheet" href="greenway.css">
+<link rel="stylesheet" href="reach.css">
+<link rel="stylesheet" href="network.css">
+<link rel="stylesheet" href="explore.css">
+<link rel="stylesheet" href="conditions.css">
+<link rel="stylesheet" href="bank.css">
+<link rel="stylesheet" href="era.css">
+<link rel="stylesheet" href="hub.css">
+<link rel="stylesheet" href="riverfront.css">
+<script defer src="climate.js"></script>
+<script defer src="assets/three.min.js"></script>
+<script defer src="city.js"></script>
+<script defer src="blocks.js"></script>
+<script defer src="ground.js"></script>
+<script defer src="highway.js"></script>
+<script defer src="districts.js"></script>
+<script defer src="urban.js"></script>
+<script defer src="pavement.js"></script>
+<script defer src="project.js"></script>
+<script defer src="bridges.js"></script>
+<script defer src="works.js"></script>
+<script defer src="architecture.js"></script>
+<script defer src="model.js"></script>
+<script defer src="icons.js"></script>
+<script defer src="drawing.js"></script>
+<script defer src="plan.js"></script>
+<script defer src="history.js"></script>
+<script defer src="app.js"></script>
+<script defer src="region-data.js"></script>
+<script defer src="landmarks.js"></script>
+<script defer src="parkland.js"></script>
+<script defer src="riverside.js"></script>
+<script defer src="parkdetail.js"></script>
+<script defer src="oxford.js"></script>
+<script defer src="stretch.js"></script>
+<script defer src="greenway.js"></script>
+<script defer src="michigan.js"></script>
+<script defer src="gauges.js"></script>
+<script defer src="baseline.js"></script>
+<script defer src="levels.js"></script>
+<script defer src="readings.js"></script>
+<script defer src="atlas.js"></script>
+<script defer src="wildlife.js"></script>
+<script defer src="fauna3d.js"></script>
+<script defer src="riverbed.js"></script>
+<script defer src="softfish.js"></script>
+<script defer src="current.js"></script>
+<script defer src="depth.js"></script>
+<script defer src="habitat.js"></script>
+<script defer src="bank.js"></script>
+<script defer src="era.js"></script>
+<script defer src="locations.js"></script>
+<script defer src="photos.js"></script>
+<script defer src="questions.js"></script>
+<script defer src="hub.js"></script>
+<script defer src="shore.js"></script>
+<script defer src="riverfront.js"></script>
+<script defer src="compare.js"></script>
+<script defer src="explore.js"></script>
+</head>
+<body>
+<main id="app">
+  <div id="sky"></div>
+  <canvas id="groundMap" aria-hidden="true"></canvas>
+  <h1 aria-label="River Brain"><svg viewBox="0 0 1320 180" preserveAspectRatio="none" aria-hidden="true"><text x="660" y="166" text-anchor="middle" textLength="1295" lengthAdjust="spacingAndGlyphs">RIVER BRAIN</text></svg></h1>
+  <canvas id="scene" aria-label="3D model of downtown Grand Rapids. Drag to rotate, pinch to zoom or use arrow and plus or minus keys." tabindex="0"></canvas>
+  <canvas id="historic" hidden aria-label="Illustrated river history"></canvas>
+  <div class="shading"></div>
+  <div id="explorer" hidden>
+    <div id="panMap" role="application" aria-label="Grand River map. Drag to pan, scroll or pinch to zoom. Arrow keys pan, plus and minus zoom." tabindex="0"></div>
+    <div id="atlasMarks"></div>
+    <div id="mediaPins"></div>
+    <div id="readings"></div>
+    <div id="leftRail">
+     <button id="skyToggle" aria-controls="skyDial" aria-expanded="false" aria-label="Weather and time of day" title="Weather and time of day"><i data-icon="SunMoon"></i></button>
+     <button id="mediaToggle" aria-pressed="false" title="Photo map" aria-label="Photo map"><i data-icon="Camera"></i><span>Photos</span></button>
+    </div>
+    <div id="mediaBar" hidden></div><div id="targetPoint" hidden></div>
+    <div id="padMap"><button id="compass" aria-label="North up" title="North up"><i data-icon="Navigation2"></i><b>N</b></button>
+    <button id="zoomIn" aria-label="Zoom in on map"><i data-icon="Plus"></i></button><button id="zoomOut" aria-label="Zoom out on map"><i data-icon="Minus"></i></button>
+    <button id="pitch" title="Overhead view" aria-label="Overhead view"><i data-icon="Layers"></i></button>
+    <button id="marksToggle" title="Hide map labels" aria-label="Hide map labels"><i data-icon="MapPin"></i></button></div>
+    <div id="atFoot"><button id="tourOpen"><i data-icon="Route"></i>Tours</button><div id="presets" role="group" aria-label="Map scale">
+    <button data-view="downtown">Downtown</button><button data-view="parks">Grand Rapids</button><button data-view="greenway">Greenway</button><button data-view="michigan">Michigan</button></div>
+    <button id="orbitCity"><i data-icon="Building2"></i>City 3D</button><button id="orbitRiver"><i data-icon="Waves"></i>River 3D</button></div>
+    <div id="scaleBar"></div><button id="creditMap">Map data · © OpenStreetMap</button>
+  </div>
+  <canvas id="precip" hidden aria-hidden="true"></canvas>
+  <section id="shore" aria-label="3D Greenway" hidden></section>
+  <section id="bank" aria-label="Grand River riverbank" hidden></section>
+  <section id="dive" aria-label="Grand River wildlife" hidden>
+   <canvas id="pool3d" tabindex="0" aria-label="3D river habitat. Drag to orbit or tap an animal for a closer look." hidden></canvas>
+   <canvas id="pool" tabindex="0" aria-label="Seasonal illustration of the Grand River. Select an animal, or use the species list."></canvas>
+   <div id="diveInfo"><div><small id="diveEyebrow"></small><h2 id="diveTitle"></h2><p id="diveCopy"></p><div id="habitatPick" role="group" aria-label="River habitat"><button data-bed="riffle"><i data-icon="Waves"></i>Riffle</button><button data-bed="pool"><i data-icon="Layers"></i>Pool</button><button data-bed="shallows"><i data-icon="Sun"></i>Shallows</button><button id="bedGuide" title="Habitat and algae" aria-label="Habitat and algae"><i data-icon="Info"></i></button></div></div><div id="diveTools"><button id="motion" aria-label="Pause underwater animation"><i data-icon="Pause"></i></button><button id="allLife"><i data-icon="List"></i>Field guide</button></div></div>
+   <div id="aquaticNav" hidden><button id="nearFish" aria-label="Zoom in underwater"><i data-icon="Plus"></i></button><button id="farFish" aria-label="Zoom out underwater"><i data-icon="Minus"></i></button><button id="centerFish" aria-label="Reset underwater view"><i data-icon="RotateCcw"></i></button><button id="algae" aria-label="Explore algae" title="Explore algae"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 21h18M7 20C8 14 2 16 3 8c7 2 6 7 5 9M12 20c-3-7-1-14 4-18 2 7-4 10-4 14m4 4q-1-7 6-10-1 8-6 8"/></svg></button></div>
+   <div id="focusAnimal" hidden><button id="animalMore"></button><button id="animalBack" aria-label="Show all animals"><i data-icon="X"></i></button></div>
+   <div id="speciesStrip"></div>
+   <div id="seasonBar"><button id="prevMonth" aria-label="Previous month"><i data-icon="ChevronLeft"></i></button><div id="months" role="group" aria-label="Choose month"></div><button id="nextMonth" aria-label="Next month"><i data-icon="ChevronRight"></i></button></div>
+  </section>
+  <header>
+    <button class="brand" id="rbHome" aria-label="River Brain home">River Brain</button>
+    <div class="modes" role="group" aria-label="Explore River Brain">
+     <button id="mapMode"><i data-icon="Map"></i>Map</button>
+     <button id="timeMode"><i data-icon="Clock3"></i>Timeline</button>
+     <button id="lifeMode"><i data-icon="Fish"></i>Underwater</button>
+     <button id="bankMode"><i data-icon="Bird"></i>Riverbank</button>
+    </div>
+    <div class="scope" role="group" aria-label="Map view"><button id="cityMode" aria-pressed="true"><i data-icon="Building2"></i>Downtown</button><button id="parkMode" aria-pressed="false" title="Riverside Park to Johnson Park"><i data-icon="Trees"></i>Park to park</button><button id="regionMode" aria-pressed="false"><i data-icon="Map"></i><span><span class="wide">Full </span>Greenway</span></button></div>
+    <nav aria-label="Project information">
+      <button id="askOpen" title="Ask the river" aria-label="Ask the river"><i data-icon="Chat"></i><span>Ask</span></button>
+      <button id="navMore" aria-label="More tools" title="More tools"><i data-icon="Menu"></i></button>
+      <button id="finder" aria-label="Find a place" title="Find a place"><i data-icon="Search"></i></button><button id="work" aria-label="Construction" title="Construction" class="pill"><i data-icon="HardHat"></i> <span>Construction</span></button>
+      <button id="exploreAll" class="pill"><i data-icon="Search"></i> Find a place</button>
+      <button id="info" class="circle" title="About River Brain" aria-label="About River Brain"><i data-icon="Info"></i></button>
+    </nav>
+  </header>
+  <section id="skyDial" hidden aria-label="Weather and light"></section>
+  <div id="eraPins" hidden></div>
+  <div id="callouts" aria-label="River locations"></div>
+  <div id="no3d" hidden><p>3D is unavailable on this device. Explore the construction timeline or open the location list.</p><button class="pill" id="listFallback">Explore locations</button></div>
+  <div id="tools" aria-label="Model controls">
+    <button class="pill" id="today" hidden><i data-icon="RotateCcw"></i>Today</button>
+    <button class="circle" id="clock" aria-expanded="false" aria-controls="skyDial" title="Change time of day" aria-label="Change time of day"><i data-icon="Sunset"></i><span id="timeText">7:05 PM</span></button>
+    <button class="circle" id="views" aria-label="Riverfront close-ups" title="Riverfront close-ups"><i data-icon="Camera"></i></button>
+    <button class="circle" id="pins" aria-label="Hide location labels" title="Hide location labels"><i data-icon="MapPin"></i></button>
+    <button class="circle" id="reset" aria-label="Reset camera" title="Reset camera"><i data-icon="Scan"></i></button>
+    <div class="zoom"><button aria-label="Zoom out" title="Zoom out" id="less"><i data-icon="Minus"></i></button><button aria-label="Zoom in" title="Zoom in" id="more"><i data-icon="Plus"></i></button></div>
+  </div>
+  <section id="lighting" hidden aria-label="Time of day">
+    <div class="row"><b>Time of day</b><output id="displayTime" for="sunTime">7:05 PM</output></div>
+    <input type="range" id="sunTime" min="0" max="1439" step="1" value="1110" aria-label="Simulated time of day">
+    <div id="times"></div>
+    <p>Lighting preview only. Construction dates stay the same.</p>
+  </section>
+  <section id="status" aria-live="polite"><div id="yearHead"><span id="eyebrow"></span><button id="backInTime"></button></div><h2 id="phaseName"></h2><p id="phaseText"></p></section>
+  <button id="turn" aria-label="Start automatic rotation" title="Start automatic rotation"><i data-icon="Rotate3d"></i><span>Drag to rotate</span></button>
+  <div id="timeline">
+    <button id="play" aria-label="Play river timeline" title="Play river timeline"><i data-icon="Play"></i></button>
+    <div id="eraWindow"><div class="track" id="track" role="group" aria-label="River history and construction timeline"><div id="marks"></div><div id="line"></div><div id="steps"></div></div></div>
+  </div>
+  <section id="angles" hidden aria-label="Riverfront close-ups"><button id="backAngle" aria-label="Previous view"><i data-icon="ChevronLeft"></i></button><div><span>Grand Rapids, MI</span><b id="angleName"></b><a id="compareMap" target="_blank" rel="noopener">Google Maps</a></div><button id="nextAngle" aria-label="Next view"><i data-icon="ChevronRight"></i></button><button id="endAngle" aria-label="Exit close-up"><i data-icon="X"></i></button></section>
+  <section id="region" hidden aria-label="Greenway map">
+    <div id="mapTouch" tabindex="0" aria-label="Pan the Greenway map or use arrow keys and plus or minus to zoom"></div>
+    <div id="areaPins"></div>
+    <div id="locator" hidden><canvas id="where" width="330" height="88"></canvas><span id="whereText">Grand River Greenway</span></div>
+    <div id="tourBar" hidden><button id="tourPrev" aria-label="Previous stop"><i data-icon="ChevronLeft"></i></button><div><small id="tourNumber"></small><b id="tourTitle"></b><span id="tourDetail"></span></div><button id="tourNext" aria-label="Next stop"><i data-icon="ChevronRight"></i></button><button id="tourEnd" aria-label="End tour"><i data-icon="X"></i></button></div>
+    <div id="mapUI">
+      <div class="panelrow"><div id="mapSummary"><span class="kicker" id="mapKicker">Grand River Greenway</span><h2 id="mapArea">Lowell to Lake Michigan</h2></div>
+       <div class="mapTools">
+        <button id="tour" class="pill" title="Take a guided tour"><i data-icon="Route"></i>Tour</button>
+        <button id="mapList" class="pill"><i data-icon="List"></i><span id="listCount">Places</span></button>
+        <button id="style" class="circle" aria-label="Switch to overhead map" title="Switch to overhead map"><i data-icon="Layers"></i></button>
+        <button id="homeMap" class="circle" aria-label="Full corridor" title="Full corridor"><i data-icon="Scan"></i></button>
+        <div class="zoom"><button aria-label="Zoom out on Greenway" id="mapLess"><i data-icon="Minus"></i></button><button aria-label="Zoom in on Greenway" id="mapMore"><i data-icon="Plus"></i></button></div>
+       </div>
+      </div>
+      <div id="areaNav" role="group" aria-label="Select a Greenway area"></div>
+      <div id="footMap"><div class="key"><span>Grand River</span><span>Trail</span><span id="projectLegend">Project area</span></div><span id="distance"></span><a id="satellite" href="#" target="_blank" rel="noopener" hidden>Google Maps</a><button id="mapNotes">Map notes</button><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
+    </div>
+  </section>
+  <div id="backdrop" hidden></div>
+  <aside id="drawer" role="dialog" aria-label="Project details" hidden><div id="drawerTop"><button id="previous" class="sidebtn" hidden><i data-icon="ChevronLeft"></i> All locations</button><button id="close" aria-label="Close details" class="sidebtn"><i data-icon="X"></i></button></div><div id="content"></div></aside>
+  <noscript>Enable JavaScript to explore River Brain. <a href="https://engage.grandrapidsmi.gov/lowerreach">City project updates</a></noscript>
+</main>
+</body></html>

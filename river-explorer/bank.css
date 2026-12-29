@@ -1,0 +1,39 @@
+#bank{
+ position:absolute;z-index:2;inset:calc(var(--bar,60px) + var(--top,0px)) 0 0;
+ overflow:hidden;background:#698d99;color:white;--bkSpace:clamp(14px,2.4vw,28px)
+}
+#bkCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-6px}
+#bkCanvas:active{cursor:grabbing}
+#bank .bkGlass{
+ display:flex;align-items:center;background:#092940d4;border:1px solid #e1f4ff70;border-radius:30px;padding:4px;
+ color:white;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+ box-shadow:0 2px 15px #10263726
+}
+#bank .bkGlass button{border-radius:24px;height:38px;min-width:38px;display:flex;align-items:center;justify-content:center;font-size:.94rem}
+#bank .bkGlass svg{width:18px;height:18px}
+#bank .bkGlass button:not(:disabled):hover{background:#366184}
+#bank .bkGlass button[aria-pressed=true]{background:white;color:#183566}
+#bkTools,#bkTime{position:absolute;top:var(--bkSpace)}
+#bkTools{right:var(--bkSpace)}
+#bkTime{left:var(--bkSpace)}
+#bkMonth{appearance:none;background:transparent;border:0;padding:3px;color:white;cursor:pointer;font:700 1rem Roboto,Arial,sans-serif;text-align:center;text-align-last:center;min-height:36px}
+#bkMonth option{background:#12355a;color:white}
+#bkStudy{position:absolute;inset:auto 0 calc(var(--bt,0px) + var(--bkSpace));display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:none}
+#bkAnimals,#bkNote{pointer-events:auto}
+#bkAnimals button{padding:0 18px}
+#bkNote{max-width:min(91vw,390px);text-align:center;background:#0d3045e8;padding:12px 18px;border-radius:14px;font-size:.93rem;line-height:1.4;text-wrap:balance}
+#bkNote b{display:block;margin-bottom:4px;font-size:1.03rem}
+@media(max-width:565px){
+ #bank{--bkSpace:12px}
+ #bank .bkGlass{padding:3px}
+ #bank .bkGlass button{font-size:.875rem;min-width:33px;height:36px}
+ #bank #bkAnimals button{padding:0 clamp(7px,2.45vw,14px);font-size:clamp(.78rem,3.55vw,.89rem)}
+ #bkMonth{font-size:.875rem;padding:0}
+}
+@media(max-width:354px){#bank{--bkSpace:7px}#bank .bkGlass button{min-width:30px}#bank #bkAnimals button{padding:0 6px}}
+@media(max-height:560px){
+ #bank{--bkSpace:10px}
+ #bkNote{display:none}
+ #bank .bkGlass button{height:32px;min-width:32px;font-size:.875rem}
+ #bkMonth{font-size:.875rem;min-height:32px}
+}

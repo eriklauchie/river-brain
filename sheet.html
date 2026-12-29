@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Sheet</title>
+<style>body{margin:0;padding:6px;background:#303030;display:flex;flex-wrap:wrap;gap:8px}div{overflow:hidden;background:#fff;flex:none}iframe{border:0;transform-origin:0 0;display:block}</style></head>
+<body><script>
+const q=new URLSearchParams(location.search),S={phone:[390,844],side:[844,390],wide:[1440,900]},[w,h]=S[q.get('size')]||S.phone,z=+q.get('z')||.75,base=q.get('b')||'river-explorer/index.html';
+for(const r of (q.get('r')||'map').split(',')){const d=document.createElement('div'),f=document.createElement('iframe');d.style.cssText=`width:${w*z}px;height:${h*z}px`;f.width=w;f.height=h;f.style.transform=`scale(${z})`;const u=new URL(base+'#'+r,location.href);if(u.origin===location.origin)f.src=u.href;d.append(f);document.body.append(d)}
+</script></body></html>

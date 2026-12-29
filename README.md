@@ -15,6 +15,7 @@ What crews did in the Grand River in summer 2026, what they plan for summer 2027
 **Edit `data/project.json`.** It holds the headline, the five moments, what each dam and rock structure says, the done and next lists, the figures and their sources. The diagram, the lists, the map cards, Ask, and the panels and timeline of the interactive map all read it. When something changes in the river:
 
 1. Change the text, and give each claim a source from `sources`.
+   The page shows a done or next item as a photo card with only its title (`what`) and date (`when`), and the card opens its source. Its `text` is what Ask reads. Give a new item a `photo` from `art/work/`: a Carbon photo cropped 4:3, saved as `<name>.webp` (1600 wide, or put its width in `wide`) and `<name>-s.webp` (800 wide), with its `alt` words.
 2. Set `now` to the current stage: `before`, `season1`, `winter`, `season2` or `done`.
 3. Set `checked` to the day you checked. The page shows that date.
 

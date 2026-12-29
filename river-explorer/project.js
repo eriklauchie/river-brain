@@ -150,42 +150,54 @@ window.riverProject={
       "when": "May 18",
       "what": "Closed the park and set up",
       "text": "Ah-Nab-Awen Park became the staging yard. Ground was broken on Gillett Bridge on June 1.",
-      "src": "city"
+      "src": "city",
+      "photo": "park-staging",
+      "alt": "Excavators and boulder piles in Ah-Nab-Awen Park behind a fence"
     },
     {
       "f": "coffer",
       "when": "July 1",
       "what": "Entered the river",
       "text": "The first day the state permit allowed. Causeways, sandbag coffer dams and sediment curtains went in. Crews moved about 80 mussels and 1,600 fish out of the way this year.",
-      "src": "grn"
+      "src": "grn",
+      "photo": "river-entry",
+      "alt": "A truck tips boulders into the river beside Gillett Bridge"
     },
     {
       "f": "d2",
       "when": "July to October",
       "what": "Took out Dam 2",
       "text": "Half of it was gone by early August. While digging, crews found a piece of limestone they believe was part of the original rapids.",
-      "src": "fox"
+      "src": "fox",
+      "photo": "dam-2",
+      "alt": "An excavator and pumps on sandbag walls across the river"
     },
     {
       "f": "arches",
       "when": "Summer",
       "what": "Built the first rapids",
       "text": "Boulder structures now run bank to bank near Gillett Bridge, and in November a worker saw salmon spawning at the new rock.",
-      "src": "mlive"
+      "src": "mlive",
+      "photo": "first-rapids",
+      "alt": "An excavator arm over new rows of rock in the river"
     },
     {
       "f": "jhooks",
       "when": "Late summer",
       "what": "Set all three J-hooks",
       "text": "The first is at the Public Museum's new riverfront.",
-      "src": "grn"
+      "src": "grn",
+      "photo": "j-hooks",
+      "alt": "The Public Museum riverfront, with boulders in the water"
     },
     {
       "f": "d1",
       "when": "From September",
       "what": "Took out Dam 1 early",
       "text": "It was scheduled for the second year. The City counts it out by the end of the season.",
-      "src": "city"
+      "src": "city",
+      "photo": "dam-1",
+      "alt": "Pumps push water over a sandbag wall in the river"
     }
   ],
   "next": [
@@ -194,42 +206,56 @@ window.riverProject={
       "when": "Now to fall 2027",
       "what": "Park and west bank trail stay closed",
       "text": "The City says the north end of Ah-Nab-Awen Park and the trail beside it stay closed through the second season.",
-      "src": "city"
+      "src": "city",
+      "photo": "park-closed",
+      "alt": "Sandbags stacked behind a fence at the edge of the park"
     },
     {
       "f": "d4",
       "when": "Summer 2027",
       "what": "Remove Dams 3 and 4",
       "text": "They sit just above and just below Bridge Street. Crews plan to return in July, if conditions allow.",
-      "src": "wzzm"
+      "src": "wzzm",
+      "photo": "dams-3-4",
+      "alt": "A kayaker below a low dam across the river"
     },
     {
       "f": "boulders",
       "when": "Summer 2027",
       "what": "Place the rest of the boulders",
       "text": "More large habitat rock goes in as the last dams come out.",
-      "src": "wzzm"
+      "src": "wzzm",
+      "photo": "boulders",
+      "alt": "A truck tips a load of boulders at the edge of the river"
     },
     {
       "f": "riffle",
       "when": "By end of 2027",
       "what": "Finish the Lower Reach",
       "text": "Weather and river levels permitting. Grand Rapids WhiteWater says fall 2027.",
-      "src": "city2"
+      "src": "city2",
+      "photo": "lower-reach",
+      "alt": "The river through downtown from above, in fall",
+      "wide": 1303
     },
     {
       "f": "park",
       "when": "Fall 2027 to fall 2028",
       "what": "Rebuild Ah-Nab-Awen Park",
       "text": "Accessible paths and river access from Bridge Street to Gillett Bridge. Timing depends on the river work and funding.",
-      "src": "park"
+      "src": "park",
+      "photo": "park-rebuild",
+      "alt": "Gillett Bridge at Ah-Nab-Awen Park"
     },
     {
       "f": "sixth",
       "when": "July 2027",
       "what": "Draft study on Sixth Street Dam",
       "text": "A separate federal project. Nothing has been chosen, and there is no construction date.",
-      "src": "grww"
+      "src": "grww",
+      "photo": "sixth-street",
+      "alt": "Boats below Sixth Street Dam, from above",
+      "wide": 1098
     }
   ],
   "figures": [

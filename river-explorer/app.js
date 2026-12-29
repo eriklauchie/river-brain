@@ -204,10 +204,12 @@ function camera(w,h){
  }
  return {cx,cy,scale:state.zoom*scale}
 }
-let cameraNow=null, slow=false, busyFrames=0;
+let cameraNow=null, slow=false, busyFrames=0, offScreen=false;
+/* On the River Brain page the map sits in a frame. It rests while that frame is scrolled out of view. */
+if(window.IntersectionObserver)new IntersectionObserver(s=>offScreen=!s[s.length-1].isIntersecting).observe(document.documentElement);
 function loop(now){
  requestAnimationFrame(loop);
- if(document.hidden||!model||wideView||window.exploring)return;
+ if(document.hidden||offScreen||!model||wideView||window.exploring)return;
  const gap=now-rafLast;
  if(rafLast && gap>86 && now-lastDraw<gap+200)busyFrames+=1;
  if(busyFrames>=2)slow=true;

@@ -152,6 +152,19 @@ await test('no em dashes in the words of the map', () => {
   for(const f of ['js/explorer.js', 'river-explorer/details.js', 'river-explorer/details.css', 'river-explorer/project.js', 'index.html']) assert(!read(f).includes('\u2014'), f);
   for(let i = 0; i < live.stops.length; i++) assert(!D.place(i).includes('\u2014'), live.stops[i].id);
 });
+await test('one bar under the map: the header, and nothing between it and the map', () => {
+  const gap = page.slice(page.indexOf('</section>', page.indexOf('id="river-explorer"')) + 10, page.indexOf('class="top"'));
+  assert.equal(gap.replace(/<header\s*$/, '').trim(), '');
+  assert.equal(page.match(/<nav\b/g).length, 1); assert(page.includes('id="down"') && page.includes('id="fullmap"'));
+});
+await test('every done and next item has a date, a source and a photo in two sizes', () => {
+  const seen = new Set();
+  for(const x of [...project.did, ...project.next]){
+    assert(x.when && x.what && x.text && x.alt, x.what); assert(/^https:/.test(project.sources[x.src]?.url), x.what + ' source');
+    assert(!seen.has(x.photo), x.photo + ' is used twice'); seen.add(x.photo);
+    for(const size of ['', '-s']) assert(existsSync(new URL(`art/work/${x.photo}${size}.webp`, root)), x.photo + size);
+  }
+});
 
 console.log(failed ? '\n' + failed + ' failed' : '\nall passed');
 process.exit(failed ? 1 : 0);

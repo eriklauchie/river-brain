@@ -22,8 +22,9 @@ async function start(){
   $('#stages').innerHTML = P.stages.map(s => `<button data-g="${s.id}"><b>${esc(s.label)}</b><span>${s.id === P.now ? 'Now, ' : ''}${esc(s.when)}</span></button>`).join('');
   $('#mapstage').innerHTML = P.stages.map(s => `<button data-g="${s.id}">${esc(s.label)}</button>`).join('');
   $('#figures').innerHTML = P.figures.map(f => `<div><dt>${esc(f.n)}</dt><dd>${esc(f.t)}. <span class="src">${link(f.src)}</span></dd></div>`).join('');
-  const steps = a => a.map(d => `<li><time>${esc(d.when)}</time><div><button data-show="${d.f}">${esc(d.what)}</button><p>${esc(d.text)}</p><p class="src">${link(d.src)}</p></div></li>`).join('');
-  $('#did').innerHTML = steps(P.did); $('#next').innerHTML = steps(P.next);
+  /* Photo, title, date. The card opens the source; the longer wording stays in project.json for Ask. */
+  const cards = a => a.map(d => `<li><a href="${esc(P.sources[d.src].url)}" target="_blank" rel="noopener"><img src="art/work/${d.photo}-s.webp" srcset="art/work/${d.photo}-s.webp 800w, art/work/${d.photo}.webp ${d.wide || 1600}w" sizes="(max-width:760px) 46vw, 400px" width="800" height="600" loading="lazy" decoding="async" alt="${esc(d.alt)}"><b>${esc(d.what)}</b><time>${esc(d.when)}</time><span class="unseen">Opens ${esc(P.sources[d.src].name)}</span></a></li>`).join('');
+  $('#did').innerHTML = cards(P.did); $('#next').innerHTML = cards(P.next);
   $('#uppertext').textContent = P.upper.text;
   $('#upperdates').innerHTML = P.upper.dates.map(d => `<li><b>${esc(d.when)}</b>${esc(d.what)}</li>`).join('');
   $('#uppersrc').innerHTML = 'Source: ' + link(P.upper.src);
@@ -48,12 +49,6 @@ async function start(){
   const loadMap = once(() => makeMap({P, geo, getStage:() => stage, pickFeature:pick}).then(m => theMap = m));
   document.addEventListener('click', async e => {
     const g = e.target.closest('[data-g]'); if(g) return setStage(g.dataset.g);
-    const s = e.target.closest('[data-show]');
-    if(s){
-      const f = s.dataset.show, planned = s.closest('#next');
-      setStage(planned ? (f === 'riffle' ? 'done' : f === 'park' || f === 'sixth' ? P.now : 'season2') : f === 'coffer' ? 'season1' : 'winter');
-      pick(f); $('#diagram').scrollIntoView(); return;
-    }
     const m = e.target.closest('[data-map]');
     if(m){ $('#map').scrollIntoView(); (await loadMap()).show(m.dataset.map); }
   });

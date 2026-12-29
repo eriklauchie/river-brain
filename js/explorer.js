@@ -31,13 +31,24 @@ addEventListener('hashchange', () => {
   else if(!location.hash && last) show('map');        // Back to the plain address after a view
 });
 
-/* The strip under the map. A second tap on the same view opens it again.
-   Listens on the document because the strip comes after this script. */
+/* Links on the page that open a view of the map. A second tap on the same view opens it again.
+   Listens on the document because the links come after this script. */
 document.addEventListener('click', e => {
-  const a = e.target.closest('#river-links a'); if(!a) return;
+  const a = e.target.closest('a[href]'); if(!a) return;
   if(a.id === 'fullmap'){ a.href = HOME + '#' + (inside() || 'map'); return; }
   const view = viewOf(a.getAttribute('href'));
   if(view && location.hash === '#' + view){ show(view); frame.scrollIntoView(); }
+});
+
+/* The button in the header goes down to the page, then back up to the map. */
+document.addEventListener('DOMContentLoaded', () => {
+  const down = document.getElementById('down'), word = down.querySelector('span');
+  new IntersectionObserver(([seen]) => {
+    const past = !seen.isIntersecting, name = past ? 'Map' : 'More below';
+    document.documentElement.classList.toggle('past', past);
+    word.textContent = name; down.setAttribute('aria-label', past ? 'Back to the map' : name);
+    down.setAttribute('href', past ? '#river-explorer' : '#diagram');
+  }, {rootMargin:'-60px 0px 0px'}).observe(frame);
 });
 
 /* Keep the page's address in step, so copying it shares what is on screen. It only ever

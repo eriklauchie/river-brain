@@ -406,8 +406,9 @@ function draw(draft=false){
  $('compass').firstChild.style.transform='rotate('+a+'rad)';$('zoomOut').disabled=k<=settings('michigan').k*1.01;$('zoomIn').disabled=k>=4.99;
  let best=['downtown','parks','greenway','michigan'].sort((a,b)=>Math.abs(Math.log(k/settings(a).k))-Math.abs(Math.log(k/settings(b).k)))[0];
  for(let b of $('presets').children)b.setAttribute('aria-pressed',String(best===b.dataset.view));
- const gap=[10,20,50,100,200,500,1000,2000,5000,10000,20000,50000,100000,200000].find(v=>v*k>46)||200000;
- $('scaleBar').style.width=(gap*k)+'px';$('scaleBar').textContent=gap>=1000?gap/1000+' km':gap+' m'
+ /* The bar reads in feet, then miles. k is pixels to a meter. */
+ const gap=[50,100,200,500,1000,...[1,2,5,10,20,50,100].map(v=>v*5280)].find(v=>v*.3048*k>46)||528000;
+ $('scaleBar').style.width=(gap*.3048*k)+'px';$('scaleBar').textContent=gap<5280?gap.toLocaleString('en-US')+' ft':gap/5280+' mi'
 }
 function bound(v){
  v.k=clamp(v.k,settings('michigan').k,5);

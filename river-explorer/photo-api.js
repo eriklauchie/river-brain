@@ -25,7 +25,7 @@ window.riverPhotos=(()=>{
    for(const s of stops()){const m=metres(p,s);if(!best||m<best.metres)best={name:s.name,metres:m}}
    return best&&best.metres<8000?best:null
  }
- const far=m=>m<100?Math.max(5,Math.round(m/5)*5)+' m':m<995?Math.round(m/10)*10+' m':(m/1000).toFixed(m<9950?1:0)+' km';
+ const far=m=>{const ft=m*3.28084,mi=ft/5280;return ft<995?Math.max(10,Math.round(ft/10)*10)+' ft':mi.toFixed(mi<9.95?1:0)+(mi.toFixed(1)==='1.0'?' mile':' miles')};
  const near=p=>{const n=nearest(p);return n?'Near '+n.name+', '+far(n.metres):'Grand River'};
  const coords=p=>p.lat.toFixed(5)+', '+p.lng.toFixed(5);
 
